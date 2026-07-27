@@ -3645,7 +3645,7 @@ public class AddressesSteps {
     }
 
     public static ErknmData getDocumentTypeDescriptionWithMissingRights(String anyDocumentTypeCode, int expectedHttpStatusCode) {
-        return step("Получить описание типа документа из спецсимволов", () -> {
+        return step("Получить описание типа \"BUILDING\" документа с недостающими правами", () -> {
             Response response = givenAuthUser()
                     .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
@@ -3657,7 +3657,7 @@ public class AddressesSteps {
     }
 
     public static void checkThatWeAreGettingDocumentTypeDescriptionWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что получаем описание типа документа с недостающими правами" + expectedErrorUserMessage, () -> {
+        step("Проверить, что получаем описание типа \"BUILDING\" документа с недостающими правами" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
