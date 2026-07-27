@@ -1,13 +1,10 @@
 {
-  "id": "049eb662-797a-469e-ac91-9924962834e4",
-  "land": {
-    "documentId": "049eb662-797a-469e-ac91-9924962834e4",
-    "odopm": {
-      "odopmDatasetId": "30000",
-      "odopmId": "37894330"
-    },
-    "entitySpatial": [
-      {}
-    ]
+    "id": "35692dec-b039-47e5-bf50-dba41e5562ef",
+    "land": {
+      "documentId": "35692dec-b039-47e5-bf50-dba41e5562ef",
+      "odopm": {
+        "odopmDatasetId": "30000",
+        "odopmId": "37926224"
+      }
+    }
   }
-}
