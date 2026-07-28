@@ -7,8 +7,6 @@ import models.cdp.erknm.ErknmData;
 import models.cdp.erknm.ErknmRoot;
 import models.cdp.erknm.inspectionDecision;
 
-import java.util.List;
-
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.Endpoints.RECEIVING_INCOMING_PSO_MESSAGES;
@@ -111,12 +109,13 @@ public class ErknmApiSteps {
     }
 
     public static void checkUserMessageError(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
@@ -254,12 +253,13 @@ public class ErknmApiSteps {
     }
 
     public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" + expectedErrorUserMessage, () -> {
-            List<String> actualErrorMessageList = errorMessage.getUserMessages();
-            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" , () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }

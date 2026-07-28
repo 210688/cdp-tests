@@ -277,7 +277,7 @@ public class ReporterSteps {
     }
 
     public static void checkUserMessageError(ReporterModel errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
             List<String> actualErrorUserMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorUserMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();

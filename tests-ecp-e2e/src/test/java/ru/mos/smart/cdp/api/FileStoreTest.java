@@ -8,8 +8,10 @@ import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.*;
+import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
@@ -17,8 +19,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import utils.download.FileDownloadManager;
 
 import java.io.File;
@@ -52,7 +52,6 @@ import static utils.filestore.FilestoreUtils.printFolderContent;
 @Feature("CDP")
 @Story("FILESTORE")
 public class FileStoreTest extends BaseFileStoreCleanup {
-    private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
     private static final String SYSTEM_CODE = "AUTOTEST";
     private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
     private static final int EXPECTED_FILE_SIZE = 12408;
@@ -146,6 +145,8 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         );
 
         assertAll();
+
+        clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -169,13 +170,13 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
         String fullFileId = getFileId(uploadResponse);
 
-        addFileToDelete(fullFileId);
+        //addFileToDelete(fullFileId);
 
         String trimmedFileId = getTrimmedFileId(fullFileId);
 
         FileFolderData moveRequest = setFileIdAndFolderId(
                 trimmedFileId,
-                getIdValue("FOLDER_FOR_COPY_FILE"),
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
                 SYSTEM_CODE
         );
 
@@ -312,12 +313,12 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     @DisplayName("Получить файл в папке по имени")
     @Description("Проверить, что получаем файл в папке по имени")
     void shouldGetFileInFolderByName() {
-        String fileName = "converter.doc";
-        int expectedFileSize = 22528;
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
 
         FileFolderData requestData = createFileRequest();
         FileByNameRequest fileByNameRequest =
-                setParentFolderId(fileName, getIdValue("FOLDER_ID_REPORTER"));
+                setParentFolderId(fileName, getIdValue("FOLDER_ID"));
 
         FilesInfoWrapperResponse response =
                 getFileByName(fileByNameRequest, requestData, SC_OK);
@@ -326,6 +327,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
                 response,
                 fileName,
                 expectedFileSize);
+
         assertAll();
     }
 
@@ -374,20 +376,20 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
         String sourceFullFileId = getFileId(uploadResponse);
 
-        //addFileToDelete(sourceFullFileId);
+        addFileToDelete(sourceFullFileId);
 
         String sourceTrimmedFileId = getTrimmedFileId(sourceFullFileId);
 
         FileFolderData copyRequest = setFileIdAndFolderId(
                 sourceTrimmedFileId,
-                getIdValue("FOLDER_FOR_COPY_FILE"),
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
                 SYSTEM_CODE
         );
 
         FilesInfoWrapperResponse copyResponse = copyFileInFolder(copyRequest, SC_OK);
         String copyFullFileId = getFileId(copyResponse);
 
-        //addFileToDelete(copyFullFileId);
+        addFileToDelete(copyFullFileId);
 
         checkFileIdChanged(
                 sourceFullFileId,
@@ -443,13 +445,13 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     @DisplayName("Поиск файлов по идентификаторам")
     @Description("Проверить, что осуществляется поиск файлов по идентификаторам")
     void shouldSearchFilesByIdentifier() {
-        String fileName = "converter.doc";
-        int expectedFileSize = 22528;
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
 
         FileFolderData request = new FileFolderData()
                 .setSystemCode(SYSTEM_CODE);
 
-        List<String> fileIds = List.of(getIdValue("FILES_ID_INFO"));
+        List<String> fileIds = List.of(getIdValue("FILES_ID_SEARCH"));
 
         FilesInfoWrapperResponse response =
                 getFileForIdentificator(request, fileIds, SC_OK);
@@ -526,7 +528,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
         File file = createRandomFileWithExtension(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-       /* String fullFileId = getFileId(filesResponse);
+        String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
 
@@ -538,7 +540,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
         checkHistoryModificationFile(historyFile, "admin");
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);*/
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test

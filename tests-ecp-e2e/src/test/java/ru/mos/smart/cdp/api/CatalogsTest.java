@@ -715,7 +715,7 @@ public class CatalogsTest {
         checkJsonBlockEquality("Проверить, что получаем информацию о загруженных данных в справочник по dictId",
                 expectedResponse,
                 response,
-                "id",
+                "code",
                 getDocumentValue("CATALOGS_DICT_ENTRIES_DICT_ID"));
     }
 
