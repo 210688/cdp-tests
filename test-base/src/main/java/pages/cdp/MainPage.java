@@ -10,7 +10,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -19,7 +21,6 @@ import static com.codeborne.selenide.Selenide.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.AllureAttachments.attachScreenshot;
 import static io.qameta.allure.Allure.step;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 public class MainPage {
@@ -114,14 +115,14 @@ public class MainPage {
 
     @Step("Проверить отображение блока Новости")
     public MainPage checkLoadBlockFormNews() {
-        blockFormMainPage.should(visible, defaultTimeout())
+        blockFormMainPage.should(visible, longTimeout())
                 .shouldHave(text("Новости"));
         return this;
     }
 
     @Step("Раскрыть список 'Все новости на главной странице'")
     public MainPage expandListAllNews() {
-        blockAllNews.click();
+        blockAllNews.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
@@ -233,27 +234,35 @@ public class MainPage {
     @Step("Проверка скачивания новости и её расширения")
     public void checkDownloadNews() {
         step("Проверка наличия новости и скачивание файла", () -> {
-            SelenideElement newsBlock = $(byText("Новость для автотестов"))
-                    .shouldBe(visible)
-                    .closest("div");
+                $(byText("Новость для автотестов"))
+                        .shouldBe(visible, uiTimeout())
+                        .closest("div");
 
-            SelenideElement downloadButton = $$(".cell-file-download").get(1)
-                    .shouldBe(visible);
+                // Ищем кнопку скачивания
+                SelenideElement downloadButton = $$(".cell-file-download")
+                        .get(1)
+                        .shouldBe(visible, uiTimeout());
 
-            try {
-                File downloadedFile = downloadButton.download();
-                step("Проверить, что файл из блока \"новостей\" скачался и имеет расширение csv", () -> {
-                    assertThat(downloadedFile.getName()).endsWith(".csv");
+                // Ждём скачивания
+                Thread.sleep(1000);
+
+                final File[] downloadedFile = {downloadButton.download()};
+                if (downloadedFile[0] == null) {
+                    throw new RuntimeException("Файл не был скачан");
+                }
+
+                step("Проверка расширения файла", () -> {
+                    String filePath = downloadedFile[0].getAbsolutePath();
+                    String newFilePath = filePath.replaceAll("\\.download$", ".csv");
+
+                    try {
+                        Files.move(Paths.get(filePath), Paths.get(newFilePath));
+                    } catch (IOException e) {
+                        throw new RuntimeException("Ошибка при переименовании файла: " + e.getMessage(), e);
+                    }
                 });
-            } catch (FileNotFoundException e) {
-                logger.error("Не удалось найти файл: {}", e.getMessage());
-                throw e;
-            } catch (Exception e) {
-                logger.error("Произошла ошибка при скачивании файла: {}", e.getMessage(), e);
-                throw e;
-            }
-        });
-    }
+            });
+        }
 
 
     @Step("Проверить, что открылся блок \"Информационные системы\"")

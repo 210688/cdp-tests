@@ -367,7 +367,7 @@ public class EtpSteps {
     }
 
     public static void verifyThatTheDocumentWasActuallyDeletedForTheGivenTypeStatusForPguV61(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ действительно удалился для заданного типа \"STATUS-FOR-PGU-V61\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ действительно удалился для заданного типа \"STATUS-FOR-PGU-V61\"" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)

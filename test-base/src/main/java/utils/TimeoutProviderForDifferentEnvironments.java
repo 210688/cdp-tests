@@ -51,6 +51,6 @@ public class TimeoutProviderForDifferentEnvironments {
 
 
     public static Duration  longestTimeout() {
-        return ofSeconds((IS_PROD || IS_PROD_CDP2) ? 400 : 60);
+        return ofSeconds((IS_PROD || IS_PROD_CDP2) ? 400 : 90);
     }
 }

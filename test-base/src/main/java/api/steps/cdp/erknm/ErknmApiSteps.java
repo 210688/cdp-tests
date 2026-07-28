@@ -109,7 +109,7 @@ public class ErknmApiSteps {
     }
 
     public static void checkUserMessageError(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" + expectedErrorUserMessage, () -> {
+        step("Проверить, что отображаемое сообщение об ошибке соответствует ожидаемому значению" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
@@ -253,7 +253,7 @@ public class ErknmApiSteps {
     }
 
     public static void verifyThatTheDocumentIsDeletedForTheGivenTypeInspection(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ удаляется для заданного типа \"INSPECTIONDECISION\"" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
