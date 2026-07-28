@@ -45,7 +45,7 @@ import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
 import static utils.SoftAssertUtils.assertAll;
-import static utils.filestore.FilestoreUtils.deleteFilesByNamePrefix;
+import static utils.filestore.FilestoreUtils.deleteFilesByNameSuffix;
 import static utils.filestore.FilestoreUtils.printFolderContent;
 
 @Epic("OASI")
@@ -1002,8 +1002,8 @@ public class FileStoreTest extends BaseFileStoreCleanup {
 
     @Test
     void deleteAllFilesPrefixInFolder() {
-        String folderId = "b7dea9f9-2310-4454-bdc6-9a029518b27a";
-        deleteFilesByNamePrefix(folderId, "autotest_");
+        String folderId = "998eee4c-0f81-4c8f-8784-64a004c5c6a6";
+        deleteFilesByNameSuffix(folderId, "_autotest.docx");
         printFolderContent(folderId);
     }
 }
