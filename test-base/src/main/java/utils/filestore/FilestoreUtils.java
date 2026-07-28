@@ -6,11 +6,13 @@ import models.cdp.filestore.folders.FolderContentResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Collections;
 import java.util.List;
 
 import static api.steps.cdp.fileStore.FileStoreSteps.searchFilesInFolder;
 import static api.steps.cdp.reporter.ReporterSteps.deleteFilesByIds;
 import static io.qameta.allure.Allure.step;
+import static java.util.Optional.ofNullable;
 
 public class FilestoreUtils {
     private static final Logger logger = LoggerFactory.getLogger(FilestoreUtils.class);
@@ -37,9 +39,11 @@ public class FilestoreUtils {
     }
 
     public static List<String> getVersionSeriesIds(FolderContentResponse folderContent) {
-        return folderContent.getFiles().stream()
-                        .map(FileInfo::getVersionSeriesId)
-                        .toList();
+        return ofNullable(folderContent.getFiles())
+                .orElse(Collections.emptyList())
+                .stream()
+                .map(FileInfo::getVersionSeriesId)
+                .toList();
     }
 
     public static void deleteAllFilesFromFolder(FileFolderData folder, int expectedHttpStatusCode) {

@@ -151,22 +151,21 @@ public class ReporterTests {
 
 
     @Test
-    @Flaky
     @AllureId("20301")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата конвертации Html")
     @Description("Проверить, что создаётся файл на превью результата конвертации html")
     void previewResultConverterFromHtml() {
-        Path downloadPath = Path.of(TEMP_PATH);
-        String expectedFileName = "html_converter.pdf";
+        final String expectedFileName = "html_convert.pdf";
+        final String expectedText = "Проверка работы конвертации html";
+        final Path downloadPath = Path.of(TEMP_PATH);
 
         File file = createTextFileWithContent(
                 TEMP_PATH,
-                "html_converter",
-                "Проверка работы конвертации html",
+                "html_convert",
+                expectedText,
                 "pdf"
         );
 
@@ -184,25 +183,31 @@ public class ReporterTests {
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
                 .setDstFileName(expectedFileName)
-                .setHtml("Проверка работы конвертации html");
+                .setHtml(expectedText);
 
-        Response response = converterFromHtmlRequest(converterData, SC_OK);
+        Response response =
+                converterFromHtmlRequest(converterData, SC_OK);
 
-        Path downloadedFile = downloadManager.downloadAndValidate(response, ".pdf");
+        Path downloadedFile =
+                downloadManager.downloadAndValidate(response, ".pdf");
+
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
 
         downloadManager.checkPdfPageCount(
-                downloadedFile.getFileName().toString(),
+                downloadedFileName,
                 1
         );
 
         downloadManager.checkPdfFileContent(
-                downloadedFile.getFileName().toString(),
-                "Проверка работы конвертации html"
+                downloadedFileName,
+                expectedText
         );
 
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
+
 
     @Test
     @AllureId("20274")

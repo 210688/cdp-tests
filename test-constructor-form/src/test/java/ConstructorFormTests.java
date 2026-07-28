@@ -1,4 +1,5 @@
 import api.steps.constructorForm2.FormRegistry;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -29,7 +30,6 @@ import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
 import static data.enums.ConstructorFormEnvironmentIds.getStringValue;
 import static data.enums.loadTestFiles.DocumentValueProviderCF.getDocumentValueCF;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
-import static helpers.constructorForm.ModelHelperr.setupTestDictionaryWithCleanup;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.FORM_REPORT;
 import static steps.AssertionService.*;
@@ -88,23 +88,27 @@ public class ConstructorFormTests {
         List<TestElementData> testData = List.of(
                 new TestElementData(1, "Тестовый элемент", 1)
         );
-        FormSetupResult result = setupTestDictionaryWithCleanup(
-                formRegistry,
-                DICTIONARY,
-                testData,
-                DEFAULT_ATTRIBUTES,
-                LONG_TEXT,
-                INTEGER,
-                LONG,
-                REAL_NUMBER,
-                DATE,
-                BOOLEAN,
-                JSON,
-                GUID);
+
+        FormSetupResult result = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(testData)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .withAdditionalAttributes(
+                        LONG_TEXT,
+                        INTEGER,
+                        LONG,
+                        REAL_NUMBER,
+                        DATE,
+                        BOOLEAN,
+                        JSON,
+                        GUID
+                )
+                .create();
+
 
         int dictionaryId = result.getDictionaryId();
 
-        addElement(dictionaryId, result.getDictionaryModel(), 200);
+        addElement(dictionaryId, result.getModel(), 200);
 
         String instanceId = getPivotInstanceId(String.valueOf(dictionaryId));
 
@@ -121,7 +125,10 @@ public class ConstructorFormTests {
 
         Response response = addFillFact(payload, instanceId, 200);
 
-        verifyTypedValues("Проверить все типы данных", response, List.of(
+        verifyTypedValues(
+                "Проверить все типы данных",
+                response,
+                List.of(
                 new ExpectedTypedValue("Тестовый длинный текст", "Clob"),
                 new ExpectedTypedValue(1212, "Integer"),
                 new ExpectedTypedValue(1234L, "Long"),
@@ -129,10 +136,12 @@ public class ConstructorFormTests {
                 new ExpectedTypedValue("2026-04-29T00:00:00Z", "Date"),
                 new ExpectedTypedValue(true, "Boolean"),
                 new ExpectedTypedValue(Map.of("description", "test"), "JSON"),
-                new ExpectedTypedValue("b271c56e-2a0c-46a6-8a3c-68ce72026303", "UUID")
+                new ExpectedTypedValue("b271c56e-2a0c-46a6-8a3c-68ce72026303", "UUID"
+                )
         ));
 
         savePivotChanges(instanceId, 200);
+
     }
 
     private ColumnData columnData(int column, Object value) {

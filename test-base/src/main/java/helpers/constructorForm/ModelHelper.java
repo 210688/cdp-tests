@@ -7,300 +7,292 @@ import models.dictionary.DictionaryModel;
 import models.dictionary.Element;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static steps.ShablonObjectSteps.*;
 
 /**
- * Вспомогательный класс для создания тестовых форм в конструкторе форм с различными настройками
+ * Вспомогательный класс для создания тестовых форм/объектов (словари, внешние словари, отчеты, показатели)
+ * в конструкторе форм с различными настройками.
+ * Builder-подход: вместо множества перегруженных-методов — читаемая цепочка вызовов.
+ * !!! Важно: registry.register(...) вызывается ТОЛЬКО после успешного создания модели, чтобы в cleanup не попадали "полу созданные" объекты.
  */
-public class ModelHelper {
+public final class ModelHelper {
 
-    /**
-     * Аттрибуты словаря по умолчанию
-     */
+    private static final int DEFAULT_TIMEOUT = 200;
+
+    private ModelHelper() {}
+
+    /** Атрибуты словаря по умолчанию */
     public static final List<String> DEFAULT_ATTRIBUTES = List.of("ID", "NAME", "ORD");
 
-    /**
-     * Элемент словаря по умолчанию 1
-     */
+    /** Элемент словаря по умолчанию 1 */
     public static final TestElementData DEFAULT_ELEMENT_1 = new TestElementData(
             1,
             "Тестовый элемент для проверки заполнения 1",
             1
     );
 
-    /**
-     * Элемент словаря по умолчанию 2
-     */
+    /** Элемент словаря по умолчанию 2 */
     public static final TestElementData DEFAULT_ELEMENT_2 = new TestElementData(
             2,
             "Тестовый элемент для проверки заполнения 2",
             2
     );
 
-    /**
-     * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ С ОЧИСТКОЙ
-     *
-     * @param formRegistry реестр форм для регистрации
-     */
-    public static ExternalDictionarySetupResult setupTestExternalDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType) {
+    // =========================================================================
+    // ENTRY
+    // =========================================================================
 
-        SuccessObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        formRegistry.register(dictionaryId);
-        return setupExternalDictionaryInternal(dictionaryId);
+    public static DictionaryBuilder dictionary(ObjectType objectType) {
+        return new DictionaryBuilder(objectType);
     }
 
-    /**
-     * СОЗДАЕТ ВНЕШНИй СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
-     * Используется для дебаг тестов с кастомными настройками
-     *
-     * @param objectType тип объекта словаря
-     */
-    public static ExternalDictionarySetupResult setupTestExternalDictionaryWithoutCleanup(ObjectType objectType) {
-        SuccessObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        return setupExternalDictionaryInternal(dictionaryId);
+    public static ExternalDictionaryBuilder externalDictionary(ObjectType objectType) {
+        return new ExternalDictionaryBuilder(objectType);
     }
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - полная версия с выбором типа объекта
-     * Используется для сложных тестов с кастомными элементами и атрибутами
-     *
-     * @param formRegistry         реестр форм для регистрации
-     * @param elementsData         кастомные элементы формы
-     * @param attributes           названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
-     * @param additionalAttributes дополнительные кастомные атрибуты
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType,
-            List<TestElementData> elementsData, List<String> attributes, Attribute... additionalAttributes) {
-
-        validateAttributes(attributes);
-
-        SuccessObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        String dictionaryName = dto.getName();
-        formRegistry.register(dictionaryId);
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
-                elementsData, attributes, additionalAttributes);
+    public static ReportBuilder report(ObjectType reportType) {
+        return new ReportBuilder(reportType);
     }
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - полная версия
-     * Используется для дебаг тестов с кастомными настройками
-     *
-     * @param objectType           тип объекта словаря
-     * @param elementsData         кастомные элементы словаря
-     * @param attributes           названия атрибутов (ID, NAME, DESCRIPTION и т.д.)
-     * @param additionalAttributes дополнительные кастомные атрибуты
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, List<TestElementData> elementsData,
-            List<String> attributes, Attribute... additionalAttributes) {
-
-        validateAttributes(attributes);
-
-        SuccessObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        String dictionaryName = dto.getName();
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
-                elementsData, attributes, additionalAttributes);
-    }
-
-    /**
-     * СОЗДАЕТ ОТЧЕТ С ОЧИСТКОЙ - минимальная версия
-     * Использует переданный dictionaryId для привязки отчета к словарю
-     */
-    public static ReportSetupResult setupTestReportWithCleanup(FormRegistry formRegistry, ObjectType reportType, int dictionaryId) {
-        SuccessObjectDto object = createObject(reportType);
-        int reportId = object.getId();
-        String code = object.getCode();
-        formRegistry.register(reportId);
-        createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
-        return new ReportSetupResult(reportId, code);
-    }
-
-    /**
-     * СОЗДАЕТ ОТЧЕТ БЕЗ ОЧИСТКИ - минимальная версия
-     * Использует переданный dictionaryId для привязки отчета к словарю
-     */
-    public static ReportSetupResult setupTestReportWithoutCleanup(ObjectType reportType, int dictionaryId) {
-        SuccessObjectDto object = createObject(reportType);
-        int reportId = object.getId();
-        String code = object.getCode();
-        createModelReport(String.valueOf(reportId), code, dictionaryId, 200);
-        return new ReportSetupResult(reportId, code);
-    }
-
-    /**
-     * СОЗДАЕТ ПОКАЗАТЕЛЬ БЕЗ ОЧИСТКИ - минимальная версия
-     */
-    public void createIndicatorWithoutCleanup(ObjectType indicatorType) {
-        SuccessObjectDto object = createObject(indicatorType);
+    public static IndicatorBuilder indicator(ObjectType indicatorType) {
+        return new IndicatorBuilder(indicatorType);
     }
 
     // =========================================================================
-    // ВЕРСИИ С ЭЛЕМЕНТАМИ ПО УМОЛЧАНИЮ АТРИБУТЫ ОБЯЗАТЕЛЬНЫ
+    // BUILDERS
     // =========================================================================
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - с элементами по умолчанию
-     * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
-     *
-     * @param attributes           названия атрибутов обязательный параметр
-     * @param additionalAttributes дополнительные кастомные атрибуты
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType,
-            List<String> attributes, Attribute... additionalAttributes) {
+    public static final class DictionaryBuilder {
+        private final ObjectType objectType;
 
-        validateAttributes(attributes);
+        private FormRegistry cleanupRegistry;
+        private List<TestElementData> elementsData;
+        private List<String> attributes;
+        private String dictionaryName;
+        private Attribute[] additionalAttributes;
+        private int timeout = DEFAULT_TIMEOUT;
 
-        return setupTestDictionaryWithCleanup(formRegistry, objectType,
-                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes, additionalAttributes);
+        private DictionaryBuilder(ObjectType objectType) {
+            this.objectType = requireNonNull(objectType, "objectType");
+        }
+
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
+        public DictionaryBuilder registerForCleanup(FormRegistry formRegistry) {
+            this.cleanupRegistry = requireNonNull(formRegistry, "formRegistry");
+            return this;
+        }
+
+        /** Использовать элементы по умолчанию */
+        public DictionaryBuilder withDefaultElements() {
+            this.elementsData = List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2);
+            return this;
+        }
+
+        /** Задать кастомные элементы */
+        public DictionaryBuilder withElements(List<TestElementData> elementsData) {
+            this.elementsData = requireNonNull(elementsData, "elementsData");
+            return this;
+        }
+
+        /** Использовать атрибуты по умолчанию */
+        public DictionaryBuilder withDefaultAttributes() {
+            this.attributes = DEFAULT_ATTRIBUTES;
+            return this;
+        }
+
+        /** Задать атрибуты */
+        public DictionaryBuilder withAttributes(List<String> attributes) {
+            this.attributes = requireNonNull(attributes, "attributes");
+            return this;
+        }
+
+        /** Переопределить имя словаря (по умолчанию берётся из dto) */
+        public DictionaryBuilder withName(String dictionaryName) {
+            this.dictionaryName = requireNonNull(dictionaryName, "dictionaryName");
+            return this;
+        }
+
+        /** Дополнительные атрибуты (можно не вызывать — тогда будет пусто) */
+        public DictionaryBuilder withAdditionalAttributes(Attribute... additionalAttributes) {
+            this.additionalAttributes = (additionalAttributes != null) ? additionalAttributes : new Attribute[0];
+            return this;
+        }
+
+        public DictionaryBuilder withTimeout(int timeout) {
+            if (timeout <= 0) throw new IllegalArgumentException("timeout must be > 0");
+            this.timeout = timeout;
+            return this;
+        }
+
+        public FormSetupResult create() {
+            List<TestElementData> finalElements = (elementsData != null)
+                    ? elementsData
+                    : List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2);
+
+            List<String> finalAttributes = (attributes != null)
+                    ? attributes
+                    : DEFAULT_ATTRIBUTES;
+
+            Attribute[] finalAdditionalAttrs = (additionalAttributes != null)
+                    ? additionalAttributes
+                    : new Attribute[0];
+
+            validateNonEmpty(finalAttributes, "attributes");
+            validateNonEmpty(finalElements, "elementsData");
+
+            SuccessObjectDto dto = createObject(objectType);
+            int dictionaryId = dto.getId();
+
+            String code = dto.getCode();
+            String name = (dictionaryName != null) ? dictionaryName : dto.getName();
+
+            // Создаем модель важно: если упадет — не регистрируем id в cleanup
+            createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name, timeout, finalAdditionalAttrs);
+
+            // Регистрируем только после успешного создания модели
+            if (cleanupRegistry != null) {
+                cleanupRegistry.register(dictionaryId);
+            }
+
+            List<Element> elements = finalElements.stream()
+                    .map(TestElementData::toElement)
+                    .toList();
+
+            DictionaryModel model = new DictionaryModel(finalAttributes, elements);
+            return new FormSetupResult(dictionaryId, model);
+        }
     }
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - с элементами по умолчанию
-     * Атрибуты обязательны - использовать DEFAULT_ATTRIBUTES или кастомные
-     *
-     * @param attributes           названия атрибутов обязательный параметр
-     * @param additionalAttributes дополнительные кастомные атрибуты
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, List<String> attributes, Attribute... additionalAttributes) {
+    public static final class ExternalDictionaryBuilder {
+        private final ObjectType objectType;
 
-        validateAttributes(attributes);
+        private FormRegistry registry;
+        private int timeout = DEFAULT_TIMEOUT;
 
-        return setupTestDictionaryWithoutCleanup(objectType,
-                List.of(DEFAULT_ELEMENT_1, DEFAULT_ELEMENT_2), attributes, additionalAttributes);
+        private ExternalDictionaryBuilder(ObjectType objectType) {
+            this.objectType = requireNonNull(objectType, "objectType");
+        }
+
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
+        public ExternalDictionaryBuilder registerForCleanup(FormRegistry formRegistry) {
+            this.registry = requireNonNull(formRegistry, "formRegistry");
+            return this;
+        }
+
+        public ExternalDictionaryBuilder withTimeout(int timeout) {
+            if (timeout <= 0) throw new IllegalArgumentException("timeout must be > 0");
+            this.timeout = timeout;
+            return this;
+        }
+
+        public ExternalDictionarySetupResult create() {
+            SuccessObjectDto dto = createObject(objectType);
+            int dictionaryId = dto.getId();
+
+            // Создаем внешний словарь
+            createExternalDictionary(String.valueOf(dictionaryId), timeout);
+
+            // Регистрируем только после успешного создания
+            if (registry != null) {
+                registry.register(dictionaryId);
+            }
+
+            return new ExternalDictionarySetupResult(dictionaryId);
+        }
     }
 
-    // =========================================================================
-    // МИНИМАЛЬНЫЕ ВЕРСИИ С АТРИБУТАМИ ПО УМОЛЧАНИЮ
-    // =========================================================================
+    public static final class ReportBuilder {
+        private final ObjectType reportType;
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ С ОЧИСТКОЙ - минимальная версия
-     * Использует элементы и атрибуты по умолчанию
-     * Идеально для простых базовых тестов
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(FormRegistry formRegistry, ObjectType objectType) {
-        return setupTestDictionaryWithCleanup(formRegistry, objectType, DEFAULT_ATTRIBUTES);
+        private FormRegistry registry;
+        private Integer dictionaryId;
+        private int timeout = DEFAULT_TIMEOUT;
+
+        private ReportBuilder(ObjectType reportType) {
+            this.reportType = requireNonNull(reportType, "reportType");
+        }
+
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
+        public ReportBuilder registerForCleanup(FormRegistry formRegistry) {
+            this.registry = requireNonNull(formRegistry, "formRegistry");
+            return this;
+        }
+
+        /** Привязать отчёт к словарю (обязательно) */
+        public ReportBuilder forDictionary(int dictionaryId) {
+            if (dictionaryId <= 0) throw new IllegalArgumentException("dictionaryId must be > 0");
+            this.dictionaryId = dictionaryId;
+            return this;
+        }
+
+        public ReportBuilder withTimeout(int timeout) {
+            if (timeout <= 0) throw new IllegalArgumentException("timeout must be > 0");
+            this.timeout = timeout;
+            return this;
+        }
+
+        public ReportSetupResult create() {
+            if (dictionaryId == null) {
+                throw new IllegalStateException("dictionaryId is required. Call forDictionary(dictionaryId).");
+            }
+
+            SuccessObjectDto dto = createObject(reportType);
+            int reportId = dto.getId();
+            String code = dto.getCode();
+
+            // Создаем модель отчета важно: если упадет — не регистрируем id в cleanup
+            createModelReport(String.valueOf(reportId), code, dictionaryId, timeout);
+
+            // Регистрируем только после успешного создания модели
+            if (registry != null) {
+                registry.register(reportId);
+            }
+
+            return new ReportSetupResult(reportId, code);
+        }
     }
 
-    /**
-     * СОЗДАЕТ СЛОВАРЬ БЕЗ ОЧИСТКИ - минимальная версия
-     * Использует элементы и атрибуты по умолчанию
-     * Идеально для простых базовых тестов
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(ObjectType objectType) {
-        return setupTestDictionaryWithoutCleanup(objectType, DEFAULT_ATTRIBUTES);
-    }
+    public static final class IndicatorBuilder {
+        private final ObjectType indicatorType;
 
-    // =========================================================================
-    // ВЕРСИИ БЕЗ ДОПОЛНИТЕЛЬНЫХ АТРИБУТОВ
-    // =========================================================================
+        private FormRegistry registry;
 
-    /**
-     * Создает словарь с очисткой - без дополнительных атрибутов с кастомными данными в словаре
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType,
-            List<TestElementData> elementsData, List<String> attributes) {
+        private IndicatorBuilder(ObjectType indicatorType) {
+            this.indicatorType = requireNonNull(indicatorType, "indicatorType");
+        }
 
-        return setupTestDictionaryWithCleanup(formRegistry,
-                objectType,
-                elementsData,
-                attributes,
-                new Attribute[0]);
-    }
+        /** Зарегистрировать созданный объект в FormRegistry (для последующей очистки) */
+        public IndicatorBuilder registerForCleanup(FormRegistry formRegistry) {
+            this.registry = requireNonNull(formRegistry, "formRegistry");
+            return this;
+        }
 
-    /**
-     * Создает словарь без очистки - без дополнительных атрибутов с кастомными данными в словаре
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, List<TestElementData> elementsData, List<String> attributes) {
+        /** Возвращаем dto, чтобы можно было использовать id/code при необходимости */
+        public SuccessObjectDto create() {
+            SuccessObjectDto dto = createObject(indicatorType);
 
-        return setupTestDictionaryWithoutCleanup(objectType, elementsData, attributes, new Attribute[0]);
-    }
+            if (registry != null) {
+                registry.register(dto.getId());
+            }
 
-    /**
-     * Создает словарь с очисткой - с элементами по умолчанию, без дополнительных атрибутов
-     */
-    public static FormSetupResult setupTestDictionaryWithCleanup(
-            FormRegistry formRegistry, ObjectType objectType, List<String> attributes) {
-
-        return setupTestDictionaryWithCleanup(formRegistry, objectType, attributes, new Attribute[0]);
-    }
-
-    /**
-     * Создает словарь без очистки - с элементами по умолчанию, без дополнительных атрибутов
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, List<String> attributes) {
-
-        return setupTestDictionaryWithoutCleanup(objectType, attributes, new Attribute[0]);
-    }
-
-    /**
-     * Создает словарь без очистки - с кастомным именем
-     */
-    public static FormSetupResult setupTestDictionaryWithoutCleanup(
-            ObjectType objectType, String dictionaryName, List<TestElementData> elementsData,
-            List<String> attributes, Attribute... additionalAttributes) {
-
-        validateAttributes(attributes);
-
-        SuccessObjectDto dto = createObject(objectType);
-        int dictionaryId = dto.getId();
-        return setupDictionaryInternal(dictionaryId, dto.getCode(), dictionaryName,
-                elementsData, attributes, additionalAttributes);
-    }
-
-    // =========================================================================
-    // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
-    // =========================================================================
-
-    /**
-     * Проверяет что переданы атрибуты словаря
-     *
-     * @throws IllegalArgumentException если атрибуты не переданы
-     */
-    private static void validateAttributes(List<String> attributes) {
-        if (attributes == null || attributes.isEmpty()) {
-            throw new IllegalArgumentException("Атрибуты словаря обязательны");
+            return dto;
         }
     }
 
     // =========================================================================
-    // ВНУТРЕННИЙ МЕТОД РЕАЛИЗАЦИИ
+    // HELPERS
     // =========================================================================
 
-    /**
-     * Внутренний метод создания форм
-     */
-    private static FormSetupResult setupDictionaryInternal(
-            int dictionaryId, String code, String name, List<TestElementData> elementsData,
-            List<String> defaultAttributes, Attribute... additionalAttributes) {
-
-        createModelDictionaryAttributes(String.valueOf(dictionaryId), code, name,
-                200, additionalAttributes);
-
-        List<Element> elements = elementsData.stream()
-                .map(TestElementData::toElement)
-                .collect(Collectors.toList());
-
-        DictionaryModel dictionaryElementData = new DictionaryModel(defaultAttributes, elements);
-        return new FormSetupResult(dictionaryId, dictionaryElementData);
+    private static <T> T requireNonNull(T value, String name) {
+        if (value == null) throw new IllegalArgumentException(name + " must not be null");
+        return value;
     }
 
-    private static ExternalDictionarySetupResult setupExternalDictionaryInternal(int externalDictionaryId) {
-        createExternalDictionary(String.valueOf(externalDictionaryId), 200);
-        return new ExternalDictionarySetupResult(externalDictionaryId);
+    private static <T> void validateNonEmpty(List<T> list, String name) {
+        if (list == null || list.isEmpty()) {
+            throw new IllegalArgumentException(name + " must not be null or empty");
+        }
     }
 }

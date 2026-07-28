@@ -387,7 +387,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse copyResponse = copyFileInFolder(copyRequest, SC_OK);
         String copyFullFileId = getFileId(copyResponse);
 
-        //addFileToDelete(copyFullFileId);
+        addFileToDelete(copyFullFileId);
 
         checkFileIdChanged(
                 sourceFullFileId,

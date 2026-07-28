@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.FormRegistry;
 import api.steps.constructorForm2.PivotInstanceSteps;
+import helpers.constructorForm.ModelHelper;
 import helpers.junit.annotations.DeleteObjectFromCreate;
 import helpers.junit.annotations.Layer;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -19,7 +20,7 @@ import java.util.List;
 import static api.steps.constructorForm2.ObjectApi.createObject;
 import static api.steps.constructorForm2.ObjectSteps.deleteObjectAndVerify;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
-import static helpers.constructorForm.ModelHelper.*;
+import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
 import static helpers.constructorForm.ObjectType.INDICATOR;
 import static java.lang.String.valueOf;
@@ -44,17 +45,27 @@ public class IndicatorConstructorFormTests {
     @DisplayName("Добавить элементы и факты в показатель")
     @Description("Проверить, что выводит информацию о справочнике, а также сохраняет данные")
     void addElementsAndFactsInIndicator(FormRegistry formRegistry) {
+
         SuccessObjectDto successObjectDto = createObject(INDICATOR);
         int indicatorId = successObjectDto.getId();
 
         try {
-            FormSetupResult mainDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
-            int mainDictionaryId = mainDictionary.getDictionaryId();
-            addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
 
-            FormSetupResult linkedDictionary = setupTestDictionaryWithCleanup(formRegistry, DICTIONARY);
+            FormSetupResult mainDictionary = ModelHelper.dictionary(DICTIONARY)
+                    .registerForCleanup(formRegistry)
+                    .create();
+
+            int mainDictionaryId = mainDictionary.getDictionaryId();
+
+            addElement(mainDictionaryId, mainDictionary.getModel(), 200);
+
+            FormSetupResult linkedDictionary = ModelHelper.dictionary(DICTIONARY)
+                    .registerForCleanup(formRegistry)
+                    .create();
+
             int linkedDictionaryId = linkedDictionary.getDictionaryId();
-            addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
+
+            addElement(linkedDictionaryId, linkedDictionary.getModel(), 200);
 
             Response response = createObjectIndicator(
                     valueOf(indicatorId),
@@ -79,6 +90,7 @@ public class IndicatorConstructorFormTests {
     @DisplayName("Добавить в ячейку показателя тестовые данные с разными типовыми значениями")
     @Description("Проверить, что в ячейку показателя добавляются заполненные тестовые данные с разными типами данных")
     void addStringDataInCellsIndicator(FormRegistry formRegistry) {
+
         List<TestElementData> linkedDict = List.of(
                 new TestElementData(1, "Тестовый элемент для проверки добавления строк", 1),
                 new TestElementData(2, "Тестовый элемент для проверки добавления чисел", 2),
@@ -95,13 +107,25 @@ public class IndicatorConstructorFormTests {
         SuccessObjectDto successObjectDto = createObject(INDICATOR);
         int indicatorId = successObjectDto.getId();
 
-        FormSetupResult mainDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY, mainDict, DEFAULT_ATTRIBUTES);
-        int mainDictionaryId = mainDictionary.getDictionaryId();
-        addElement(mainDictionaryId, mainDictionary.getDictionaryModel(), 200);
+        FormSetupResult mainDictionary = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(mainDict)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
 
-        FormSetupResult linkedDictionary = setupTestDictionaryWithoutCleanup(DICTIONARY, linkedDict, DEFAULT_ATTRIBUTES);
+        int mainDictionaryId = mainDictionary.getDictionaryId();
+
+        addElement(mainDictionaryId, mainDictionary.getModel(), 200);
+
+        FormSetupResult linkedDictionary = ModelHelper.dictionary(DICTIONARY)
+                .registerForCleanup(formRegistry)
+                .withElements(linkedDict)
+                .withAttributes(DEFAULT_ATTRIBUTES)
+                .create();
+
         int linkedDictionaryId = linkedDictionary.getDictionaryId();
-        addElement(linkedDictionaryId, linkedDictionary.getDictionaryModel(), 200);
+
+        addElement(linkedDictionaryId, linkedDictionary.getModel(), 200);
 
         createObjectIndicator(valueOf(indicatorId), valueOf(mainDictionaryId), valueOf(linkedDictionaryId), 200);
         String pivotInstanceGuid = PivotInstanceSteps.getPivotInstanceId(String.valueOf(indicatorId));
