@@ -2284,6 +2284,7 @@ public class AddressesTests {
                 expectedResponse, response);
     }
 
+    @Test
     @AllureId("34535")
     @Owner("Gordienko")
     @Layer("api")
@@ -2774,7 +2775,7 @@ public class AddressesTests {
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Поиск документов заданного типа по узлам JSON с недостающими правами")
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с недостающими правами")
-            void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
+    void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
                 ("BUILDING", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
@@ -2788,7 +2789,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Поиск документов заданного типа по узлам JSON с методом get")
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом get")
-            void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
                 ("BUILDING", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
