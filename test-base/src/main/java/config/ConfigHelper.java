@@ -131,6 +131,6 @@ public final class ConfigHelper {
     }
 
     public static String getDbUrl1() {
-        return appConfig().dbUrl();
+        return appConfig().db1Url1();
     }
 }
