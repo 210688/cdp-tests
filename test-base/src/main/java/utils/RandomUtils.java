@@ -5,16 +5,21 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.font.PDType0Font;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.xwpf.usermodel.XWPFParagraph;
+import org.apache.poi.xwpf.usermodel.XWPFRun;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.security.SecureRandom;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -238,6 +243,54 @@ public class RandomUtils {
         }
 
         return file;
+    }
+
+    public static File createDocxFileWithContent(
+            String directoryPath,
+            String fileName,
+            String content
+    ) {
+        if (content == null || content.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Текст для записи в DOCX не должен быть пустым"
+            );
+        }
+
+        Path filePath = prepareFilePath(
+                directoryPath,
+                fileName,
+                "docx"
+        );
+
+        try {
+            Files.createDirectories(filePath.getParent());
+
+            try (XWPFDocument document = new XWPFDocument();
+                 OutputStream outputStream = Files.newOutputStream(
+                         filePath,
+                         StandardOpenOption.CREATE,
+                         StandardOpenOption.TRUNCATE_EXISTING
+                 )) {
+
+                XWPFParagraph paragraph = document.createParagraph();
+                XWPFRun run = paragraph.createRun();
+                run.setText(content);
+
+                document.write(outputStream);
+            }
+
+            logger.info("DOCX файл успешно создан: {}", filePath);
+
+            return filePath.toFile();
+
+        } catch (IOException e) {
+            logger.error("Ошибка при создании DOCX файла: {}", filePath, e);
+
+            throw new RuntimeException(
+                    "Не удалось создать DOCX файл: " + filePath,
+                    e
+            );
+        }
     }
 
     public static File createPdfFileWithText(

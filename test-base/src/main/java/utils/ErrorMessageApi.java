@@ -80,6 +80,7 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
@@ -171,15 +172,19 @@ public enum ErrorMessageApi {
     ERROR_RECEIVING_DOCUMENT_ADDRESS_DELETE("Удаление документа: ресурс не найден, Ошибка удаления документа Адрес., Ошибка получения документа Адрес., Документ не найден."),
     GETTING_NUMBER_OF_DOCUMENTS("Получение количества документов заданного типа: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_ONE("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 1"),
+    SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_BUILDING("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: BUILDING,BUILDING"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Получение документа заданного типа по идентификатору: ресурс не найден, Тип документа не поддерживается."),
-
     ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS("Получение документа: ресурс не найден, Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
+    ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS_ADDRESS("Получение документа заданного типа по идентификатору: ресурс не найден, Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Поиск документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED("Поиск идентификаторов документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
+    SEARCH_DOCUMENT_TYPE_IS_NOT_JSON("Поиск идентификаторов документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
+    SEARCH_DOCUMENT_TYPE_IS_NOT_JSON_DOCUMENT_INVALID_DOCUMENT("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 1"),
     FOR_INPUT_STRING_REQUEST("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"REQUEST\""),
     DOCUMENT_NULL_ADDRESSES("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token"),
     FOR_INPUT_STRING_NULL("org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'int'; nested exception is java.lang.NumberFormatException: For input string: \"NULL\""),

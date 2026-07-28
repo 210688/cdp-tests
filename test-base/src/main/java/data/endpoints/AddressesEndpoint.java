@@ -6,6 +6,7 @@ import lombok.Getter;
 public enum AddressesEndpoint {
 
     ADDRESSES_CRUD_FIND("app/sys/addresses/crud/find/"),
+    ADDRESSES_CRUD_FIND_IDS("app/sys/addresses/crud/findIds/"),
     ADDRESSES_FIND_BY_UNOM("app/sys/addresses/address/findByUnom/"),
     ADDRESSES_CRUD_UPDATE("app/sys/addresses/crud/update/"),
     ADDRESSES_UPDATE_ID("app/sys/addresses/address/"),
