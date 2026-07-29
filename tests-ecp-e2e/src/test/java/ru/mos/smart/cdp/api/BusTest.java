@@ -211,6 +211,7 @@ public class BusTest {
         clearTempDirectory(TEMP_PATH);
     }
 
+
     @Test
     @AllureId("24686")
     @Owner("Gordienko")
@@ -245,5 +246,6 @@ public class BusTest {
         clearTempDirectory(TEMP_PATH);
     }
 }
+
 
 

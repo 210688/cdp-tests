@@ -18,8 +18,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import utils.download.FileDownloadManager;
 
 import java.io.File;
@@ -47,14 +45,13 @@ import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
 import static utils.SoftAssertUtils.assertAll;
-import static utils.filestore.FilestoreUtils.deleteFilesByNamePrefix;
+import static utils.filestore.FilestoreUtils.deleteFilesByNameSuffix;
 import static utils.filestore.FilestoreUtils.printFolderContent;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("FILESTORE")
 public class FileStoreTest extends BaseFileStoreCleanup {
-    private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
     private static final String SYSTEM_CODE = "AUTOTEST";
     private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
     private static final int EXPECTED_FILE_SIZE = 12408;
@@ -148,6 +145,8 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         );
 
         assertAll();
+
+        clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -177,7 +176,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
 
         FileFolderData moveRequest = setFileIdAndFolderId(
                 trimmedFileId,
-                getIdValue("FOLDER_FOR_COPY_FILE"),
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
                 SYSTEM_CODE
         );
 
@@ -314,12 +313,12 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     @DisplayName("Получить файл в папке по имени")
     @Description("Проверить, что получаем файл в папке по имени")
     void shouldGetFileInFolderByName() {
-        String fileName = "converter.doc";
-        int expectedFileSize = 22528;
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
 
         FileFolderData requestData = createFileRequest();
         FileByNameRequest fileByNameRequest =
-                setParentFolderId(fileName, getIdValue("FOLDER_ID_REPORTER"));
+                setParentFolderId(fileName, getIdValue("FOLDER_ID"));
 
         FilesInfoWrapperResponse response =
                 getFileByName(fileByNameRequest, requestData, SC_OK);
@@ -328,6 +327,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
                 response,
                 fileName,
                 expectedFileSize);
+
         assertAll();
     }
 
@@ -382,7 +382,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
 
         FileFolderData copyRequest = setFileIdAndFolderId(
                 sourceTrimmedFileId,
-                getIdValue("FOLDER_FOR_COPY_FILE"),
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
                 SYSTEM_CODE
         );
 
@@ -445,13 +445,13 @@ public class FileStoreTest extends BaseFileStoreCleanup {
     @DisplayName("Поиск файлов по идентификаторам")
     @Description("Проверить, что осуществляется поиск файлов по идентификаторам")
     void shouldSearchFilesByIdentifier() {
-        String fileName = "converter.doc";
-        int expectedFileSize = 22528;
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
 
         FileFolderData request = new FileFolderData()
                 .setSystemCode(SYSTEM_CODE);
 
-        List<String> fileIds = List.of(getIdValue("FILES_ID_INFO"));
+        List<String> fileIds = List.of(getIdValue("FILES_ID_SEARCH"));
 
         FilesInfoWrapperResponse response =
                 getFileForIdentificator(request, fileIds, SC_OK);
@@ -782,6 +782,29 @@ public class FileStoreTest extends BaseFileStoreCleanup {
                 expectedResponse, response);
     }
 
+    @Test
+    @AllureId("20289")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить все ЭП файла в одном контейнере")
+    @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
+    void getAllEpOfFileInOneContainer() {
+        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
+                getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
 
     @Test
     @AllureId("24308")
@@ -996,8 +1019,8 @@ public class FileStoreTest extends BaseFileStoreCleanup {
 
     @Test
     void deleteAllFilesPrefixInFolder() {
-        String folderId = "887c116b-7e20-44b5-a32f-166cf623f8c6";
-        deleteFilesByNamePrefix(folderId, "autotest_");
+        String folderId = "998eee4c-0f81-4c8f-8784-64a004c5c6a6";
+        deleteFilesByNameSuffix(folderId, "_autotest.docx");
         printFolderContent(folderId);
     }
 }

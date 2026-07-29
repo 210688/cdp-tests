@@ -123,7 +123,6 @@ public class FileStoreSteps {
                     .multiPart("signature", signature)
                     .post(FILESTORE_ENDPOINT.getUrl() + createSign)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
             return response.as(SignAttrResponseItem.class);
@@ -309,6 +308,7 @@ public class FileStoreSteps {
             Response response = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(VersionModel.class);
@@ -1272,8 +1272,9 @@ public class FileStoreSteps {
 
     public static void verifyThatTheFolderIsActuallyBeingDeleted(ErknmData errorMessage, String expectedErrorUserMessage,
                                                                  String eventId) {
-        step("Проверить, что действительно удаляется папка" , () -> {
-String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+        step("Проверить, что действительно удаляется папка" + expectedErrorUserMessage, () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = String.format(expectedErrorUserMessage, eventId).trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
@@ -1305,7 +1306,6 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
         });
     }
 
-
     public static Response startTheProcessOfArchivingFolderFiles(String systemCode, int expectedStatusCode) {
         return step("Запустить процесс архивирования файлов папки", () -> {
             String url = format("%s?systemCode=%s", FILESTORE_V2_ZIP_ZIP_FOLDER_ASYNC.getUrl(), systemCode);
@@ -1329,12 +1329,16 @@ String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).tr
         });
     }
 
-    public static void getInformationAboutTheRunningArchivingProcess(String systemCode,
-                                                                     String threadId,
-                                                                     int expectedStatusCode) {
+    public static void getInformationAboutTheRunningArchivingProcess(
+            String systemCode,
+            String threadId,
+            int expectedStatusCode) {
+
         step("Получить информацию о запущенном процессе архивирования", () -> {
             String url = format("%s/%s?systemCode=%s",
-                    FILESTORE_V2_ZIP_ZIP_PROCESS_INFO.getUrl(), threadId, systemCode);
+                    FILESTORE_V2_ZIP_ZIP_PROCESS_INFO.getUrl(),
+                    threadId,
+                    systemCode);
 
             Response response = givenServiceUser()
                     .get(url)
