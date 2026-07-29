@@ -36,4 +36,17 @@ public class BpmManagerApiSteps {
             return response;
         });
     }
+
+    public static Response getListOfApplicationApplicationsWithOneEmptyFieldSystemCode(int httpStatusCode) {
+        return step("Получить список прикладных приложений с одним пустым полем \"systemCode\"", () -> {
+            String url = String.format("/%s/", BPM_MANAGER_APPREGISTRY_ALL.getUrl());
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
 }

@@ -15,6 +15,7 @@ import java.io.IOException;
 import static api.steps.cdp.bpmManager.BpmManagerApiSteps.checkThatTheRequestIsBeingSentAndReceiveCode200;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.FileUtils.readStringFromFile;
 
@@ -43,9 +44,23 @@ public class BpmManagerTests {
     @DisplayName("Получить список прикладных приложений")
     @Description("Проверить, что получаем список прикладных приложений")
     void getListOfApplicationApplications() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE"));
         Response response = BpmManagerApiSteps.getListOfApplicationApplications("AUTOTEST", SC_OK);
         checkJsonEquality("Проверить, что получаем список прикладных приложений",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34956")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("positive"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список прикладных приложений с одним пустым полем \"systemCode\"")
+    @Description("Проверить, что получаем список прикладных приложений с одним пустым полем \"systemCode\"")
+    void getListOfApplicationApplicationsWithOneEmptyFieldSystemCode() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE"));
+        Response response = BpmManagerApiSteps.getListOfApplicationApplicationsWithOneEmptyFieldSystemCode(SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем список прикладных приложений",
+                expectedResponse, response, "code", "AUTOTEST");
     }
 }

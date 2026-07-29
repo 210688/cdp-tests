@@ -591,6 +591,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
         stageValues.put("SYSTEM_CODE", "UGD");
+        stageValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/response.json");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         stageValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         stageValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
@@ -1257,6 +1258,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
+        preProdValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/response.json");
         preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         preProdValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/preprod/response.json");
@@ -1439,6 +1441,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "8d6c7601-86c8-443d-88ab-8ad1f8482498");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM", "AUTOTEST");
         prodValues.put("CATALOGS_SPECS_ID", "4235");
+        prodValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/response.json");
         prodValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "34b19ea0-5c98-4504-ab33-a45ee2b8a4f9");
         prodValues.put("MDM_API_V1_USERS_GROUPS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_groups/response.json");
         prodValues.put("MDM_API_V1_USERS_GROUP_RESPONSE", "filesForTests/mdm/mdm_api_v1_users_group/response.json");
