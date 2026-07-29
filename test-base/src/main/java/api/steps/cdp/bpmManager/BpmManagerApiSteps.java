@@ -3,7 +3,8 @@ package api.steps.cdp.bpmManager;
 import io.restassured.response.Response;
 
 import static authorization.spec.AuthSpec.givenServiceUser;
-import static data.endpoints.BpmEndpoint.BPM_MANAGER_BPMYTASKS;
+import static data.endpoints.BpmManagerEndpoint.BPM_MANAGER_APPREGISTRY_ALL;
+import static data.endpoints.BpmManagerEndpoint.BPM_MANAGER_BPMYTASKS;
 import static helpers.BaseApiSteps.checkStatusCode;
 import static io.qameta.allure.Allure.step;
 
@@ -20,6 +21,19 @@ public class BpmManagerApiSteps {
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
+        });
+    }
+
+    public static Response getListOfApplicationApplications(String systemCode, int httpStatusCode) {
+        return step("Получить список прикладных приложений", () -> {
+            String url = String.format("/%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_ALL.getUrl(), systemCode);
+            Response response = givenServiceUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
         });
     }
 }

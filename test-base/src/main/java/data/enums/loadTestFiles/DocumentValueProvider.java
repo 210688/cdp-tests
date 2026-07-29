@@ -621,6 +621,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         stageValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/stage/response.json");
         stageValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
+        stageValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/response.json");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
         stageValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/stage/response.json");
@@ -677,6 +678,7 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_USER_TASKS", "filesForTests/bpm/preprod/response.json");
         preProdValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesPreprod.json");
         preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
+        preProdValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/response.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/preprod/response.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN", "0316240000000000000605543");
         preProdValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/preprod/response.json");
@@ -1264,6 +1266,7 @@ public class DocumentValueProvider {
 
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
+        prodValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/response.json");
         prodValues.put("DICTIONARY_JSON_ID", "08e8f23f-f183-4cbd-8048-a711b1830d35");
         prodValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         prodValues.put("RNIP_DOCID_DOCUMENT", "918ae6ad-b774-4724-b208-50c9b8acbd1e");
