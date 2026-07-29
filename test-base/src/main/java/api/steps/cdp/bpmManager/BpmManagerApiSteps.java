@@ -109,7 +109,6 @@ public class BpmManagerApiSteps {
             Response response = givenAuthUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
