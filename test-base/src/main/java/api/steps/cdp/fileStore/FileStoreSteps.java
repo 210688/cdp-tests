@@ -329,7 +329,6 @@ public class FileStoreSteps {
                     .then()
                     .extract()
                     .response();
-
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
         });

@@ -21,6 +21,8 @@ import static utils.SoftAssertUtils.softAssertions;
 
 public class CheckSignFilesAttributes {
 
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     public static void assertSignatureCertificate(CertAttrsItem certAttrsItem,
                                                   ExpectedCertData expectedData) {
 
@@ -87,15 +89,16 @@ public class CheckSignFilesAttributes {
         });
     }
 
-    public static void checkFileSignatureResponse(Response actualResponse, String expectedSignatureJson) {
-        step("Проверить, что приходит ответ от сервера json созданной подписи", () -> {
-            ObjectMapper mapper = new ObjectMapper();
+    public static void checkFileSignatureResponse(Response actualResponse, String expectedJson) {
+        step("Проверить, что ответ сервера соответствует ожидаемой подписи файла", () -> {
             try {
-                JsonNode expectedSignatureJsonNode = mapper.readTree(expectedSignatureJson);
-                JsonNode actualSignatureJsonNode = mapper.readTree(actualResponse.getBody().asString());
-                assertEquals(expectedSignatureJsonNode, actualSignatureJsonNode, "Ответ от сервера не соответствует ожидаемым ЭП файла.");
+                JsonNode expected = OBJECT_MAPPER.readTree(expectedJson);
+                JsonNode actual = OBJECT_MAPPER.readTree(actualResponse.getBody().asString());
+
+                assertEquals(expected, actual,
+                        "Ответ сервера не соответствует ожидаемой подписи файла.");
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка при обработке JSON для ЭП файла: " + e.getMessage(), e);
+                throw new IllegalStateException("Ошибка при обработке JSON", e);
             }
         });
     }

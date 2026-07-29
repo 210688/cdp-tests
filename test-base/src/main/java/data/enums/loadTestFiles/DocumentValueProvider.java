@@ -54,8 +54,6 @@ public class DocumentValueProvider {
         stageValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/stage/response.json");
         stageValues.put("BPM_USER_TASKS", "filesForTests/bpm/stage/response.json");
         stageValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesStage.json");
-        stageValues.put("ONE_SIGN_IN_FILE", "filesForTests/filestore/oneSignInFile/oneSignFilesStage.json");
-        stageValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
         stageValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/stage/response.json");
         stageValues.put("RNIP_PAYMENT_CHARGE_UIN", "0355071400000000000200195");

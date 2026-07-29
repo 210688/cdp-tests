@@ -408,7 +408,6 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         clearTempDirectory(TEMP_PATH);
     }
 
-
     @Test
     @AllureId("23478")
     @Owner("Soldatov")

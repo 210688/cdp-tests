@@ -23,8 +23,9 @@ public class FilestoreDataForDifferentEnvironments {
     private static final String SIGN_ID_DOWNLOAD = "SIGN_ID_DOWNLOAD";
     private static final String PARENT_FOLDER_ID = "PARENT_FOLDER_ID";
     private static final String CREATE_SIGN_FILE = "CREATE_SIGN_FILE";
-    private static final String COPY_FILE_ID = "COPY_FILE_ID";
+    private static final String DOUBLE_FILE_ID = "DOUBLE_FILE_ID";
     private static final String SAVE_SIGN = "SAVE_SIGN";
+    private static final String COPY_FILE_ID = "COPY_FILE_ID";
     private static final String RENAME_FILE_ID = "RENAME_FILE_ID";
     private static final String FILE_ID_PDF = "FILE_ID_PDF";
     private static final String FILE_ID_PDF_2 = "FILE_ID_PDF_2";
@@ -67,7 +68,7 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILES_ID_INFO, "625eeb69-a690-45f7-a34d-83d70b009161");
         values.put(LIST_SIGN_FILE, "9a452b1f-3a85-4b52-a8d0-bd2be3132ef9");
         values.put(FILES_ID_SEARCH, "6736c5d4-3e9d-490d-b792-6335ea7d913b");
-        values.put(FILES_ID_SIGN_ALL, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
+        values.put(FILES_ID_SIGN_ALL, "981d4afd-1a8a-48d2-b047-ef28e7883240");
         values.put(SIGN_DOWNLOAD, "a0b8d3a8-9353-4a1a-ba10-0e8cbb775ef0");
         values.put(SIGN_ID_DOWNLOAD, "819b433a-4c81-4135-879c-33afceb439c8");
         values.put(RENAME_FILE_ID, "c3c9065f-eb33-4684-8706-02483455a7d2");
@@ -88,6 +89,7 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILE_ID_WORD_SAVE, "3e125705-27bb-4a72-9b7e-ddd4902d79a5");
         values.put(FILE_ID_BLANK_DOCUMENT, "3ab40074-c302-4626-8381-6ee40db3842b");
         values.put(REPORT_FOLDER_ID, "97c72c7a-925d-4623-87e9-c44099d39a2c");
+        values.put(NOT_VALID_ID, "97c72c4d-925d-4623-87e7-c44099d39dt5");
         return values;
     }
 
@@ -101,12 +103,12 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FOLDER_ID_SIGN, "5d06897b-0534-41a5-92ef-f0568eb27f26");
         values.put(FILES_ID_SIGN_ALL, "0eaa9f6e-7e3d-42b7-b8e3-4ff0e4fe7ddc");
         values.put(FILES_ID_INFO, "95dae19e-fa9a-43dd-b986-5a01b2ec662a");
-        values.put(FILES_ID_SEARCH, "4dd334ab-200f-40fb-b190-6337eb48bb3c");
         values.put(LIST_SIGN_FILE, "6a84db76-f17a-4453-862d-292df6bd6e11");
+        values.put(FILES_ID_SEARCH, "4dd334ab-200f-40fb-b190-6337eb48bb3c");
         values.put(SIGN_DOWNLOAD, "e4197833-2100-4670-aec2-1d5be97873d7");
         values.put(SIGN_ID_DOWNLOAD, "2bef9062-ea08-475c-888e-7f677f32eeb1");
         values.put(PARENT_FOLDER_ID, "4e6371d4-67d5-4061-9531-c1fa0bbb9739");
-        values.put(CREATE_SIGN_FILE, "ea47af18-e121-433c-b3c7-467c49121425");
+        values.put(CREATE_SIGN_FILE, "ea47af18-e121-433c-b3c7-467c49121425");;
         values.put(ONE_SIGN_IN_FILE, "529d26bd-4a66-49bc-8045-9b2a7bb4a176");
         values.put(COPY_FILE_ID, "b0c8bd9e-1964-4ffc-b0c1-4b2de520014b");
         values.put(SAVE_SIGN, "1f266f3e-18f9-45e9-bd2d-97c85f1e4c47");
@@ -136,11 +138,11 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FOLDER_ID_TO_FILE_IN_MASK, "352870f5-2396-4c78-854e-ab6fd8ea5e1c");
         values.put(FOLDER_ID_TO_COPY_FILE, "a2da5017-3964-4b12-a933-e71413c59671");
         values.put(FILES_ID_INFO, "6c00610c-0cbf-47fd-8b4b-dc28278ca166");
+        values.put(FILES_ID_SIGN_ALL, "e397d191-7539-40f5-bb44-cda8628789e0");
         values.put(LIST_SIGN_FILE, "1307141d-efea-4b88-9a88-8414eacdebb8");
-        values.put(SAVE_SIGN, "045207db-fad8-477d-bb41-ca1e63d37a15");
         values.put(ONE_SIGN_IN_FILE, "2e2f5684-d169-45a4-bb91-ea75c983b2e1");
         values.put(FILES_ID_SEARCH, "104b6335-037c-4a08-9216-bc102a7eda63");
-        values.put(FILES_ID_SIGN_ALL, "1307141d-efea-4b88-9a88-8414eacdebb8");
+        values.put(SAVE_SIGN, "045207db-fad8-477d-bb41-ca1e63d37a15");
         values.put(SIGN_DOWNLOAD, "a16e91c3-2e6a-4166-801a-95969582f24b");
         values.put(SIGN_ID_DOWNLOAD, "90ddee27-9851-44e1-b797-ed03453386a2");
         values.put(CREATE_SIGN_FILE, "66fa63e8-8e4e-4f12-8090-34b6ef814b63");
