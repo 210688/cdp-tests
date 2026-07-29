@@ -4879,7 +4879,7 @@ public class AddressesSteps {
         });
     }
     public static void makeSureWeDeleteTheLandDocumentWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что удаляем документ land с методом postt" + expectedErrorUserMessage, () -> {
+        step("Проверить, что удаляем документ land с методом post" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
