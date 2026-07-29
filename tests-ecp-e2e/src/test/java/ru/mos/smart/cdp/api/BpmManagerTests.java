@@ -5,6 +5,7 @@ import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
+import models.cdp.erknm.ErknmData;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
@@ -14,9 +15,11 @@ import java.io.IOException;
 
 import static api.steps.cdp.bpmManager.BpmManagerApiSteps.checkThatTheRequestIsBeingSentAndReceiveCode200;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
+import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_AUTOTEST;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -62,5 +65,19 @@ public class BpmManagerTests {
         Response response = BpmManagerApiSteps.getListOfApplicationApplicationsWithOneEmptyFieldSystemCode(SC_OK);
         checkJsonBlockEquality("Проверить, что получаем список прикладных приложений",
                 expectedResponse, response, "code", "AUTOTEST");
+    }
+
+    @Test
+    @AllureId("34958")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список прикладных приложений с двумя \"AUTOTEST\"")
+    @Description("Проверить, что получаем список прикладных приложений с двумя \"AUTOTEST\"")
+    void getListOfApplicationApplicationsWithTwoAutotest() {
+        ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsWithTwoAutotest
+                ("AUTOTEST", "AUTOTEST", SC_BAD_REQUEST);
+        BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithTwoAutotest(errorMessage, INCORRECT_SYSTEM_CODE_AUTOTEST.content);
+
     }
 }
