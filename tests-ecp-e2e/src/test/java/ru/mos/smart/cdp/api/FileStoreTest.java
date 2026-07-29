@@ -1,16 +1,17 @@
 package ru.mos.smart.cdp.api;
 
 import api.steps.cdp.fileStore.FileStoreSteps;
-import com.fasterxml.jackson.databind.JsonNode;
+import base.BaseFileStoreCleanup;
 import helpers.junit.annotations.Defect;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 import models.cdp.filestore.*;
+import models.cdp.filestore.fileAttrs.DeltaFileAttrs;
 import models.cdp.filestore.fileAttrs.FileAttrsResponse;
-import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import models.cdp.filestore.historyChangeFile.VersionHistoryResponse;
 import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.zip.ZipRequest;
 import models.cdp.zip.ZipRequest.ZipDestination;
@@ -18,18 +19,17 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Tags;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import utils.download.FileDownloadManager;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.UUID;
 
-import static api.steps.cdp.fileStore.CheckFilesAttributes.checkAttributesFileInFolder;
-import static api.steps.cdp.fileStore.CheckFilesAttributes.checkFileNames;
+import static api.steps.cdp.fileStore.CheckFilesAttributes.*;
 import static api.steps.cdp.fileStore.FileStoreSteps.*;
+import static data.enums.FileStoreErrorMessage.GET_FILE_HISTORY_NOT_FOUND;
 import static data.enums.FilestoreDataForDifferentEnvironments.getIdValue;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static helpers.filestore.Elements.getFileId;
@@ -45,21 +45,18 @@ import static utils.ErrorMessageApi.DELETE_FOLDER_FILESTORE;
 import static utils.FileUtils.readStringFromFile;
 import static utils.RandomUtils.*;
 import static utils.SoftAssertUtils.assertAll;
-
+import static utils.filestore.FilestoreUtils.deleteFilesByNameSuffix;
+import static utils.filestore.FilestoreUtils.printFolderContent;
 
 @Epic("OASI")
 @Feature("CDP")
 @Story("FILESTORE")
-public class FileStoreTest {
-    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
-    private static final Logger logger = LoggerFactory.getLogger(FileStoreTest.class);
+public class FileStoreTest extends BaseFileStoreCleanup {
     private static final String SYSTEM_CODE = "AUTOTEST";
-    private static final int LENGTH = 5;
     private final String NEW_FILE_RANDOM_NUMBER = generateUniqueFileNameForAutotest();
     private static final int EXPECTED_FILE_SIZE = 12408;
     private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     private static final String FILE_NAME = "download_test_file.docx";
-    private static final int RANDOM_WORDS_COUNT = 5;
 
     private FileFolderData createFileRequest() {
         return new FileFolderData()
@@ -71,12 +68,23 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить историю изменения файла c несуществующим id")
-    @Description("Проверить, что при получении ответа на запрос с несуществующим ID получаем сообщение об ошибке " +
-            "\"Получить файл: ресурс не найден, Файл не найден\"")
-    void executeRequestGetFileModificationHistory() {
-        //FilestoreData errorMessage = getFileModificationHistory("fdfafdd0-1a25-41e6-a529-33e58e3eabd9", SC_NOT_FOUND);
-        //checkErrorMessageFileNotFound(errorMessage, FILE_NOT_FOUND.content);
+    @DisplayName("Получить историю изменения файла с несуществующим id")
+    @Description("Проверить, что при запросе истории изменения файла с несуществующим id возвращается ошибка")
+    void shouldReturnNotFoundWhenGettingFileModificationHistoryWithNonExistentId() {
+        String randomFileId = UUID.randomUUID().toString();
+
+        FileFolderData request = setFileIdRequestData(randomFileId, SYSTEM_CODE);
+
+        FilestoreData errorResponse =
+                getFileModificationHistory(request, SC_NOT_FOUND);
+
+        checkFileNotFoundError(
+                errorResponse,
+                GET_FILE_HISTORY_NOT_FOUND.message,
+                randomFileId
+        );
+
+        assertAll();
     }
 
     @Test
@@ -84,12 +92,25 @@ public class FileStoreTest {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("negative"), @Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Создать копию файла в той же папке с другим именем и изменить ее атрибуты с несуществующим данными")
-    @Description("Проверить, что при отправке запроса с несуществующими данными, приходит  код 400 c ошибкой:" +
-            " [Некорректный код системы: 1]")
-    void executeDuplicateFileMethodWithIncorrectData() {
-        FilestoreData userMessage = createACopyOfAFileInTheSameFolderWithADifferentName("1", "1", SC_BAD_REQUEST);
-        checkFile(userMessage, "[Некорректный код системы: 1]");
+    @DisplayName("Создать копию файла в той же папке с другим именем с некорректными данными")
+    @Description("Проверить, что при отправке некорректных данных возвращается ошибка \"Некорректный код системы\"")
+    void shouldReturnBadRequestWhenDuplicatingFileWithInvalidSystemCode() {
+        String invalidSystemCode = "1";
+        String invalidFolderId = "1";
+
+        FilestoreData errorResponse =
+                createACopyOfAFileInTheSameFolderWithADifferentName(
+                        invalidSystemCode,
+                        invalidFolderId,
+                        SC_BAD_REQUEST
+                );
+
+        checkFile(
+                errorResponse,
+                "[Некорректный код системы: 1]"
+        );
+
+        assertAll();
     }
 
     @Test
@@ -98,24 +119,34 @@ public class FileStoreTest {
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Создать новый файл в папке")
-    @Description("Проверить, что при отправке запроса в ответ приходят аттрибуты файла, 'id', 'имя' и 'размер'")
+    @Description("Проверить, что при отправке запроса в ответ приходят атрибуты файла: id, имя и размер")
     void createFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(filesResponse);
-        String trimmedFileId = getTrimmedFileId(fullFileId);
-        FilesInfoWrapperResponse fileAttributes = findFileForParameters(defaultFolder);
-        for (FilesInfoListResponse file1 : fileAttributes.getFiles()) {
-            System.out.println("Найденный ID: " + file1.getId() + ", Имя: " + file1.getName() + ", Размер: " + file1.getSize());
-        }
-        checkAttributesFileInFolder(fileAttributes,
+        FileFolderData folder = defaultFolderForTests("FOLDER_ID");
+
+        File file = createRandomFileWithExtension(
+                TEMP_PATH,
+                NEW_FILE_RANDOM_NUMBER,
+                EXPECTED_FILE_SIZE,
+                "docx"
+        );
+
+        FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(folder, file);
+        String fullFileId = getFileId(uploadResponse);
+
+        addFileToDelete(fullFileId);
+
+        FilesInfoWrapperResponse foundFilesResponse = findFileForParameters(folder);
+
+        checkCreatedFileInFolder(
+                foundFilesResponse,
                 fullFileId,
                 NEW_FILE_RANDOM_NUMBER + ".docx",
-                EXPECTED_FILE_SIZE);
-        removeFileFromFolder(trimmedFileId);
-        clearTempDirectory(TEMP_PATH);
+                EXPECTED_FILE_SIZE
+        );
 
+        assertAll();
+
+        clearTempDirectory(TEMP_PATH);
     }
 
     @Test
@@ -124,19 +155,43 @@ public class FileStoreTest {
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
     @DisplayName("Переместить файл в папку")
-    @Description("Проверить, что создаётся перемещение файла в папку")
-    void updateNameFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(filesResponse);
+    @Description("Проверить, что файл перемещается в указанную папку")
+    void moveFileInFolder() {
+        FileFolderData sourceFolder = defaultFolderForTests("FOLDER_ID");
+        String fileName = NEW_FILE_RANDOM_NUMBER + ".docx";
+
+        File file = createRandomFileWithExtension(
+                TEMP_PATH,
+                NEW_FILE_RANDOM_NUMBER,
+                EXPECTED_FILE_SIZE,
+                "docx"
+        );
+
+        FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
+        String fullFileId = getFileId(uploadResponse);
+
+        addFileToDelete(fullFileId);
+
         String trimmedFileId = getTrimmedFileId(fullFileId);
-        FileFolderData fileFolderDataInfoData = setFileIdAndFolderId(trimmedFileId, getIdValue("FOLDER_FOR_COPY_FILE"), SYSTEM_CODE);
-        FilesInfoWrapperResponse idFileMove = moveFile(fileFolderDataInfoData, SC_OK);
-        checkAttributesFileInFolder(idFileMove, fullFileId, NEW_FILE_RANDOM_NUMBER + ".docx", 12408);
+
+        FileFolderData moveRequest = setFileIdAndFolderId(
+                trimmedFileId,
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
+                SYSTEM_CODE
+        );
+
+        FilesInfoWrapperResponse moveResponse = moveFile(moveRequest, SC_OK);
+
+        checkCreatedFileInFolder(
+                moveResponse,
+                fullFileId,
+                fileName,
+                EXPECTED_FILE_SIZE
+        );
+
         assertAll();
+
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
@@ -147,69 +202,40 @@ public class FileStoreTest {
     @DisplayName("Переименовать файл и изменить его атрибуты")
     @Description("Проверить, что при создании переименовывается файл и изменяются его атрибуты")
     void renameFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
-        FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(filesResponse);
+        FileFolderData folder = defaultFolderForTests("FOLDER_ID");
+        String newFileName = getRandomStringText(5);
+
+        File file = createRandomFileWithExtension(
+                TEMP_PATH,
+                NEW_FILE_RANDOM_NUMBER,
+                EXPECTED_FILE_SIZE,
+                "docx"
+        );
+
+        FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(folder, file);
+        String fullFileId = getFileId(uploadResponse);
+
+        addFileToDelete(fullFileId);
+
         String trimmedFileId = getTrimmedFileId(fullFileId);
-        FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
-        FileAttrsResponse newRandomFileName = new FileAttrsResponse()
-                .setNewFileName(getRandomStringText(5));
+        FileFolderData renameRequest = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
 
-        FilesInfoWrapperResponse fileAttributes = renameAttributesFileInFolder(fileFolderData, newRandomFileName, SC_OK);
-        checkAttributesFileInFolder(fileAttributes,
+        FileAttrsResponse newFileAttrs = new FileAttrsResponse()
+                .setNewFileName(newFileName);
+
+        FilesInfoWrapperResponse renameResponse =
+                renameAttributesFileInFolder(renameRequest, newFileAttrs, SC_OK);
+
+        checkCreatedFileInFolder(
+                renameResponse,
                 fullFileId,
-                newRandomFileName.getNewFileName(),
-                EXPECTED_FILE_SIZE);
+                newFileName,
+                EXPECTED_FILE_SIZE
+        );
+
         assertAll();
-        removeFileFromFolder(trimmedFileId);
+
         clearTempDirectory(TEMP_PATH);
-    }
-
-    /*@Test
-    @AllureId("25941")
-    @Owner("Soldatov")
-    @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("prod")})
-    @DisplayName("Удаление файлов в папке по маске")
-    @Description("Проверить, что удаляются файлы в папке по маске")
-    void removeFilesInFolderByMask() {
-        try {
-            String folderId = System.getenv("FOLDER_ID");
-            FileFolderData defaultFolder = setFolderById(folderId, SYSTEM_CODE);
-            String jsonResponse = getFileInFolderByMask(defaultFolder, SC_OK);
-
-            JsonNode filesArray = new ObjectMapper().readTree(jsonResponse).path("files");
-
-            if (!filesArray.isArray() || filesArray.isEmpty()) {
-                logger.info("Файлы не найдены.");
-                return;
-            }
-
-            Pattern filePattern = Pattern.compile(".*_autotest.*");
-
-            List<String> fileIdsToRemove = StreamSupport.stream(filesArray.spliterator(), false)
-                    .filter(file -> filePattern.matcher(file.path("name").asText()).matches())
-                    .peek(this::logFileDetails)
-                    .map(file -> file.path("id").asText().split(";")[0])
-                    .toList();
-
-            for (String fileId : fileIdsToRemove) {
-                //removeFile(fileId);
-            }
-        } catch (Exception e) {
-            logger.error("Ошибка при удалении файлов: ", e);
-        }
-    }*/
-
-    private void logFileDetails(JsonNode file) {
-        String fileName = file.path("name").asText();
-        String fileId = file.path("id").asText().split(";")[0];
-        logger.info("Найден файл для удаления: имя = {}, ID = {}", fileName, fileId);
-    }
-
-    private void removeFile(String fileId) {
-        removeFileFromFolder(fileId);
     }
 
     @Test
@@ -220,13 +246,22 @@ public class FileStoreTest {
     @DisplayName("Получить описание файла")
     @Description("Проверить, что приходит описание файла")
     void getFileInfoForId() {
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
-        FilesInfoWrapperResponse fileInfoData = getFileInfo(fileFolderDataInfoData, SC_OK);
-        String fullFileId = getFileId(fileInfoData);
-        checkAttributesFileInFolder(fileInfoData,
-                fullFileId,
-                "converter.doc",
-                22528);
+        String fileName = "converter.doc";
+        int expectedFileSize = 22528;
+
+        FileFolderData request =
+                setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
+
+        FilesInfoWrapperResponse response =
+                getFileInfo(request, SC_OK);
+
+        checkAttributesFileInFolder(
+                response,
+                fileName,
+                expectedFileSize
+        );
+
+        assertAll();
     }
 
     @Test
@@ -234,12 +269,19 @@ public class FileStoreTest {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Получить файл на просмотр (без скачивания)")
-    @Description("Проверить получение содержимого файла в ответе")
-    void getFileForViewWithoutDownloading() {
-        FileFolderData fileFolderDataInfoData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
-        Response response = getFileWithoutDownloading(fileFolderDataInfoData, SC_OK);
-        checkViewFileNotDownload(response);
+    @DisplayName("Получить файл для просмотра без скачивания")
+    @Description("Проверить, что в ответе приходит содержимое файла")
+    void shouldGetFileForViewWithoutDownloading() {
+        FileFolderData request = setFileIdRequestData(
+                getIdValue("FILES_ID_INFO"),
+                SYSTEM_CODE
+        );
+
+        Response response = getFileWithoutDownloading(request, SC_OK);
+
+        checkFileContent(response);
+
+        assertAll();
     }
 
     @Test
@@ -250,16 +292,13 @@ public class FileStoreTest {
     @DisplayName("Получить ссылку на скачивание файла если файл присутствует в папке")
     @Description("Проверить, что файл доступен и скачивается")
     void getLinkToDownloadFileIfFilePresentFolder() {
-        final Path downloadPath = Path.of(TEMP_PATH);
-
         FileFolderData fileFolderDataInfoData =
                 setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
 
         FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(downloadPath, FILE_NAME);
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
 
-        Response response =
-                getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
+        Response response = getLinkFileDownloading(fileFolderDataInfoData, SC_OK);
 
         fileDownloadManager.downloadAndValidate(response);
 
@@ -273,15 +312,22 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Получить файл в папке по имени")
     @Description("Проверить, что получаем файл в папке по имени")
-    void getFileInFolderByName() {
-        FileFolderData fileFolderDataInfoData = createFileRequest();
-        FileByNameRequest attrFileInfo = setParentFolderId("converter.doc", getIdValue("FOLDER_ID_REPORTER"));
-        FilesInfoWrapperResponse fileAttributes = getFileByName(attrFileInfo, fileFolderDataInfoData, SC_OK);
-        String fullFileId = getFileId(fileAttributes);
-        checkAttributesFileInFolder(fileAttributes,
-                fullFileId,
-                "converter.doc",
-                22528);
+    void shouldGetFileInFolderByName() {
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
+
+        FileFolderData requestData = createFileRequest();
+        FileByNameRequest fileByNameRequest =
+                setParentFolderId(fileName, getIdValue("FOLDER_ID"));
+
+        FilesInfoWrapperResponse response =
+                getFileByName(fileByNameRequest, requestData, SC_OK);
+
+        checkAttributesFileInFolder(
+                response,
+                fileName,
+                expectedFileSize);
+
         assertAll();
     }
 
@@ -315,23 +361,51 @@ public class FileStoreTest {
     @Layer("api")
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Копировать файл в папку")
-    @Description("Проверить, что создаётся файл с новым ID при копировании в папку")
+    @Description("Проверить, что при копировании создаётся файл с новым id")
     void checkCopyFileInFolder() {
-        FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        FileFolderData sourceFolder = defaultFolderForTests("FOLDER_ID");
+        String fileName = NEW_FILE_RANDOM_NUMBER + ".docx";
 
-        FilesInfoWrapperResponse fileAttributes = uploadFileInFolder(defaultFolder, file);
-        String fullFileId = getFileId(fileAttributes);
-        String trimmedFileId = getTrimmedFileId(fullFileId);
-        FileFolderData fileFolderDataInfoData = setFileIdAndFolderId(trimmedFileId, getIdValue("FOLDER_FOR_COPY_FILE"), SYSTEM_CODE);
-        FilesInfoWrapperResponse copyFile = copyFileInFolder(fileFolderDataInfoData, SC_OK);
-        String idCopyFile = getFileId(copyFile);
-        String trimmedCopyFileId = getTrimmedFileId(idCopyFile);
-        checkAttributesFileInFolder(copyFile, idCopyFile, NEW_FILE_RANDOM_NUMBER + ".docx", 12408);
+        File file = createRandomFileWithExtension(
+                TEMP_PATH,
+                NEW_FILE_RANDOM_NUMBER,
+                EXPECTED_FILE_SIZE,
+                "docx"
+        );
+
+        FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
+        String sourceFullFileId = getFileId(uploadResponse);
+
+        addFileToDelete(sourceFullFileId);
+
+        String sourceTrimmedFileId = getTrimmedFileId(sourceFullFileId);
+
+        FileFolderData copyRequest = setFileIdAndFolderId(
+                sourceTrimmedFileId,
+                getIdValue("FOLDER_ID_TO_COPY_FILE"),
+                SYSTEM_CODE
+        );
+
+        FilesInfoWrapperResponse copyResponse = copyFileInFolder(copyRequest, SC_OK);
+        String copyFullFileId = getFileId(copyResponse);
+
+        addFileToDelete(copyFullFileId);
+
+        checkFileIdChanged(
+                sourceFullFileId,
+                copyFullFileId
+        );
+
+        checkCreatedFileInFolder(
+                copyResponse,
+                copyFullFileId,
+                fileName,
+                EXPECTED_FILE_SIZE
+        );
+
         assertAll();
+
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);
-        removeFileFromFolder(trimmedCopyFileId);
     }
 
     @Test
@@ -369,15 +443,24 @@ public class FileStoreTest {
     @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
     @DisplayName("Поиск файлов по идентификаторам")
     @Description("Проверить, что осуществляется поиск файлов по идентификаторам")
-    void checkSearchFilesForIdentification() {
-        FileFolderData fileId = new FileFolderData()
+    void shouldSearchFilesByIdentifier() {
+        String fileName = "test_read_filename.docx";
+        int expectedFileSize = 13465;
+
+        FileFolderData request = new FileFolderData()
                 .setSystemCode(SYSTEM_CODE);
-        FilesInfoWrapperResponse fileAttributes = getFileForIdentificator(fileId, SC_OK);
-        String fullFileId = getFileId(fileAttributes);
-        checkAttributesFileInFolder(fileAttributes,
-                fullFileId,
-                "converter.doc",
-                22528);
+
+        List<String> fileIds = List.of(getIdValue("FILES_ID_SEARCH"));
+
+        FilesInfoWrapperResponse response =
+                getFileForIdentificator(request, fileIds, SC_OK);
+
+        checkAttributesFileInFolder(
+                response,
+                fileName,
+                expectedFileSize
+        );
+
         assertAll();
     }
 
@@ -409,7 +492,7 @@ public class FileStoreTest {
     @Description("Проверить, что файл удаляется из папки")
     void deleteFileInFolder() {
         FileFolderData fileAttrInfo = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        File file = createRandomFileWithExtension(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse fileAttributes = uploadFileInFolder(fileAttrInfo, file);
         String fullFileId = getFileId(fileAttributes);
         String trimmedFileId = getTrimmedFileId(fullFileId);
@@ -442,9 +525,9 @@ public class FileStoreTest {
     @Description("Проверить, что изменяются атрибуты файла")
     void changeFileAttributes() {
         FileFolderData defaultFolder = defaultFolderForTests("FOLDER_ID");
-        File file = createNewRandomFile(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
+        File file = createRandomFileWithExtension(TEMP_PATH, NEW_FILE_RANDOM_NUMBER, EXPECTED_FILE_SIZE, "docx");
         FilesInfoWrapperResponse filesResponse = uploadFileInFolder(defaultFolder, file);
-       /* String fullFileId = getFileId(filesResponse);
+        String fullFileId = getFileId(filesResponse);
         String trimmedFileId = getTrimmedFileId(fullFileId);
         FileFolderData fileFolderData = setFileIdRequestData(trimmedFileId, SYSTEM_CODE);
 
@@ -452,11 +535,10 @@ public class FileStoreTest {
                 .setDescription("Изменение аттрибута");
         FilesInfoWrapperResponse attr = changeFileAttr(fileFolderData, newFileRequestData, SC_OK);
         checkDescriptionFile(attr, "Изменение аттрибута");
-
         VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
         checkHistoryModificationFile(historyFile, "admin");
         clearTempDirectory(TEMP_PATH);
-        removeFileFromFolder(trimmedFileId);*/
+        removeFileFromFolder(trimmedFileId);
     }
 
     @Test
@@ -651,12 +733,10 @@ public class FileStoreTest {
     @DisplayName("Получить все ЭП файла в одном контейнере")
     @Description("Проверить, что в ответе получаем все ЭП файла в одном контейнере")
     void getAllEpOfFileInOneContainer() {
-        final String fileName =
-                "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
-        final Path downloadPath = Path.of(TEMP_PATH);
+        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
 
         FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(downloadPath, fileName);
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
 
         Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
                 getDocumentValue("FILESTORE_V2_SIGN_ALL_ID"),
@@ -664,7 +744,7 @@ public class FileStoreTest {
                 SC_OK
         );
 
-        fileDownloadManager.downloadAndValidate(response, ".sig");
+        fileDownloadManager.downloadAndValidate(response);
 
         clearTempDirectory(TEMP_PATH);
     }
@@ -754,10 +834,8 @@ public class FileStoreTest {
     @DisplayName("Получить файл")
     @Description("Проверить, что получаем файл")
     void getFile() {
-        final Path downloadPath = Path.of(TEMP_PATH);
-
         FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(downloadPath, FILE_NAME);
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
 
         Response response = FileStoreSteps.getFile(
                 getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
@@ -778,10 +856,8 @@ public class FileStoreTest {
     @DisplayName("Получить ЭП файла")
     @Description("Проверить, что получаем ЭП файла")
     void getFilesEp() {
-        final Path downloadPath = Path.of(TEMP_PATH);
-
         FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(downloadPath, FILE_NAME);
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
 
         Response response = FileStoreSteps.getFilesEp(
                 getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
@@ -790,7 +866,7 @@ public class FileStoreTest {
                 SC_OK
         );
 
-        fileDownloadManager.downloadAndValidate(response, ".sig");
+        fileDownloadManager.downloadAndValidate(response);
 
         clearTempDirectory(TEMP_PATH);
     }
@@ -888,6 +964,7 @@ public class FileStoreTest {
     @DisplayName("Создать подпись в filestore")
     @Description("Проверить, что создаётся подпись в filestore")
     void createSignatureInTheFilestore() {
+        String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test.sig";
         File signature = new File(SIGN_PATH);
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
         SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
@@ -906,7 +983,7 @@ public class FileStoreTest {
     @Description("Проверить, что запустился процесс архивирования файлов папки")
     void startTheProcessOfArchivingFolderFiles() {
         Response response = FileStoreSteps.startTheProcessOfArchivingFolderFiles("AUTOTEST", SC_OK);
-        FileStoreSteps.checkThatTheProcessOfArchivingTheFolderFilesHasStarted(response);
+        checkThatTheProcessOfArchivingTheFolderFilesHasStarted(response);
     }
 
     @Test
@@ -919,6 +996,13 @@ public class FileStoreTest {
     @Description("Проверить, что получаем информацию о запущенном процессе архивирования")
     void getInformationAboutTheRunningArchivingProcess() {
         FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_NOT_FOUND);
+    }
+
+    @Test
+    void deleteAllFilesPrefixInFolder() {
+        String folderId = "998eee4c-0f81-4c8f-8784-64a004c5c6a6";
+        deleteFilesByNameSuffix(folderId, "_autotest.docx");
+        printFolderContent(folderId);
     }
 }
 
