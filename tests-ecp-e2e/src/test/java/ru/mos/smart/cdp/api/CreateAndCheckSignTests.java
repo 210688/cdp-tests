@@ -35,7 +35,6 @@ import static org.slf4j.LoggerFactory.getLogger;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
-
 @Epic("OASI")
 @Feature("CDP")
 @Story("FILESTORE")
@@ -45,7 +44,7 @@ public class CreateAndCheckSignTests {
     final String DOC_TYPE_ID = "default";
     final String DOCUMENT_NAME = "test_create_sign.pdf";
     final String FILE_NAME = "download.sig";
-    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test.sig";
+    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test_krlb.sig";
     private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     final String PDF_PATH = "src/test/resources/filesForTest/filestore/sign/test_create_sign.pdf";
 
@@ -57,16 +56,30 @@ public class CreateAndCheckSignTests {
     @DisplayName("Сохранить ЭП")
     @Description("Проверить, что сохраняется ЭП")
     void checkSaveSign() throws IOException {
-        File signature = new File(SIGN_PATH);
-        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("DOUBLE_FILE_ID"), SYSTEM_CODE);
-        SignAttrResponseItem actualResponse = saveSignature(fileFolderData, signature, SC_OK);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("SAVE_SIGN"));
-        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
+        File signatureFile = new File(SIGN_PATH);
 
-        actualResponse.getAttrs().getCertAttrs().stream()
-                .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
-                .findFirst()
-                .ifPresent(certAttrsItem -> checkSignData(certAttrsItem, expectedCertData));
+        FileFolderData fileData = setFileIdRequestData(
+                getIdValue("SAVE_SIGN"),
+                SYSTEM_CODE
+        );
+
+        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(
+                readStringFromFile(getDocumentValue("SAVE_SIGN"))
+        );
+
+        SignAttrResponseItem actualResponse = saveSignature(
+                fileData,
+                signatureFile,
+                SC_OK
+        );
+
+        assertSignatureCertificateInResponse(actualResponse, expectedCertData);
+
+        assertAll();
+
+        SignAttrResponseItem deleteResponse = deleteAllSignFile(fileData, SC_OK);
+
+        checkSignatureList(deleteResponse);
     }
 
     @Test
@@ -77,16 +90,25 @@ public class CreateAndCheckSignTests {
     @DisplayName("Создать подпись")
     @Description("Проверить, что создаётся подпись")
     void checkCreateSignFile() throws IOException {
-        File signature = new File(SIGN_PATH);
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
-        SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("CREATE_SIGN_ATTRIBUTES"));
-        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
+        File signatureFile = new File(SIGN_PATH);
 
-        actualResponse.getAttrs().getCertAttrs().stream()
-                .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
-                .findFirst()
-                .ifPresent(certAttrsItem -> checkSignData(certAttrsItem, expectedCertData));
+        FileFolderData fileSignInfo = setFileIdRequestData(
+                getIdValue("CREATE_SIGN_FILE"),
+                SYSTEM_CODE
+        );
+
+        SignAttrResponseItem actualResponse = createSign(
+                fileSignInfo,
+                signatureFile,
+                SC_OK
+        );
+
+        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(
+                readStringFromFile(getDocumentValue("CREATE_SIGN_ATTRIBUTES"))
+        );
+
+        assertSignatureCertificateInResponse(actualResponse, expectedCertData);
+
         assertAll();
     }
 

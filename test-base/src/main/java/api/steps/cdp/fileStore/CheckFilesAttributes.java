@@ -1,8 +1,10 @@
 package api.steps.cdp.fileStore;
 
 
+import models.cdp.filestore.VersionModel;
 import models.cdp.filestore.fileInfo.FilesInfoListResponse;
 import models.cdp.filestore.fileInfo.FilesInfoWrapperResponse;
+import org.assertj.core.api.SoftAssertions;
 
 import java.util.List;
 import java.util.Optional;
@@ -114,5 +116,41 @@ public class CheckFilesAttributes {
                         )
                         .isNotEqualTo(sourceFileId)
         );
+    }
+
+    public static void assertVersionHistory(
+            VersionModel actual,
+            String expectedVersion,
+            String expectedModifiedByUser) {
+
+        step("Проверить историю изменений файла", () -> {
+            SoftAssertions.assertSoftly(softly -> {
+
+                softly.assertThat(actual).isNotNull();
+
+                softly.assertThat(actual.versionSeriesId)
+                        .as("versionSeriesId")
+                        .isNotBlank();
+
+                softly.assertThat(actual.allVersionHistory)
+                        .as("История версий")
+                        .isNotNull()
+                        .hasSize(1);
+
+                VersionModel.VersionHistory history = actual.allVersionHistory.get(0);
+
+                softly.assertThat(history.version)
+                        .as("Версия")
+                        .isEqualTo(expectedVersion);
+
+                softly.assertThat(history.modifiedByUser)
+                        .as("Пользователь")
+                        .isEqualTo(expectedModifiedByUser);
+
+                softly.assertThat(history.modifiedAt)
+                        .as("Дата изменения")
+                        .isNotBlank();
+            });
+        });
     }
 }

@@ -15,6 +15,7 @@ import models.cdp.filestore.sign.attributes.SignAttrResponseItem;
 import models.cdp.filestore.sign.folderAttributes.FolderAttrResponse;
 import models.cdp.filestore.sign.infoForSign.SignAttrResponse;
 import models.cdp.zip.ZipRequest;
+import org.assertj.core.api.SoftAssertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -47,20 +48,22 @@ public class FileStoreSteps {
     private static final Logger logger = LoggerFactory.getLogger(FileStoreSteps.class);
 
 
-    public static FilestoreData getFileModificationHistory(FileFolderData fileAttributes,
-                                                           int httpStatusCode) {
-       return step("Получить историю изменения файла", () -> {
+    public static <T> T getFileModificationHistory(FileFolderData fileAttributes,
+                                                   int httpStatusCode,
+                                                   Class<T> responseClass) {
+        return step("Получить историю изменения файла", () -> {
             String endpoint = generateFullUrl(FILES, HISTORY_FILE, fileAttributes);
 
-           Response response = givenServiceUser()
-                   .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
-                   .then()
-                   .extract()
-                   .response();
+            Response response = givenServiceUser()
+                    .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
 
             checkStatusCode(response.statusCode(), httpStatusCode);
 
-           return response.as(FilestoreData.class);
+            return response.as(responseClass);
         });
     }
 
@@ -120,6 +123,7 @@ public class FileStoreSteps {
                     .multiPart("signature", signature)
                     .post(FILESTORE_ENDPOINT.getUrl() + createSign)
                     .then()
+                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedStatusCode);
             return response.as(SignAttrResponseItem.class);
@@ -620,18 +624,20 @@ public class FileStoreSteps {
                                               String expectedUserMessage,
                                               String fileId) {
         step("Проверить сообщение об ошибке, что файл не найден", () -> {
-            softAssertions()
-                    .assertThat(errorResponse.getUserMessages())
+            SoftAssertions softly = new SoftAssertions();
+
+            softly.assertThat(errorResponse.getUserMessages())
                     .as("Проверить пользовательские сообщения ошибки")
                     .contains(
                             expectedUserMessage,
                             "Файл не найден " + fileId
                     );
 
-            softAssertions()
-                    .assertThat(errorResponse.getMessage())
+            softly.assertThat(errorResponse.getMessage())
                     .as("Проверить техническое сообщение ошибки")
                     .contains("File not found. FileId=" + fileId);
+
+            softly.assertAll();
         });
     }
 
@@ -658,13 +664,14 @@ public class FileStoreSteps {
         });
     }
 
-    public static void checkSignatureList(SignAttrResponseItem signedAttr) {
-        step("Проверить, что блок подписей файла отсутствует после удаления", () -> {
-            List<CertAttrsItem> certSerialNumber = signedAttr.getAttrs().getCertAttrs();
-            assertThat(certSerialNumber)
-                    .as("Ожидаемое значение должно отсутствовать в certAttrs")
-                    .isNull();
+    public static void checkSignatureList(SignAttrResponseItem response) {
+        step("Проверить отсутствие сертификатов после удаления подписи", () -> {
 
+            List<CertAttrsItem> certAttrs = response.getAttrs().getCertAttrs();
+
+            assertThat(certAttrs)
+                    .as("Список сертификатов должен отсутствовать после удаления подписи")
+                    .isNullOrEmpty();
         });
     }
 
@@ -1062,15 +1069,25 @@ public class FileStoreSteps {
         });
     }
 
-    public static Response getFile(String fileId, String systemCode, int httpStatusCode) {
-        return step("Получить файл", () -> {
-            String url = format("%s/%s?systemCode=%s", FILESTORE_V2_FILES.getUrl(), fileId, systemCode);
+    public static Response getFileById(String fileId,
+                                       String systemCode,
+                                       int httpStatusCode) {
+        return step("Получить файл по ID", () -> {
+            String url = format(
+                    "%s/%s?systemCode=%s",
+                    FILESTORE_V2_FILES.getUrl(),
+                    fileId,
+                    systemCode
+            );
+
             Response response = givenServiceUser()
                     .get(url)
                     .then()
                     .extract()
                     .response();
+
             checkStatusCode(response.statusCode(), httpStatusCode);
+
             return response;
         });
     }

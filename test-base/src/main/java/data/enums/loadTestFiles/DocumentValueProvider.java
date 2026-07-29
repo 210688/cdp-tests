@@ -324,6 +324,8 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_DICT_RESPONSE", "filesForTests/catalogs/catalogs_dict/response.json");
         stageValues.put("CATALOGS_DICT_ENTRIES_RESPONSE", "filesForTests/catalogs/catalogs_entries/stage/response.json");
         stageValues.put("CATALOG_DOCUMENT", "filesForTests/catalogs/catalogDoc/stage/catalogDoc.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE", "filesForTests/addresses/crud_find/land_response/ids_stage/response.json");
+        stageValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_stage/response.json");
         stageValues.put("MAIL_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/mail/mail_document_types_all/response.json");
         stageValues.put("ORGPROFILE_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/orgprofile/orgprofile_documents_types_all/response.json");
         stageValues.put("CATALOGS_DOCUMENT_TYPES_ALL_RESPONSE", "filesForTests/catalogs/catalog_document_types_all/response.json");
@@ -678,6 +680,7 @@ public class DocumentValueProvider {
         preProdValues.put("EVENTMANAGER_СRUD_UPDATE_RESPONSE", "filesForTests/eventmanager/EVENTMANAGER_CRUD_UPDATE_RESPONSE_BODY/preprod/response.json");
         preProdValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/preprod/response.json");
         preProdValues.put("BPM_USER_TASKS", "filesForTests/bpm/preprod/response.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_preprod/response.json");
         preProdValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesPreprod.json");
         preProdValues.put("ONE_SIGN_IN_FILE", "filesForTests/filestore/oneSignInFile/oneSignFilesPreprod.json");
         preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
@@ -790,6 +793,7 @@ public class DocumentValueProvider {
         preProdValues.put("MANAGEMENT_CRUD_PATCH_ID_REQUEST_LDAP", "filesForTests/management/crud_id_request/ldap/request.json");
         preProdValues.put("MANAGEMENT_CRUD_PATCH_ID_RESPONSE_LDAP", "filesForTests/management/crud_id_request/ldap/response/preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_PATCH_ID_REQUEST", "filesForTests/userprofile/crud_patch_id/request.json");
+        preProdValues.put("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE", "filesForTests/addresses/crud_find/land_response/ids_preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_PATCH_ID", "bfb06a03-04ed-463a-a492-edbc880a16e5");
         preProdValues.put("USERPROFILE_CRUD_PATCH_ID_RESPONSE", "filesForTests/userprofile/crud_patch_id/response/preprod/response.json");
         preProdValues.put("USERPROFILE_CRUD_PATCH_ID_REQUEST_DEPARTAMENTCODE", "filesForTests/userprofile/crud_patch_id/request_departament/request.json");
@@ -1387,6 +1391,7 @@ public class DocumentValueProvider {
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID", "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508");
         prodValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/prod/response.json");
         prodValues.put("RNIP_ID_SENDING_STATUS", "162880a7-02c1-4e91-91bb-20d7bd8f49af");
+        prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_INFO_ID", "sysreg_Libs:1:47504");
         prodValues.put("BPM_BP_DEFINITIONS_INFO_ID_RESPONSE", "filesForTests/bpm/bpm_definitions_id/prod/response.json");
         prodValues.put("BPM_BP_DEFINITIONS_BPMN_ID", "sysreg_Libs:1:47504");
@@ -1586,6 +1591,7 @@ public class DocumentValueProvider {
         prodValues.put("ADDRESSES_CRUD_FIND_LAND_REQUEST", "filesForTests/addresses/crud_find/land_request/prod/request.json");
         prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST", "filesForTests/addresses/crud_find/address_request/prod/request.json");
         prodValues.put("ADDRESSES_CRUD_FIND_LAND_RESPONSE", "filesForTests/addresses/crud_find/land_response/prod/response.json");
+        prodValues.put("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE", "filesForTests/addresses/crud_find/land_response/ids_prod/response.json");
         prodValues.put("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE", "filesForTests/addresses/crud_find/address_response/prod/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_RESPONSE", "filesForTests/bpm/bpm_java_delegate/response.json");
         prodValues.put("BPM_JAVA_DELEGATE_LISTENERS_RESPONSE", "filesForTests/bpm/bpm_java_delegate_listeners/response.json");
