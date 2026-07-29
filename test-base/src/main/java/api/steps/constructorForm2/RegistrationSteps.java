@@ -20,7 +20,6 @@ public class RegistrationSteps {
             String url = CREATE_USER.getUrl();
             Response response = givenAs()
                     .body(userDto)
-                    .log().body()
                     .put(url)
                     .then()
                     .extract()
@@ -36,7 +35,6 @@ public class RegistrationSteps {
             Response response = givenAs()
                     .delete(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedStatus);

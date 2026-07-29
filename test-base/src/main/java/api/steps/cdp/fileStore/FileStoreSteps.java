@@ -279,7 +279,6 @@ public class FileStoreSteps {
                     .body(fileByNameRequest)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
@@ -324,10 +323,8 @@ public class FileStoreSteps {
                     .body(ids)
                     .post(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
-
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
         });

@@ -170,7 +170,7 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FilesInfoWrapperResponse uploadResponse = uploadFileInFolder(sourceFolder, file);
         String fullFileId = getFileId(uploadResponse);
 
-        //addFileToDelete(fullFileId);
+        addFileToDelete(fullFileId);
 
         String trimmedFileId = getTrimmedFileId(fullFileId);
 
@@ -408,7 +408,6 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         clearTempDirectory(TEMP_PATH);
     }
 
-
     @Test
     @AllureId("23478")
     @Owner("Soldatov")
@@ -536,7 +535,6 @@ public class FileStoreTest extends BaseFileStoreCleanup {
                 .setDescription("Изменение аттрибута");
         FilesInfoWrapperResponse attr = changeFileAttr(fileFolderData, newFileRequestData, SC_OK);
         checkDescriptionFile(attr, "Изменение аттрибута");
-
         VersionHistoryResponse historyFile = allVersionHistory(fileFolderData, SC_OK);
         checkHistoryModificationFile(historyFile, "admin");
         clearTempDirectory(TEMP_PATH);
