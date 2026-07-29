@@ -2662,7 +2662,7 @@ public class AddressesTests {
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Поиск документов заданного типа по узлам JSON с недостающими правами")
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с недостающими правами")
-            void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
+    void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
                 ("BUILDING", SC_FORBIDDEN);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
@@ -2676,7 +2676,7 @@ public class AddressesTests {
             @Tag("platform")})
     @DisplayName("Поиск документов заданного типа по узлам JSON с методом get")
     @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом get")
-            void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
                 ("BUILDING", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
@@ -2793,9 +2793,9 @@ public class AddressesTests {
     @DisplayName("Импорт записей из конкретного файла с двумя файлами \"fileName\"")
     @Description("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"")
     void importRecordsFromSpecificFileWithTwoFilesFileName() {
-        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTwoFilesFileName
-                ("ADDRESS", "ADDRESS", "1", SC_NOT_FOUND);
-        checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage);
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTwoFilesFileName
+                ("ADDRESS", "ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
     }
 
     @Test

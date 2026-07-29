@@ -4244,7 +4244,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(url)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
@@ -4376,39 +4375,20 @@ public class AddressesSteps {
         });
     }
 
-    public static Response importRecordsFromSpecificFileWithTwoFilesFileName(String fileName, String fileNames, String number, int expectedHttpStatusCode) {
+    public static ErknmData importRecordsFromSpecificFileWithTwoFilesFileName(String fileName, String fileNames, String number, int expectedHttpStatusCode) {
         return step("Импорт записей из конкретного файла с двумя файлами \"fileName\"", () -> {
-            String url = String.format("%s/%s/%s?fileName=?fileName=%s", ADDRESS_END_IMPORT.getUrl(), number, fileName, fileNames);
+            String url = String.format("%s/%s?fileName=%s,%s", ADDRESS_END_IMPORT.getUrl(), number, fileName, fileNames);
             Response response = givenServiceUser()
                     .post(url)
                     .then()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
-            return response;
+            return response.as(ErknmData.class);
         });
     }
 
-    public static void checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(Response response) {
-        step("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"", () -> {
-            assertThat(response.statusCode()).isEqualTo(404);
 
-            // Assert: Проверяем Content-Type
-            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
-
-            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
-            String responseBody = response.asString();
-            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
-            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
-            assertThat(responseBody).contains("</html>");
-
-            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
-            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
-            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
-            assertThat(response.header("Cache-Control")).contains("no-cache");
-            assertThat(response.header("Content-Language")).isEqualTo("en");
-        });
-    }
 
     public static ErknmData importRecordsFromSpecificFileFromSpecialCharacters(String fileName, String number, int expectedHttpStatusCode) {
         return step("Импорт записей из конкретного файла из спецсимволов", () -> {
@@ -4445,6 +4425,18 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 
