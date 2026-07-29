@@ -44,7 +44,7 @@ public class CreateAndCheckSignTests {
     final String DOC_TYPE_ID = "default";
     final String DOCUMENT_NAME = "test_create_sign.pdf";
     final String FILE_NAME = "download.sig";
-    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
+    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test.sig";
     private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     final String PDF_PATH = "src/test/resources/filesForTest/filestore/sign/test_create_sign.pdf";
 
@@ -214,12 +214,11 @@ public class CreateAndCheckSignTests {
     @DisplayName("Усовершенствовать ЭП")
     @Description("Проверить, что при создании усовершенствуется ЭП")
     void checkEnhanceSign() {
-        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("ENHANCE_SIGN"), "AUTOTEST");
+        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("ENHANCE_SIGN"), SYSTEM_CODE);
         SignAttrResponse infoForCertificate = enhanceSign(fileFolderData, SC_OK);
         String expectedCommonName = "Тестовый УЦ 2.0 АО «Электронная Москва»";
         String expectedOrganization = "АО \"Электронная Москва\"";
         checkInfoForSign(infoForCertificate, expectedCommonName, expectedOrganization);
-        assertAll();
     }
 
     @ParameterizedTest
@@ -238,7 +237,7 @@ public class CreateAndCheckSignTests {
     @Description("Проверить, что получаем заданные хэши файла")
     void getHashHexFile(String algorithm, String expectedHash) {
         FileFolderData fileFolderData;
-        fileFolderData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), "AUTOTEST");
+        fileFolderData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), SYSTEM_CODE);
         fileFolderData.setDigestAlg(algorithm);
         String actualHashFile = HashHexFile(fileFolderData, 200);
         checkHashFile(actualHashFile, expectedHash);

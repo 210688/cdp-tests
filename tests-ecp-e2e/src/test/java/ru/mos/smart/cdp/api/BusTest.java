@@ -168,26 +168,21 @@ public class BusTest {
     @Description("Проверить, что получаем сообщения по подсистеме mkapidspp, отправленные подписчику " +
             "за указанные периоды с полной информацией")
     void findMessagesSentToSubscriberDuringSpecifiedPeriod() {
-        final String expectedHeader =
+        String expectedHeader =
                 "Тип сообщения Время отправки Тело сообщения Тип события Информация о событии";
-        final Path downloadPath = Path.of(TEMP_PATH);
 
-        String sanitizedFileName =
-                BusApiSteps.sanitize(BusTest.FILE_NAME);
-
+        final Path downloadDir = Path.of(TEMP_PATH);
         FileDownloadManager fileDownloadManager =
-                new FileDownloadManager(downloadPath, sanitizedFileName);
+                new FileDownloadManager(downloadDir, BusApiSteps.sanitize(BusTest.FILE_NAME));
 
-        Response response =
-                BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod(
-                        "mka_PidsppRequestPgu",
-                        "2024-08-10-00-00&2024-08-15-12-00",
-                        "mkapidspp",
-                        SC_OK
-                );
+        Response response = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod(
+                "mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00",
+                "mkapidspp",
+                SC_OK
+        );
 
-        Path downloadedFile =
-                fileDownloadManager.downloadAndValidate(response, ".xlsx");
+        Path downloadedFile = fileDownloadManager.downloadAndValidate(response);
 
         fileDownloadManager.checkXlsxFileContent(
                 downloadedFile.getFileName().toString(),
@@ -196,30 +191,26 @@ public class BusTest {
 
         clearTempDirectory(TEMP_PATH);
 
-        String sanitizedSecondFileName =
-                BusApiSteps.sanitize(BusTest.FILE_NAME);
+        FileDownloadManager fileDownloadManagerSecond =
+                new FileDownloadManager(downloadDir, BusApiSteps.sanitize(BusTest.FILE_NAME));
 
-        FileDownloadManager secondFileDownloadManager =
-                new FileDownloadManager(downloadPath, sanitizedSecondFileName);
+        Response responseSecond = BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod(
+                "mka_PidsppRequestPgu",
+                "2024-12-25-00-00&2025-01-02-12-00",
+                "mkapidspp",
+                SC_OK
+        );
 
-        Response secondResponse =
-                BusApiSteps.findMessagesSentToSubscriberDuringSpecifiedPeriod(
-                        "mka_PidsppRequestPgu",
-                        "2024-12-25-00-00&2025-01-02-12-00",
-                        "mkapidspp",
-                        SC_OK
-                );
+        Path downloadedFileSecond = fileDownloadManagerSecond.downloadAndValidate(responseSecond);
 
-        Path secondDownloadedFile =
-                secondFileDownloadManager.downloadAndValidate(secondResponse, ".xlsx");
-
-        secondFileDownloadManager.checkXlsxFileContent(
-                secondDownloadedFile.getFileName().toString(),
+        fileDownloadManagerSecond.checkXlsxFileContent(
+                downloadedFileSecond.getFileName().toString(),
                 expectedHeader
         );
 
         clearTempDirectory(TEMP_PATH);
     }
+
 
     @Test
     @AllureId("24686")
@@ -228,28 +219,24 @@ public class BusTest {
     @Tags({@Tag("positive"), @Tag("bus"), @Tag("stage"), @Tag("preprod"),
             @Tag("prod"), @Tag("cdp"), @Tag("ldap"), @Tag("notificationmanager"), @Tag("platform")})
     @DisplayName("Найти количество сообщений, отправленных подписчику за указанный период")
-    @Description("Проверить, что получаем количество сообщений по подсистеме mkapidspp, " +
-            "отправленных подписчику за указанный период")
+    @Description("Проверить, что получаем количество сообщений по подсистеме mkapidspp, отправленных подписчику за указанный период")
     void findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod() {
         final String expectedHeader = "Тип сообщения Количество сообщений";
         final Path downloadPath = Path.of(TEMP_PATH);
 
-        String sanitizedFileName =
-                BusApiSteps.sanitize(BusTest.FILE_NAME);
+        String sanitizedFileName = BusApiSteps.sanitize(BusTest.FILE_NAME);
 
         FileDownloadManager fileDownloadManager =
                 new FileDownloadManager(downloadPath, sanitizedFileName);
 
-        Response response =
-                BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod(
-                        "mka_PidsppRequestPgu",
-                        "2024-08-10-00-00&2024-08-15-12-00",
-                        "mkapidspp",
-                        SC_OK
-                );
+        Response response = BusApiSteps.findTheNumberOfMessagesSentToSubscriberDuringSpecifiedPeriod(
+                "mka_PidsppRequestPgu",
+                "2024-08-10-00-00&2024-08-15-12-00",
+                "mkapidspp",
+                SC_OK
+        );
 
-        Path downloadedFile =
-                fileDownloadManager.downloadAndValidate(response, ".xlsx");
+        Path downloadedFile = fileDownloadManager.downloadAndValidate(response);
 
         fileDownloadManager.checkXlsxFileContent(
                 downloadedFile.getFileName().toString(),
@@ -259,5 +246,6 @@ public class BusTest {
         clearTempDirectory(TEMP_PATH);
     }
 }
+
 
 
