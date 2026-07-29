@@ -102,6 +102,19 @@ public class BpmManagerTests {
     void getListOfApplicationApplicationsWithMissingRights() {
         ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsWithMissingRights
                 ("AUTOTEST", SC_FORBIDDEN);
-        BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION.content);
+        BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION.content);    }
+
+    @Test
+    @AllureId("34962")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список прикладных приложений c методом post")
+    @Description("Проверить, что получаем список прикладных приложений c методом post")
+    void getListOfApplicationApplicationsWithThePostMethod() {
+        ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsWithThePostMethod
+                ("AUTOTEST", SC_INTERNAL_SERVER_ERROR);
+        BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+
     }
 }

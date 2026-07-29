@@ -3,6 +3,9 @@ package api.steps.cdp.bpmManager;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 
+import java.util.Collections;
+import java.util.List;
+
 import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmManagerEndpoint.BPM_MANAGER_APPREGISTRY_ALL;
@@ -124,6 +127,31 @@ public class BpmManagerApiSteps {
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
                             expectedErrorMessage,
                             actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getListOfApplicationApplicationsWithThePostMethod(String systemCode, int httpStatusCode) {
+        return step("Получить список прикладных приложений c методом post", () -> {
+            String url = String.format("/%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_ALL.getUrl(), systemCode);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeGetListOfApplicationsWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем список прикладных приложений c методом post" , () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }
