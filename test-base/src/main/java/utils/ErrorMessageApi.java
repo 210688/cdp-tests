@@ -107,6 +107,7 @@ public enum ErrorMessageApi {
             "Некорректный код системы: AUTOTEST,AUTOTEST"),
     INCORRECT_SYSTEM_CODE_CHARACTERS("У текущего пользователя нет доступа к данному действию, " +
             "Некорректный код системы: !"),
+    CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION("У текущего пользователя нет доступа к данному действию"),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND("Получение описания типа документа: ресурс не найден, " +
             "Тип документа не поддерживается."),
     CREATING_DOCUMENT_INTERNAL_SERVER_ERROR("Создание документа: внутренняя ошибка сервера, " +

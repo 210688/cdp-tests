@@ -15,12 +15,10 @@ import java.io.IOException;
 
 import static api.steps.cdp.bpmManager.BpmManagerApiSteps.checkThatTheRequestIsBeingSentAndReceiveCode200;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_AUTOTEST;
-import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_CHARACTERS;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -92,5 +90,18 @@ public class BpmManagerTests {
         ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsFromSpecialCharacters
                 ("!", SC_BAD_REQUEST);
         BpmManagerApiSteps.checkThatWeGetListOfApplicationsFromSpecialCharacters(errorMessage, INCORRECT_SYSTEM_CODE_CHARACTERS.content);
+    }
+
+    @Test
+    @AllureId("34961")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список прикладных приложений с недостающими правами")
+    @Description("Проверить, что получаем список прикладных приложений с недостающими правами")
+    void getListOfApplicationApplicationsWithMissingRights() {
+        ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsWithMissingRights
+                ("AUTOTEST", SC_FORBIDDEN);
+        BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION.content);
     }
 }

@@ -3,6 +3,7 @@ package api.steps.cdp.bpmManager;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 
+import static authorization.spec.AuthSpec.givenAuthUser;
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.BpmManagerEndpoint.BPM_MANAGER_APPREGISTRY_ALL;
 import static data.endpoints.BpmManagerEndpoint.BPM_MANAGER_BPMYTASKS;
@@ -92,6 +93,32 @@ public class BpmManagerApiSteps {
 
     public static void checkThatWeGetListOfApplicationsFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем список прикладных приложений из спецсимволов" , () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getListOfApplicationApplicationsWithMissingRights(String systemCode, int httpStatusCode) {
+        return step("Получить список прикладных приложений с недостающими правами", () -> {
+            String url = String.format("/%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_ALL.getUrl(), systemCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .log().all()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeGetListOfApplicationsWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем список прикладных приложений с недостающими правами" , () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
