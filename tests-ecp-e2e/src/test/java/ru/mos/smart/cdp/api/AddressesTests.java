@@ -2779,7 +2779,7 @@ public class AddressesTests {
     @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
     @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
     void importRecordsFromSpecificFileWithAllFieldsEmpty() {
-        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneNumberField
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithAllFieldsEmpty
                 ("", "", SC_NOT_FOUND);
         checkThatTheImportOfRecordsComesFromSpecificFileWithAllFieldsEmpty(errorMessage);
     }
