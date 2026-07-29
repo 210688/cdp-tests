@@ -2822,7 +2822,7 @@ public class AddressesTests {
     @DisplayName("Импорт записей из конкретного файла с недостающими правами")
     @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
     void importRecordsFromSpecificFileWithMissingRights() {
-        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileFromSpecialCharacters
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithMissingRights
                 ("ADDRESS", "1", SC_FORBIDDEN);
         AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
     }
