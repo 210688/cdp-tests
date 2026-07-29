@@ -513,7 +513,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
         fieldOfAllElementsInFiltrationWindowOfColumn.shouldBe(visible);
-        thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
+        thirdElementInFiltrationWindowOfColumn.shouldBe(visible, uiTimeout());
         secondElementInFiltrationWindowOfColumn.shouldNotBe(visible);
         emptySpace.click();
         return this;

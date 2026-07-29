@@ -222,7 +222,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить что модальное окно с данными из судир не отображается")
     public MainPage checkThatModalWindowWithDataFromSudirIsNotDisplayed() {
-        sudirDataModalWindow.shouldNotBe(visible, ofSeconds(2));
+        sudirDataModalWindow.shouldNot(exist);
         return this;
     }
 
