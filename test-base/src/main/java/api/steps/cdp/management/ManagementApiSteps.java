@@ -6,8 +6,6 @@ import models.cdp.management.AccessRoot;
 import models.cdp.management.ManagementAttribute;
 import models.cdp.management.ManagementDocumentRoot;
 
-import java.util.List;
-
 import static authorization.spec.AuthSpec.givenServiceUser;
 import static data.endpoints.ManagementEndpoint.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
