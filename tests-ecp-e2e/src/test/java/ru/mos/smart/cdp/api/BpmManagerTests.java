@@ -20,6 +20,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static utils.AssertionUtils.JsonAssertions.checkJsonBlockEquality;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_AUTOTEST;
+import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_CHARACTERS;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -78,6 +79,18 @@ public class BpmManagerTests {
         ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsWithTwoAutotest
                 ("AUTOTEST", "AUTOTEST", SC_BAD_REQUEST);
         BpmManagerApiSteps.checkThatWeGetListOfApplicationsWithTwoAutotest(errorMessage, INCORRECT_SYSTEM_CODE_AUTOTEST.content);
+    }
 
+    @Test
+    @AllureId("34960")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить список прикладных приложений из спецсимволов")
+    @Description("Проверить, что получаем список прикладных приложений из спецсимволов")
+    void getListOfApplicationApplicationsFromSpecialCharacters() {
+        ErknmData errorMessage = BpmManagerApiSteps.getListOfApplicationApplicationsFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        BpmManagerApiSteps.checkThatWeGetListOfApplicationsFromSpecialCharacters(errorMessage, INCORRECT_SYSTEM_CODE_CHARACTERS.content);
     }
 }
