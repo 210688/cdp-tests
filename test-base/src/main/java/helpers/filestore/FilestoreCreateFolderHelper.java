@@ -22,8 +22,7 @@ public class FilestoreCreateFolderHelper {
             case PREPROD -> createFolderPreprod(description, folderName);
             case PROD -> createFolderProd(description, folderName);
             case STAGE -> createFolderStage(description, folderName);
-            case PREPRODCDPV2 -> null;
-            case PRODCDPV2 -> null;
+            case PREPRODCDPV2, PRODCDPV2 -> null;
         };
     }
 

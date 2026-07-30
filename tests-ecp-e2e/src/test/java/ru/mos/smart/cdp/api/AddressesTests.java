@@ -140,10 +140,12 @@ public class AddressesTests {
     void updateDocumentDataViaBuilding() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE"));
         Response response = AddressesSteps.updateDocumentDataViaBuilding(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
-        checkThatTheseDocumentsAreUpdatedValueDateViaBuilding(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются данные документы value дата через building",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_BUILDING_ID_RESPONSE_YEAR"));
         Response responses = refreshDocumentDataViaBuildingAgain(getDocumentValue("ADDRESSES_BUILDING_ID"), SC_OK);
-        checkThatTheseConstructionYearDocumentsAreUpdatedViaBuilding(expectedResponses, responses);
+        checkJsonEquality("Проверить, что обновляются данные документы constructionYear через building",
+                expectedResponses, responses);
     }
 
     @Test
@@ -156,10 +158,12 @@ public class AddressesTests {
     void updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKT"));
         Response response = AddressesSteps.updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatch("ADDRESS", "645668116", SC_OK);
-        checkThatDocumentsOfAGivenWktTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponse, response);
+        checkJsonEquality("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkt через JSON Patch (частичное) Patch",
+                expectedResponse, response);
         String expectedResponses = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_PATCH_ID_RESPONSE_WKID"));
         Response responses = updateDocumentDataOfAGivenTypeViaJsonPatchPartialPatchAgain("ADDRESS", "645668116", SC_OK);
-        checkThatDocumentsOfAGivenWkidTypeAreUpdatedViaJsonPatchPartialPatch(expectedResponses, responses);
+        checkJsonEquality("Проверить, что обновляются документа заданного типа \"ADDRESS\" для wkid через JSON Patch (частичное) Patch",
+                expectedResponses, responses);
     }
 
     @Test
@@ -218,7 +222,7 @@ public class AddressesTests {
     @Description("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"")
     void getDescriptionOfDocumentTypeAddresses() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_BUILDING_RESPONSE"));
-        Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses(SC_OK);
+        Response response = AddressesSteps.getDescriptionOfDocumentTypeAddresses("BUILDING", SC_OK);
         checkJsonEquality("Проверить получение описания типа документа \"BUILDING\" по приложению \"ADDRESSES\"",
                 expectedResponse, response);
     }
@@ -1064,6 +1068,10 @@ public class AddressesTests {
 
     @Test
     @AllureId("34207")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Получить документ building с одним пустым полем \"id\"")
     @Description("Проверить, что получаем документ building с одним пустым полем \"id\"")
     void getBuildingDocumentWithOneEmptyIdField() {
@@ -1139,7 +1147,7 @@ public class AddressesTests {
     @Defect("https://itpm.mos.ru/browse/CDP-2678")
     @AllureId("34210")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ building с недостающими правами")
     @Description("Проверить, что получаем документ building с недостающими правами")
     void getBuildingDocumentWithMissingRights() {
@@ -2343,7 +2351,282 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2755")
+    @AllureId("34570")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ заданного типа по идентификатору с недостающими правами")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами")
+    void getDocumentOfGivenTypeByIdWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithMissingRights
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithMissingRights(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_RECEIVING.content);
+    }
+
+    @Test
+    @AllureId("34571")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с методом post")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с методом post")
+    void getDocumentOfGivenTypeByIdWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentOfGivenTypeByIdWithThePostMethod
+                ("BUILDING", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeReceiveDocumentOfTheSpecifiedTypeByIdentifierWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34572")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с типом \"ADDRESS\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с типом \"ADDRESS\"")
+    void getDocumentOfGivenTypeByIdWithTheTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeAddress("ADDRESS",
+                "646372409", SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"ADDRESS\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34573")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить документ заданного типа по идентификатору с типом \"LAND\"")
+    @Description("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"")
+    void getDocumentOfGivenTypeByIdWithTheTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_RESPONSE"));
+        Response response = AddressesSteps.getDocumentOfGivenTypeByIdWithTheTypeLand("LAND",
+                getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_ID"), SC_OK);
+        checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34574")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
+                ("NULL", "1", "16", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField(errorMessage, PAGE_BY_PAGE_RETRIEVING_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
+    @AllureId("34575")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"pageNum\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageNum\"")
+    void getPageByPageDocumentsOfGivenTypeWithOnePageNumField() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOnePageNumField
+                ("BUILDING", "NULL", "16", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageNumField(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("34576")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с одним полем \"pageSize\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с одним полем \"pageSize\"")
+    void getPageByPageDocumentsOfGivenTypeWithOnePageSizeField() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithOnePageSizeField
+                ("BUILDING", "1", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOnePageSizeField(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("34577")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа со всеми пустыми полями")
+    @Description("Проверить, что получаем постранично документы заданного типа со всеми пустыми полями")
+    void getPageByPageDocumentsOfGivenTypeWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithAllFieldsEmpty
+                ("NULL", "NULL", "NULL", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithAllFieldsEmpty(errorMessage, FOR_INPUT_STRING_NULL.content);
+    }
+
+    @Test
+    @AllureId("34578")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"")
+    void getPageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode() {
+        Response errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", "1", "16", SC_NOT_FOUND);
+        verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode(errorMessage);
+    }
+
+    @Test
+    @AllureId("34579")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа из спецсимволов")
+    @Description("Проверить, что получаем постранично документы заданного типа из спецсимволов")
+    void getPageByPageDocumentsOfGivenTypeFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeFromSpecialCharacters
+                ("!", "1", "16", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
+    }
+
+    @Test
     @AllureId("34540")
+    @Defect("https://itpm.mos.ru/browse/CDP-2758")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить постранично документы заданного типа с недостающими правами")
+    @Description("Проверить, что получаем постранично документы заданного типа с недостающими правами")
+    void getPageByPageDocumentsOfGivenTypeWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithMissingRights
+                ("BUILDING", "1", "16", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithMissingRights(errorMessage, PAGE_BY_PAGE_RETRIEVAL_OF_DOCUMENTS_OF_GIVEN_TYPE.content);
+
+    }
+
+    @Test
+    @AllureId("34586")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа с методом post")
+    @Description("Проверить, что получаем постранично документы заданного типа с методом post")
+    void getPageByPageDocumentsOfGivenTypeWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getPageByPageDocumentsOfGivenTypeWithThePostMethod
+                ("BUILDING", "1", "16", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34587")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа \"ADDRESS\"")
+    @Description("Проверить, что получаем постранично документы заданного типа \"ADDRESS\"")
+    void getPageByPageDocumentsOfGivenTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_RESPONSES"));
+        Response response = AddressesSteps.getPageByPageDocumentsOfGivenTypeAddress("ADDRESS", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"ADDRESS\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_ID"));
+    }
+
+    @Test
+    @AllureId("34588")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить постранично документы заданного типа \"LAND\"")
+    @Description("Проверить, что получаем постранично документы заданного типа \"LAND\"")
+    void getPageByPageDocumentsOfGivenTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_RESPONSES"));
+        Response response = AddressesSteps.getPageByPageDocumentsOfGivenTypeLand("LAND", "1", "16", SC_OK);
+        checkJsonBlockEquality("Проверить, что получаем постранично документы заданного типа \"LAND\"",
+                expectedResponse, response, "id", getDocumentValue("ADDRESSES_CRUD_FETCH_LAND_ID"));
+    }
+
+    @Test
+    @AllureId("34589")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldAnyDocumentTypeCode(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("34590")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode
+                ("1", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldQueryNode(errorMessage, SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_ONE.content);
+    }
+
+    @Test
+    @AllureId("34591")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON со всеми пустыми полями")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON со всеми пустыми полями")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED.content);
+    }
+
+    @Test
+    @AllureId("34592")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
+                ("BUILDING", "BUILDING", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_BUILDING.content);
+    }
+
+    @Test
+    @AllureId("34593")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
+                ("BUILDING", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34594")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2354,6 +2637,252 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat
                 ("BUILDING", SC_BAD_REQUEST);
         AddressesSteps.checkThatWeReceiveDocumentsOfGivenTypeByAnArrayOfIdentifiersWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34594")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON из спецсимволов")
+    void searchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2760")
+    @AllureId("34617")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с недостающими правами")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
+                ("BUILDING", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
+    }
+
+    @Test
+    @AllureId("34618")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа по узлам JSON с методом get")
+    @Description("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом get")
+    void searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
+                ("BUILDING", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34619")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"LAND\" по узлам JSON")
+    @Description("Проверить, что получаем поиск документов заданного типа \"LAND\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes
+                ("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"LAND\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34620")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск документов заданного типа \"ADDRESS\" по узлам JSON")
+    @Description("Проверить, что получаем поиск документов заданного типа \"ADDRESS\" по узлам JSON")
+    void searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes
+                ("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск документов заданного типа \"ADDRESS\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34621")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithSingleAnyDocumentTypeCodeField(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_JSON.content);
+    }
+
+    @Test
+    @AllureId("34622")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"queryNode\"")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"queryNode\"")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleQueryNodeField() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleQueryNodeField
+                ("1", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithSingleQueryNodeField(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_JSON_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("34635")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON со всеми пустыми полями")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON со всеми пустыми полями")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithAllFieldsEmpty() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithAllFieldsEmpty
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithAllFieldsEmpty(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_JSON.content);
+    }
+
+    @Test
+    @AllureId("34636")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
+                ("LAND", "LAND", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithTwoTypesAnyDocumentTypeCode(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE_LAND.content);
+    }
+
+    @Test
+    @AllureId("34637")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON c неверным форматом тела запроса")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
+                ("LAND", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnIncorrectRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_REQUEST_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34638")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesFromSpecialCharacters(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2762")
+    @AllureId("34639")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights
+                ("LAND", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithMissingRights(errorMessage, SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT.content);
+    }
+
+    @Test
+    @AllureId("34640")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа по узлам JSON с методом get")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с методом get")
+    void searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod
+                ("LAND", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34641")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON")
+    void searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_IDS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34642")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON")
+    @Description("Проверить, что получаем поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON")
+    void searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE"));
+        Response response = AddressesSteps.searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON",
+                expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34643")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с одним полем \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа с одним полем \"anyDocumentTypeCode\"")
+    void getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode
+                ("NULL", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveDocumentTypeDescriptionWithOneFieldAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34644")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с двумя типами \"anyDocumentTypeCode\"")
+    @Description("Проверить, что получаем описание типа документа с двумя типами \"anyDocumentTypeCode\"")
+    void getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode
+                ("LAND", "LAND", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatWeReceiveDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_LAND.content);
     }
 
     @Test
@@ -2371,7 +2900,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34744")
+    @AllureId("34729")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2390,6 +2919,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Получить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ land с одним пустым полем \"id\"")
+    void getLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithOneEmptyIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34730")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Обновить данные документа land с одним пустым полем \"jsonPatch\"")
     @Description("Проверить, что обновляются данные документа land с одним пустым полем \"jsonPatch\"")
     void updateLandDocumentDataWithOneEmptyJsonPatchField() {
@@ -2400,6 +2943,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34746")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла c одним пустым полем \"number\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла c одним пустым полем \"number\"")
+    void importRecordsFromSpecificFileWithOneNumberField() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneNumberField
+                ("ADDRESS", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithOneNumberField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34698")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2418,6 +2975,19 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Создать документ land с одним пустым полем \"document\"")
+    @Description("Проверить, что создаётся документ land с одним пустым полем \"document\"")
+    void createLandDocumentWithOneEmptyDocumentField() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, TYPE_LAND_NOTES_NULL.content);
+    }
+
+    @Test
+    @AllureId("34772")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Обновить данные документа land c двумя \"id\"")
     @Description("Проверить, что обновляются данные документа land c двумя \"id\"")
     void updateLandDocumentDataWithTwoId() {
@@ -2428,6 +2998,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34748")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land c двумя \"id\"")
+    @Description("Проверить, что получаем документ land c двумя \"id\"")
+    void getLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithTwoId(errorMessage);
+    }
+
+    @Test
+    @AllureId("34731")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2446,6 +3030,91 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
+    @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
+    void importRecordsFromSpecificFileWithAllFieldsEmpty() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithAllFieldsEmpty
+                ("", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithAllFieldsEmpty(errorMessage);
+    }
+
+    @Test
+    @AllureId("34699")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land c неверным форматом тела запроса")
+    @Description("Проверить, что создаётся документ land c неверным форматом тела запроса")
+    void createLandDocumentWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_LAND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34773")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land из спецсимволов")
+    @Description("Проверить, что получаем документ land из спецсимволов")
+    void getLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveLandDocumentFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2771")
+    @AllureId("34732")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    void importRecordsFromSpecificFileWithTwoFilesFileName() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTwoFilesFileName
+                ("ADDRESS", "ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @AllureId("34700")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла из спецсимволов")
+    @Description("Проверить, что приходит импорт записей из конкретного файла из спецсимволов")
+    void importRecordsFromSpecificFileFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileFromSpecialCharacters
+                ("!", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileFromSpecialCharacters(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2768")
+    @AllureId("34701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land из спецсимволов")
+    @Description("Проверить, что создаётся документ land из спецсимволов")
+    void createLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentFromSpecialCharacters(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2789")
+    @AllureId("34774")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Обновить данные документа land с недостающими правами")
     @Description("Проверить, что обновляются данные документа land с недостающими правами")
@@ -2461,12 +3130,303 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Получить документ land с недостающими правами")
+    @Description("Проверить, что получаем документ land с недостающими правами")
+    void getLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithMissingRights(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34733")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Обновить данные документа land с методом get")
     @Description("Проверить, что обновляются данные документа land с методом get")
     void updateLandDocumentDataWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithTheGetMethod
                 ("1b55d6d2-dadb-468a-bb21-3b4791e660be", SC_NOT_FOUND);
         AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTheGetMethod(errorMessage, TYPE_LAND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с недостающими правами")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
+    void importRecordsFromSpecificFileWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithMissingRights
+                ("ADDRESS", "1", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @AllureId("34702")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land с недостающими правами")
+    @Description("Проверить, что создаётся документ land с недостающими правами")
+    void createLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34775")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land с методом post")
+    @Description("Проверить, что получаем документ land с методом post")
+    void getLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34734")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с методом get")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с методом get")
+    void importRecordsFromSpecificFileWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTheGetMethod
+                ("ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34703")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land с методом get")
+    @Description("Проверить, что создаётся документ land с методом get")
+    void createLandDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithTheGetMethod(errorMessage, ERROR_CREATE_TYPE_LAND.content);
+    }
+
+    @Test
+    @AllureId("34776")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляем документ land с одним пустым полем \"id\"")
+    void deleteLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithOneEmptyIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34735")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
+    @Description("Проверить, что приходят все записи c одним пустым полем \"fileName\"")
+    void importAllRecordsWithOneEmptyFileNameField() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithOneEmptyFileNameField
+                ("", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34704")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с одним пустым полем \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса с одним пустым полем \"processId\"")
+    void processExecutionInformationWithOneEmptyProcessIdField() {
+        Response errorMessage = AddressesSteps.processExecutionInformationWithOneEmptyProcessIdField("", SC_NOT_FOUND);
+        verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34777")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land c двумя \"id\"")
+    @Description("Проверить, что удаляем документ land c двумя \"id\"")
+    void deleteLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithTwoId(errorMessage);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2772")
+    @AllureId("34736")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходят все записи с двумя файлами \"fileName\"")
+    void importAllRecordsWithTwoFilesFileName() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTwoFilesFileName
+                ("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTwoFilesFileName(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34705")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса c двумя \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса c двумя \"processId\"")
+    void processExecutionInformationWithTwoProcessId() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithTwoProcessId("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithTwoProcessId(errorMessage, PROCESS_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34778")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей из спецсимволов")
+    @Description("Проверить, что приходят все записи из спецсимволов")
+    void importAllRecordsFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsFromSpecialCharacters
+                ("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedFromSpecialCharacters(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2769")
+    @AllureId("34706")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса из спецсимволов")
+    @Description("Проверить, что получаем информацию о выполнении процесса из спецсимволов")
+    void processExecutionInformationFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationFromSpecialCharacters("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessFromSpecialCharacters(errorMessage, PROCESS_NOT_FOUND_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2790")
+    @AllureId("34779")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land из спецсимволов")
+    @Description("Проверить, что удаляем документ land из спецсимволов")
+    void deleteLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentFromSpecialCharacters(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2773")
+    @AllureId("34737")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land с недостающими правами")
+    @Description("Проверить, что удаляем документ land с недостающими правами")
+    void deleteLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithMissingRights(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
+
+    @Test
+    @AllureId("34738")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с недостающими правами")
+    @Description("Проверить, что приходят все записи с недостающими правами")
+    void importAllRecordsWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithMissingRights
+                ("!", SC_FORBIDDEN);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса c недостающими правами")
+    @Description("Проверить, что получаем информацию о выполнении процесса c недостающими правами")
+    void processExecutionInformationWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithMissingRights("1", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights(errorMessage, PROCESS_NOT_FOUND_LAND.content);
+    }
+
+    @Test
+    @AllureId("34738")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land с методом post")
+    @Description("Проверить, что удаляем документ land с методом post")
+    void deleteLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с методом get")
+    @Description("Проверить, что приходят все записи с методом get")
+    void importAllRecordsWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTheGetMethod
+                ("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34780")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с методом post")
+    @Description("Проверить, что получаем информацию о выполнении процесса с методом post")
+    void processExecutionInformationWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 

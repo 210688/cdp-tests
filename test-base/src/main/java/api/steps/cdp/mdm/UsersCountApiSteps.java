@@ -1212,7 +1212,7 @@ public class UsersCountApiSteps {
     }
 
     public static void checkThatTheDocumentIsDeletedForStreetDirectories(ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что документ удаляется для справочников улиц" + expectedErrorUserMessage, () -> {
+        step("Проверить, что документ удаляется для справочников улиц" , () -> {
 String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
