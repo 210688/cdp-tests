@@ -17,8 +17,7 @@ import static api.steps.cdp.bpmManager.BpmManagerApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
 import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
-import static utils.ErrorMessageApi.BP_NOT_FOUND_IN_THE_REGISTRY;
-import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_APURIS;
+import static utils.ErrorMessageApi.*;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -118,5 +117,18 @@ public class BpmManagerTests {
         Response errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty
                 ("", "", SC_NOT_FOUND);
         verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty(errorMessage);
+    }
+
+    @Test
+    @AllureId("34981")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов из спецсимволов")
+    @Description("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов из спецсимволов")
+    void getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters() {
+        ErknmData errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters
+                ("!", "APURIS", SC_BAD_REQUEST);
+        BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters(errorMessage, BUSINESS_PROCESS_DOES_NOT_BELONG_TO_THE_SYSTEM.content);
     }
 }

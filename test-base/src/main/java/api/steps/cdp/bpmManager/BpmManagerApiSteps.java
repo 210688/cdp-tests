@@ -172,4 +172,29 @@ public class BpmManagerApiSteps {
             assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
+
+    public static ErknmData getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters(String processDefinitionKey, String systemCode, int httpStatusCode) {
+        return step("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов из спецсимволов", () -> {
+            String url = String.format("%s%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_FORBP.getUrl(), processDefinitionKey, systemCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов из спецсимволов" , () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
 }
