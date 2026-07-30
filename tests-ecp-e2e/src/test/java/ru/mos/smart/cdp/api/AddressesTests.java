@@ -2919,6 +2919,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла c одним пустым полем \"number\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла c одним пустым полем \"number\"")
+    void importRecordsFromSpecificFileWithOneNumberField() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneNumberField
+                ("ADDRESS", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithOneNumberField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34698")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Создать документ land с одним пустым полем \"document\"")
     @Description("Проверить, что создаётся документ land с одним пустым полем \"document\"")
     void createLandDocumentWithOneEmptyDocumentField() {
@@ -2942,6 +2956,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34731")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
+    @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
+    void importRecordsFromSpecificFileWithAllFieldsEmpty() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithAllFieldsEmpty
+                ("", "", SC_NOT_FOUND);
+        checkThatTheImportOfRecordsComesFromSpecificFileWithAllFieldsEmpty(errorMessage);
+    }
+
+    @Test
+    @AllureId("34699")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2974,6 +3002,35 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с двумя файлами \"fileName\"")
+    void importRecordsFromSpecificFileWithTwoFilesFileName() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTwoFilesFileName
+                ("ADDRESS", "ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTwoFilesFileName(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @AllureId("34700")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла из спецсимволов")
+    @Description("Проверить, что приходит импорт записей из конкретного файла из спецсимволов")
+    void importRecordsFromSpecificFileFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileFromSpecialCharacters
+                ("!", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileFromSpecialCharacters(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2768")
+    @AllureId("34701")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Создать документ land из спецсимволов")
     @Description("Проверить, что создаётся документ land из спецсимволов")
     void createLandDocumentFromSpecialCharacters() {
@@ -2998,6 +3055,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34733")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с недостающими правами")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
+    void importRecordsFromSpecificFileWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithMissingRights
+                ("ADDRESS", "1", SC_FORBIDDEN);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithMissingRights(errorMessage, IMPORTING_RECORDS_FROM_SPECIFIC_FILE.content);
+    }
+
+    @Test
+    @AllureId("34702")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3029,6 +3100,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла с методом get")
+    @Description("Проверить, что приходит импорт записей из конкретного файла с методом get")
+    void importRecordsFromSpecificFileWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importRecordsFromSpecificFileWithTheGetMethod
+                ("ADDRESS", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatTheImportOfRecordsComesFromSpecificFileWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34703")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Создать документ land с методом get")
     @Description("Проверить, что создаётся документ land с методом get")
     void createLandDocumentWithTheGetMethod() {
@@ -3052,6 +3137,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34735")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
+    @Description("Проверить, что приходят все записи c одним пустым полем \"fileName\"")
+    void importAllRecordsWithOneEmptyFileNameField() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithOneEmptyFileNameField
+                ("", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34704")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3084,6 +3183,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Импорт всех записей с двумя файлами \"fileName\"")
+    @Description("Проверить, что приходят все записи с двумя файлами \"fileName\"")
+    void importAllRecordsWithTwoFilesFileName() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTwoFilesFileName
+                ("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTwoFilesFileName(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34705")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Информация о выполнении процесса c двумя \"processId\"")
     @Description("Проверить, что получаем информацию о выполнении процесса c двумя \"processId\"")
     void processExecutionInformationWithTwoProcessId() {
@@ -3093,6 +3206,21 @@ public class AddressesTests {
 
     @Test
     @AllureId("34778")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей из спецсимволов")
+    @Description("Проверить, что приходят все записи из спецсимволов")
+    void importAllRecordsFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsFromSpecialCharacters
+                ("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedFromSpecialCharacters(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2769")
+    @AllureId("34706")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3140,6 +3268,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Импорт всех записей с недостающими правами")
+    @Description("Проверить, что приходят все записи с недостающими правами")
+    void importAllRecordsWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithMissingRights
+                ("!", SC_FORBIDDEN);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithMissingRights(errorMessage, IMPORTING_ALL_RECORDS.content);
+    }
+
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Информация о выполнении процесса c недостающими правами")
     @Description("Проверить, что получаем информацию о выполнении процесса c недостающими правами")
     void processExecutionInformationWithMissingRights() {
@@ -3159,6 +3301,19 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithThePostMethod
                 (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.makeSureWeDeleteTheLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт всех записей с методом get")
+    @Description("Проверить, что приходят все записи с методом get")
+    void importAllRecordsWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.importAllRecordsWithTheGetMethod
+                ("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatAllRecordsAreReceivedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
     }
 
     @Test
