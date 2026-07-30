@@ -214,10 +214,20 @@ public class PermissionsAndDeniedTests {
         UserDto userAfterAddingGroup = getUserById(userId, SC_OK);
         checkGroupAddedForUser(userAfterAddingGroup, groupToAdd);
 
-        deleteAccessGroupToUser(
+        Response deleteResponse = deleteAccessGroupToUser(
                 userId,
                 roles,
                 SC_OK
         );
+
+        checkAccessGroupRemoved(
+                userName,
+                groupToAdd,
+                deleteResponse
+        );
+
+        UserDto userAfterDeletingGroup = getUserById(userId, SC_OK);
+        System.out.println(userAfterDeletingGroup.getRoles());
+        checkGroupRemovedForUser(userAfterDeletingGroup, groupToAdd);
     }
 }

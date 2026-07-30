@@ -156,4 +156,26 @@ public class PermissionsSteps {
                     .contains(expectedGroup);
         });
     }
+
+    public static void checkGroupRemovedForUser(
+            UserDto userDto,
+            String expectedGroup
+    ) {
+        String userName = userDto.getUserName();
+        List<String> currentGroups = userDto.getRoles();
+
+        step(format(
+                "Проверить отсутствие группы '%s' у пользователя '%s'",
+                expectedGroup,
+                userName
+        ), () -> {
+            assertThat(currentGroups)
+                    .as(
+                            "У пользователя '%s' не должна присутствовать группа '%s'",
+                            userName,
+                            expectedGroup
+                    )
+                    .doesNotContain(expectedGroup);
+        });
+    }
 }
