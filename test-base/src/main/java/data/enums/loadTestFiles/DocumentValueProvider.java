@@ -131,6 +131,7 @@ public class DocumentValueProvider {
         stageValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_TRUE", "filesForTests/access/access_crud_patch/request/true/request.json");
         stageValues.put("ACCESS_CRUD_PATCH_ID_REQUEST_FALSE", "filesForTests/access/access_crud_patch/request/request.json");
         stageValues.put("ACCESS_CRUD_PATCH_ID", "99ad0734-1682-4772-9bfb-06feb8ec3281");
+        stageValues.put("BPM_MANAGER_APPREGISTRY_FORBP_RESPONSE", "filesForTests/bpm_manager/bpm_process_regisrtry/response.json");
         stageValues.put("ACCESS_CRUD_PATCH_ID_RESPONSE_TRUE", "filesForTests/access/access_crud_patch/response_true/stage/response.json");
         stageValues.put("ACCESS_CRUD_PATCH_ID_RESPONSE_FALSE", "filesForTests/access/access_crud_patch/response/stage/response.json");
         stageValues.put("CATALOGS_CRUD_PATCH_ID_REQUEST_20", "filesForTests/catalogs/catalog_crud/request.json");
@@ -814,6 +815,7 @@ public class DocumentValueProvider {
         preProdValues.put("ORGPROFILE_SCHEMA_BY_XSD_RESPONSE", "filesForTests/orgprofile/shema_by_xsd/response.json");
         preProdValues.put("CHED_LOG_ROW_LOGID_ID", "f3faaaca-527c-456a-896d-75cce83d5043");
         preProdValues.put("ERHNM_CRUD_COUNT_ID", "752");
+        preProdValues.put("BPM_MANAGER_APPREGISTRY_FORBP_RESPONSE", "filesForTests/bpm_manager/bpm_process_regisrtry/response.json");
         preProdValues.put("CHED_LOG_ROW_LOGID_ID_RESPONSE", "filesForTests/ched/ched_log_row/preprod/response.json");
         preProdValues.put("MDM_API_V1_USERS_RESPONSE", "filesForTests/mdm/mdm_api_v1_users/preprod/response.json");
         preProdValues.put("EVENTMANAGER_CRUD_DELETE_MESSAGES", "[Удаление документа заданного типа: ресурс не найден, Ошибка удаления документа Подписка., Ошибка получения документа Подписка., Документ не найден.]");
@@ -1380,6 +1382,7 @@ public class DocumentValueProvider {
         prodValues.put("ETP_CRUD_PATCH_ID_RESPONSE_XML", "filesForTests/etp/response_xml/prod/response.json");
         prodValues.put("BPM_USER_TASKS_ID_RESPONSE", "filesForTests/bpm/bpm_user_id/prod/response.json");
         prodValues.put("BPM_USER_TASKS_ID", "2101271");
+        prodValues.put("BPM_MANAGER_APPREGISTRY_FORBP_RESPONSE", "filesForTests/bpm_manager/bpm_process_regisrtry/response.json");
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID_RESPONSE", "filesForTests/rnip/payment-controller/id_response/prod/response.json");
         prodValues.put("RNIP_PAYMENT_CONTROLLER_ID", "b0b0caf3-ea5e-4ee8-b3bb-0ce79e4cd508");
         prodValues.put("BPM_BP_DEFINITIONS_VERSIONS_INFO_RESPONSE", "filesForTests/bpm/bpm_definitions_info/prod/response.json");
