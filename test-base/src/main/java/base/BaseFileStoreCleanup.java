@@ -18,7 +18,7 @@ public abstract class BaseFileStoreCleanup {
 
     @AfterEach
     void tearDownFileStore() {
-        fileIdsToDelete.forEach(FileStoreHelper::removeFileFromFolder);
+        fileIdsToDelete.forEach(FileStoreHelper::cleanupFileFromFolder);
         fileIdsToDelete.clear();
     }
 }

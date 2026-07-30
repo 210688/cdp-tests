@@ -23,46 +23,69 @@ public class CheckSignFilesAttributes {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
-    public static void checkSignData(CertAttrsItem certAttrsItem, ExpectedCertData expectedData) {
+    public static void assertSignatureCertificate(CertAttrsItem certAttrsItem,
+                                                  ExpectedCertData expectedData) {
 
         step("Проверить данные сертификата подписи", () -> {
+
+            softAssertions().assertThat(certAttrsItem.getCertSerialNumber())
+                    .as("Серийный номер сертификата")
+                    .isEqualTo(expectedData.getCertSerialNumber());
+
+            softAssertions().assertThat(certAttrsItem.getCertThumbprint())
+                    .as("Отпечаток сертификата")
+                    .isEqualTo(expectedData.getCertThumbprint());
 
             softAssertions().assertThat(certAttrsItem.getCertSignatureAlgorithm())
                     .as("Алгоритм подписи сертификата")
                     .isEqualTo(expectedData.getCertSignatureAlgorithm());
 
+            softAssertions().assertThat(certAttrsItem.getCertIssuer())
+                    .as("Издатель сертификата")
+                    .isEqualTo(expectedData.getCertIssuer());
+
+            softAssertions().assertThat(certAttrsItem.getCertSubject())
+                    .as("Субъект сертификата")
+                    .isEqualTo(expectedData.getCertSubject());
+
             String certValidTo = certAttrsItem.getCertValidTo();
 
             softAssertions().assertThat(certValidTo)
-                    .as("Срок действия сертификата не должен быть пустым")
+                    .as("Срок действия сертификата")
                     .isNotBlank();
 
             if (certValidTo != null && !certValidTo.isBlank()) {
                 softAssertions().assertThat(OffsetDateTime.parse(certValidTo))
-                        .as("Срок действия сертификата должен быть актуальным")
+                        .as("Сертификат должен быть действующим")
                         .isAfter(OffsetDateTime.now());
             }
 
-            softAssertions().assertThat(certAttrsItem.getCertSubject())
-                    .as("Субъект сертификата")
-                    .isNotBlank();
+            softAssertions().assertAll();
         });
     }
 
-    public static void findAndCheckSignData(SignAttrResponseItem actualResponse,
-                                             ExpectedCertData expectedData) {
+    public static void assertSignatureCertificateInResponse(
+            SignAttrResponseItem signResponse,
+            ExpectedCertData expectedData) {
 
-        step("Найти сертификат подписи", () -> {
+        step("Найти и проверить сертификат подписи", () -> {
 
-            CertAttrsItem certAttrsItem = actualResponse.getAttrs()
+            softAssertions().assertThat(signResponse.getAttrs().getCertAttrs())
+                    .as("Список сертификатов")
+                    .isNotEmpty();
+
+            CertAttrsItem certAttrsItem = signResponse.getAttrs()
                     .getCertAttrs()
                     .stream()
+                    .filter(cert -> expectedData.getCertSerialNumber()
+                            .equals(cert.getCertSerialNumber()))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError(
-                            "В подписи отсутствует сертификат"
+                            "Не найден сертификат с серийным номером: "
+                                    + expectedData.getCertSerialNumber()
                     ));
 
-            checkSignData(certAttrsItem, expectedData);
+            assertSignatureCertificate(certAttrsItem, expectedData);
         });
     }
 

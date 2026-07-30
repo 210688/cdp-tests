@@ -50,6 +50,15 @@ public class FileStoreHelper {
         removeFileInFolder(fileInfoDelete, SC_NO_CONTENT);
     }
 
+    public static void cleanupFileFromFolder(String fileId) {
+        FileFolderData fileInfoDelete = setFileIdRequestData(fileId, DEFAULT_SYSTEM_CODE);
+
+        try {
+            removeFileInFolder(fileInfoDelete, SC_NO_CONTENT);
+        } catch (AssertionError ignored) {
+        }
+    }
+
     public static FileFolderData setFileIdRequestData(String fileId, String systemCode) {
         return new FileFolderData()
                 .setFileId(fileId)
