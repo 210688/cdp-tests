@@ -131,4 +131,17 @@ public class BpmManagerTests {
                 ("!", "APURIS", SC_BAD_REQUEST);
         BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryFromSpecialCharacters(errorMessage, BUSINESS_PROCESS_DOES_NOT_BELONG_TO_THE_SYSTEM.content);
     }
+
+    @Test
+    @AllureId("34982")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с недостающими правами")
+    @Description("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с недостающими правами")
+    void getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithMissingRights() {
+        ErknmData errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithMissingRights
+                ("apurisAddIS_AddIS", "APURIS", SC_FORBIDDEN);
+        BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithMissingRights(errorMessage, CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION.content);
+    }
 }
