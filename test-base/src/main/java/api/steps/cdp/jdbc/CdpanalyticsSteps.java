@@ -59,7 +59,7 @@ public class CdpanalyticsSteps {
         step("Запустить скрипт: " + sqlExecute, () -> {
             Connection connection = null;
             try {
-                connection = ConnectPostgresql.getConnection();
+                connection = ConnectPostgresql.getConnectionFirstDb();
                 try (Statement statement = connection.createStatement();
                      ResultSet resultSet = statement.executeQuery(sqlExecute)) {
                     Assertions.assertTrue(resultSet.isBeforeFirst(), "Нет данных, удовлетворяющих запросу: " + sqlExecute);

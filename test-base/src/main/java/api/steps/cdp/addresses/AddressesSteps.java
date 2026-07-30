@@ -440,7 +440,7 @@ public class AddressesSteps {
 
     public static Response getLandDocument(String id, int httpStatusCode) {
         return step("Получить документ LAND", () -> {
-            String url = String.format("%s/%s/", ADDRESSES_LAND_ID.getUrl(), id);
+            String url = String.format("%s/%s", ADDRESSES_LAND_ID.getUrl(), id);
             Response response = givenServiceUser()
                     .get(url)
                     .then()
@@ -1989,8 +1989,8 @@ public class AddressesSteps {
 
     public static void verifyThatTheBuildingDocumentIsCreatedWithOneEmptyDocumentField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
-        step("Проверить, что создается документ building с одним пустым полем \"document\"", () -> {
-            String actualErrorMessage = errorMessage.getMessage().trim();
+        step("Проверить, что создается документ building с одним пустым полем \"document\"" , () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
                     .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
@@ -3143,7 +3143,9 @@ public class AddressesSteps {
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
-                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
         });
     }

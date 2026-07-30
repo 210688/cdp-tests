@@ -1697,7 +1697,7 @@ public class AddressesTests {
     void getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId() {
         ErknmData errorMessage = AddressesSteps.getFullLogEntryInformationForDocumentVirtualEntityWithTwoLogId
                 ("1", "1", SC_BAD_REQUEST);
-        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS.content);
+        AddressesSteps.verifyThatWeReceiveCompleteInformationAboutTheDocumentVirtualEntityLogEntryWithTwoLogId(errorMessage, ERROR_CALCULATING_DOCUMENT_TYPE.content);
     }
 
     @Test
