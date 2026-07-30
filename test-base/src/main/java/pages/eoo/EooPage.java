@@ -13,7 +13,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
-import static utils.RandomUtils.randomDigits;
+import static utils.RandomUtils.randomInt;
 
 /**
  * Описание EOO (Общественные обсуждения).
@@ -27,7 +27,10 @@ public class EooPage {
     private final SelenideElement viewForm = $("#collapseBody");
 
     private SelenideElement getLinkElement() {
-        return tables.get(randomDigits(3, 5)).$$("td").get(1).$("a");
+        return tables.get(randomInt(3, 5))
+                .$$("td")
+                .get(1)
+                .$("a");
     }
 
     @Step("Проверить открытие реестра {registerName}")
