@@ -32,7 +32,9 @@ public enum ErrorMessage {
     FILE_HISTORY_NOT_FOUND("Получить историю изменения файла: ресурс не найден, Файл не найден"),
     PUBMESSAGE_NOT_FOUND("PubMessageType not found. SystemId=null, DocumentType=null"),
     REQUIRED_REQUEST_BODY_IS_EMPTY("Required request body is missing"),
+
     CHED_ERROR_USER_MESSAGE("Получение документа: ресурс не найден, Ошибка получения документа Загрузка файлов в ЦХЭД., Документ не найден."),
+
     CHED_ERROR_MESSAGE("error on AbstractDocumentService.fetchDocument(id: 1, type: DOWNLOAD)"),
     ERKNM_ERROR("Ошибка обработки XML объекта.javax.xml.bind.UnmarshalException"),
     OPERATION_NOT_FOUND_ERROR("operation not found: id=0"),

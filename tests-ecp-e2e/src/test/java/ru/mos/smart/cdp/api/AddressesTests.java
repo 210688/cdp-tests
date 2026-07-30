@@ -2900,7 +2900,21 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34697")
+    @AllureId("34729")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что получаем документ land с одним пустым полем \"id\"")
+    void getLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithOneEmptyIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34730")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2932,6 +2946,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Получить документ land c двумя \"id\"")
+    @Description("Проверить, что получаем документ land c двумя \"id\"")
+    void getLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.getLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        verifyThatWeReceiveLandDocumentWithTwoId(errorMessage);
+    }
+
+    @Test
+    @AllureId("34731")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
     @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
     void importRecordsFromSpecificFileWithAllFieldsEmpty() {
@@ -2955,6 +2983,21 @@ public class AddressesTests {
 
     @Test
     @AllureId("34773")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land из спецсимволов")
+    @Description("Проверить, что получаем документ land из спецсимволов")
+    void getLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.verifyThatWeReceiveLandDocumentFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2771")
+    @AllureId("34732")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3002,6 +3045,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить документ land с недостающими правами")
+    @Description("Проверить, что получаем документ land с недостающими правами")
+    void getLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithMissingRights(errorMessage, GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34733")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт записей из конкретного файла с недостающими правами")
     @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
     void importRecordsFromSpecificFileWithMissingRights() {
@@ -3025,6 +3082,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34775")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить документ land с методом post")
+    @Description("Проверить, что получаем документ land с методом post")
+    void getLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
+
+    @Test
+    @AllureId("34734")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3056,6 +3127,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Удалить документ land с одним пустым полем \"id\"")
+    @Description("Проверить, что удаляем документ land с одним пустым полем \"id\"")
+    void deleteLandDocumentWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithOneEmptyIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34735")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
     @Description("Проверить, что приходят все записи c одним пустым полем \"fileName\"")
     void importAllRecordsWithOneEmptyFileNameField() {
@@ -3079,6 +3164,21 @@ public class AddressesTests {
 
     @Test
     @AllureId("34777")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land c двумя \"id\"")
+    @Description("Проверить, что удаляем документ land c двумя \"id\"")
+    void deleteLandDocumentWithTwoId() {
+        Response errorMessage = AddressesSteps.deleteLandDocumentWithTwoId
+                (getDocumentValue("ADDRESSES_LAND_ID"), getDocumentValue("ADDRESSES_LAND_ID"), SC_NOT_FOUND);
+        makeSureWeDeleteTheLandDocumentWithTwoId(errorMessage);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2772")
+    @AllureId("34736")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3139,6 +3239,35 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land из спецсимволов")
+    @Description("Проверить, что удаляем документ land из спецсимволов")
+    void deleteLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentFromSpecialCharacters
+                ("!", SC_NOT_FOUND);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentFromSpecialCharacters(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2773")
+    @AllureId("34737")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Удалить документ land с недостающими правами")
+    @Description("Проверить, что удаляем документ land с недостающими правами")
+    void deleteLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithMissingRights
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_FORBIDDEN);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithMissingRights(errorMessage, DELETE_DOCUMENT_LAND.content);
+    }
+
+    @Test
+    @AllureId("34738")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт всех записей с недостающими правами")
     @Description("Проверить, что приходят все записи с недостающими правами")
     void importAllRecordsWithMissingRights() {
@@ -3160,6 +3289,19 @@ public class AddressesTests {
         AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights(errorMessage, PROCESS_NOT_FOUND_LAND.content);
     }
 
+    @Test
+    @AllureId("34738")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Удалить документ land с методом post")
+    @Description("Проверить, что удаляем документ land с методом post")
+    void deleteLandDocumentWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.deleteLandDocumentWithThePostMethod
+                (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.makeSureWeDeleteTheLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
+    }
     @Test
     @AllureId("34707")
     @Owner("Gordienko")
