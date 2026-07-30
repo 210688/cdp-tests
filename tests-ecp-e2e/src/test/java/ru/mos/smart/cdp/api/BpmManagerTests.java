@@ -13,13 +13,12 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static api.steps.cdp.bpmManager.BpmManagerApiSteps.checkThatTheRequestIsBeingSentAndReceiveCode200;
-import static api.steps.cdp.bpmManager.BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithOneEmptyProcessDefinitionKeyField;
+import static api.steps.cdp.bpmManager.BpmManagerApiSteps.*;
 import static data.enums.loadTestFiles.DocumentValueProvider.getDocumentValue;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.*;
 import static utils.AssertionUtils.JsonAssertions.checkJsonEquality;
 import static utils.ErrorMessageApi.BP_NOT_FOUND_IN_THE_REGISTRY;
+import static utils.ErrorMessageApi.INCORRECT_SYSTEM_CODE_APURIS;
 import static utils.FileUtils.readStringFromFile;
 
 
@@ -93,5 +92,31 @@ public class BpmManagerTests {
         ErknmData errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoProcessDefinitionKey
                 ("apurisAddIS_AddIS", "apurisAddIS_AddIS", "APURIS", SC_NOT_FOUND);
         BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoProcessDefinitionKey(errorMessage, BP_NOT_FOUND_IN_THE_REGISTRY.content);
+    }
+
+    @Test
+    @AllureId("34979")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с двумя \"systemCode\"")
+    @Description("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с двумя \"systemCode\"")
+    void getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoSystemCode() {
+        ErknmData errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoSystemCode
+                ("apurisAddIS_AddIS", "APURIS", "APURIS", SC_BAD_REQUEST);
+        BpmManagerApiSteps.verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoSystemCode(errorMessage, INCORRECT_SYSTEM_CODE_APURIS.content);
+    }
+
+    @Test
+    @AllureId("34980")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("negative"), @Tag("bpm-manager"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов со всеми пустыми полями")
+    @Description("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов со всеми пустыми полями")
+    void getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty() {
+        Response errorMessage = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty
+                ("", "", SC_NOT_FOUND);
+        verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty(errorMessage);
     }
 }

@@ -113,4 +113,63 @@ public class BpmManagerApiSteps {
                     .isEqualTo(expectedErrorMessage);
         });
     }
+
+    public static ErknmData getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoSystemCode(String processDefinitionKey, String systemCode, String systemCodes, int httpStatusCode) {
+        return step("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с двумя \"systemCode\"", () -> {
+            String url = String.format("%s%s?systemCode=%s,%s", BPM_MANAGER_APPREGISTRY_FORBP.getUrl(), processDefinitionKey, systemCode, systemCodes);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithTwoSystemCode
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с двумя \"systemCode\"" , () -> {
+            List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty(String processDefinitionKey, String systemCode, int httpStatusCode) {
+        return step("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов со всеми пустыми полями", () -> {
+            String url = String.format("%s%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_FORBP.getUrl(), processDefinitionKey, systemCode);
+            Response response = givenAuthUser()
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithAllFieldsEmpty(Response response) {
+        step("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов со всеми пустыми полями", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
 }
