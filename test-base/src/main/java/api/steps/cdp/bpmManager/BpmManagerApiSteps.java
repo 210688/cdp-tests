@@ -3,6 +3,7 @@ package api.steps.cdp.bpmManager;
 import io.restassured.response.Response;
 import models.cdp.erknm.ErknmData;
 
+import java.util.Collections;
 import java.util.List;
 
 import static authorization.spec.AuthSpec.givenAuthUser;
@@ -215,6 +216,31 @@ public class BpmManagerApiSteps {
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с недостающими правами" , () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
+            String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithThePostMethod(String processDefinitionKey, String systemCode, int httpStatusCode) {
+        return step("Получить прикладное приложение для бизнес-процесса из Реестра бизнес-процессов c методом post", () -> {
+            String url = String.format("%s%s?systemCode=%s", BPM_MANAGER_APPREGISTRY_FORBP.getUrl(), processDefinitionKey, systemCode);
+            Response response = givenAuthUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeAreReceivingAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов c методом post" , () -> {
+            List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
             assertThat(actualErrorMessage)
