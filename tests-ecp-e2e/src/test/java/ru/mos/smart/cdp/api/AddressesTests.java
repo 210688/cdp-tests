@@ -2919,6 +2919,19 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Создать документ land с одним пустым полем \"document\"")
+    @Description("Проверить, что создаётся документ land с одним пустым полем \"document\"")
+    void createLandDocumentWithOneEmptyDocumentField() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithOneEmptyDocumentField(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithOneEmptyDocumentField(errorMessage, TYPE_LAND_NOTES_NULL.content);
+    }
+
+    @Test
+    @AllureId("34772")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт записей из конкретного файла со всеми пустыми полями")
     @Description("Проверить, что приходит импорт записей из конкретного файла со всеми пустыми полями")
     void importRecordsFromSpecificFileWithAllFieldsEmpty() {
@@ -2929,6 +2942,19 @@ public class AddressesTests {
 
     @Test
     @AllureId("34699")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land c неверным форматом тела запроса")
+    @Description("Проверить, что создаётся документ land c неверным форматом тела запроса")
+    void createLandDocumentWithAnInvalidRequestBodyFormat() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithAnInvalidRequestBodyFormat(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithAnInvalidRequestBodyFormat(errorMessage, JSON_PARSE_ERROR_LAND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34773")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2961,6 +2987,20 @@ public class AddressesTests {
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land из спецсимволов")
+    @Description("Проверить, что создаётся документ land из спецсимволов")
+    void createLandDocumentFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentFromSpecialCharacters(SC_BAD_REQUEST);
+        AddressesSteps.verifyThatLandDocumentIsCreatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2789")
+    @AllureId("34774")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
     @DisplayName("Импорт записей из конкретного файла с недостающими правами")
     @Description("Проверить, что приходит импорт записей из конкретного файла с недостающими правами")
@@ -2972,6 +3012,19 @@ public class AddressesTests {
 
     @Test
     @AllureId("34702")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Создать документ land с недостающими правами")
+    @Description("Проверить, что создаётся документ land с недостающими правами")
+    void createLandDocumentWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithMissingRights(SC_FORBIDDEN);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithMissingRights(errorMessage, JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34775")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2990,6 +3043,19 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Создать документ land с методом get")
+    @Description("Проверить, что создаётся документ land с методом get")
+    void createLandDocumentWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.createLandDocumentWithTheGetMethod(SC_NOT_FOUND);
+        AddressesSteps.verifyThatLandDocumentIsCreatedWithTheGetMethod(errorMessage, ERROR_CREATE_TYPE_LAND.content);
+    }
+
+    @Test
+    @AllureId("34776")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт всех записей c одним пустым полем \"fileName\"")
     @Description("Проверить, что приходят все записи c одним пустым полем \"fileName\"")
     void importAllRecordsWithOneEmptyFileNameField() {
@@ -3000,6 +3066,19 @@ public class AddressesTests {
 
     @Test
     @AllureId("34704")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с одним пустым полем \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса с одним пустым полем \"processId\"")
+    void processExecutionInformationWithOneEmptyProcessIdField() {
+        Response errorMessage = AddressesSteps.processExecutionInformationWithOneEmptyProcessIdField("", SC_NOT_FOUND);
+        verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34777")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3018,6 +3097,19 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса c двумя \"processId\"")
+    @Description("Проверить, что получаем информацию о выполнении процесса c двумя \"processId\"")
+    void processExecutionInformationWithTwoProcessId() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithTwoProcessId("1", "1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithTwoProcessId(errorMessage, PROCESS_NOT_FOUND.content);
+    }
+
+    @Test
+    @AllureId("34778")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт всех записей из спецсимволов")
     @Description("Проверить, что приходят все записи из спецсимволов")
     void importAllRecordsFromSpecialCharacters() {
@@ -3029,6 +3121,20 @@ public class AddressesTests {
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2769")
     @AllureId("34706")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса из спецсимволов")
+    @Description("Проверить, что получаем информацию о выполнении процесса из спецсимволов")
+    void processExecutionInformationFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationFromSpecialCharacters("!", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessFromSpecialCharacters(errorMessage, PROCESS_NOT_FOUND_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2790")
+    @AllureId("34779")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3047,12 +3153,38 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса c недостающими правами")
+    @Description("Проверить, что получаем информацию о выполнении процесса c недостающими правами")
+    void processExecutionInformationWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithMissingRights("1", SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights(errorMessage, PROCESS_NOT_FOUND_LAND.content);
+    }
+
+    @Test
+    @AllureId("34707")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Импорт всех записей с методом get")
     @Description("Проверить, что приходят все записи с методом get")
     void importAllRecordsWithTheGetMethod() {
         ErknmData errorMessage = AddressesSteps.importAllRecordsWithTheGetMethod
                 ("1", SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.checkThatAllRecordsAreReceivedWithTheGetMethod(errorMessage, REQUEST_METHOD_GET_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34780")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Информация о выполнении процесса с методом post")
+    @Description("Проверить, что получаем информацию о выполнении процесса с методом post")
+    void processExecutionInformationWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.processExecutionInformationWithThePostMethod("1", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
 

@@ -28,6 +28,7 @@ public enum AddressesEndpoint {
     ADDRESS_END_IMPORT("app/sys/addresses/ehd/import"),
     ADDRESS_END_IMPORT_ALL("app/sys/addresses/ehd/importall"),
     ADDRESSES_LAND_CREATE("app/sys/addresses/land/create/"),
+    ADDRESSES_PROCESS_INFO("app/sys/addresses/process/info/"),
     ADDRESSES_LAND("app/sys/addresses/land/"),
     ADDRESSES_BUILDING_CREATE("app/sys/addresses/building/create/"),
     ADDRESSES_CRUD_CREATE("app/sys/addresses/crud/create/"),
