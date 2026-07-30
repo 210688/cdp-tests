@@ -587,7 +587,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_CRUD_CREATE_REQUEST", "filesForTests/catalogs/catalogs_crud_create/request.json");
         stageValues.put("ORGPROFILE_CRUD_CREATE_REQUEST", "filesForTests/orgprofile/orgprofile_crud_create/request.json");
         stageValues.put("ETP_CRUD_SERVICE", "065303");
-        stageValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/addressesDocumentTypesAllTest.json");
+        stageValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/types_all_test/response.json");
         stageValues.put("ETP_CRUD_STATUS_CODE", "1040");
         stageValues.put("ADDRESSES_CRUD_FETCH_LAND_ID", "1ae5968b-3dd3-498a-b239-7fac37a0c3ac");
         stageValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSES", "filesForTests/addresses/addreses_crud_fetch_address/land_stage/response.json");
@@ -952,7 +952,7 @@ public class DocumentValueProvider {
         preProdValues.put("FILESTORE_V2_FOLDER_MOVE_RESPONSE_NOT", "filesForTests/filestore/v2_folder_move/not_response_move/preprod/response.json");
         preProdValues.put("GET_GROUPS_FROM_LDAP_RESPONSE", "filesForTests/userprofile/groups_from_ldap/response/response.json");
         preProdValues.put("QUERY_SEARCH_SOLR_RESPONSE", "filesForTests/solr/qvery_search/response.json");
-        preProdValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/addressesDocumentTypesAllTest.json");
+        preProdValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/types_all_test/response.json");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
         preProdValues.put("FILESTORE_V2_FILES_PARENT_FOLDER_RESPONSE", "filesForTests/filestore/v2_files_parent/response/preprod/response.json");
         preProdValues.put("FILESTORE_V2_SIGN_ALL_ID", "1581c593-ad54-4c76-a75b-aff9fc3f779e");
@@ -1275,7 +1275,7 @@ public class DocumentValueProvider {
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
         prodValues.put("DICTIONARY_JSON_ID", "08e8f23f-f183-4cbd-8048-a711b1830d35");
-        prodValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/addressesDocumentTypesAllTest.json");
+        prodValues.put("ADDRESSES_ENDPOINT_RESPONSE", "filesForTests/addresses/types_all_test/response.json");
         prodValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         prodValues.put("RNIP_DOCID_DOCUMENT", "918ae6ad-b774-4724-b208-50c9b8acbd1e");
         prodValues.put("RNIP_REQUEST_POOL", "filesForTests/rnip/prod/responseBody.json");
