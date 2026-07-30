@@ -80,6 +80,14 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+
+    JSON_PARSE_ERROR_LAND_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `ru.reinform.cdp.addresses.model.LandDocument` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `ru.reinform.cdp.addresses.model.LandDocument` out of START_ARRAY token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('!' (code 33)): was expecting double-quote to start field name; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected character ('!' (code 33)): was expecting double-quote to start field name\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 3]"),
+    ERROR_CREATE_TYPE_LAND("error on AbstractDocumentService.fetchDocument(id: create, type: LAND)"),
+    PROCESS_NOT_FOUND("java.lang.IllegalArgumentException: Process 1,1 not found"),
+    PROCESS_NOT_FOUND_LAND("java.lang.IllegalArgumentException: Process ! not found"),
     JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
@@ -89,7 +97,6 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
-
     ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODES("Добавление записи лога виртуальной сущности: внутренняя ошибка сервера, " +
             "Ошибка вычисления краткого кода типа документа"),
     DOCUMENT_NOT_FOUND_MISSING_RIGHTS("Получение документа: ресурс не найден, " +
@@ -205,6 +212,7 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
+    TYPE_LAND_NOTES_NULL("error on AbstractDocumentService.createDocument(type: LAND, notes: null)"),
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND_BUILDINGS("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
