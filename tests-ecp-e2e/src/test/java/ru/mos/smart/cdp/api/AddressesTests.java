@@ -94,7 +94,7 @@ public class AddressesTests {
     @DisplayName("Получить описание типа документа")
     @Description("Проверить, что приходит ответ всех типов документов")
     void getDocumentTypeDescription() throws IOException {
-        String expectedResponse = readStringFromFile("filesForTests/addresses/addressesDocumentTypesAllTest.json");
+        String expectedResponse = readStringFromFile("ADDRESSES_ENDPOINT_RESPONSE");
         Response response = getAllDocumentType(SC_OK);
         checkingResponseAllTypeDocument(expectedResponse, response);
     }
