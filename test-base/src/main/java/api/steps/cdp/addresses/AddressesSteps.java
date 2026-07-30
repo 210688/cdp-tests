@@ -5211,7 +5211,7 @@ public class AddressesSteps {
     public static ErknmData updateLandDocumentDataWithTwoId(String id, String
             ids, int httpStatusCode) {
         return step("Обновить данные документа land c двумя \"id\"", () -> {
-            String url = String.format("%s/%s,%s/", ADDRESSES_LAND.getUrl(), id, ids);
+            String url = String.format("%s/%s,%s", ADDRESSES_LAND.getUrl(), id, ids);
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
