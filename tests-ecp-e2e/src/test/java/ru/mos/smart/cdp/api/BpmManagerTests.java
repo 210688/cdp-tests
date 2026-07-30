@@ -17,7 +17,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 @Story("BPM-MANAGER")
 public class BpmManagerTests {
     @Test
-    @Comment(issue = "падает постоянно 504, нужно просить менеждеров, чтобы поднимали сервис или разбирались в чём дело")
+    @Comment(issue = "падает постоянно 503, нужно просить менеждеров, чтобы поднимали сервис или разбирались в чём дело")
     @AllureId("21252")
     @Owner("Gordienko")
     @Layer("api")

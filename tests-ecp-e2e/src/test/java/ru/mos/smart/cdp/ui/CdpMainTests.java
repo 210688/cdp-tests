@@ -136,15 +136,16 @@ public class CdpMainTests extends CdpTestBase {
     }
 
     @Test
-    @Comment(description = "Нестабильные локаторы, поиск более стабильных локаторов")
+    @Comment(description = "на проде нельзя запускать добавление возможностей")
     @AllureId("22038")
     @Owner("Gordienko")
     @Layer("ui")
     @UserParameter(71)
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform")})
+    @OnPreprodAndStageAndLcsOnly
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("main"), @Tag("positive"), @Tag("cdp"), @Tag("platform"), @Tag("onPreprodAndStageAndLcsOnly")})
     @DisplayName("Добавить возможности в блок \"Возможностей в избранном\"")
     @Description("Проверить добавление возможностей в блок \"Возможностей в избранном\"")
-    void AddOpportunitiesToTheOpportunitiesInFavoritesBlock() {
+    void addOpportunitiesToTheOpportunitiesInFavoritesBlock() {
         mainPage
                 .checkLoadBlockFormRegisterInFavorites();
         sidebarPage
