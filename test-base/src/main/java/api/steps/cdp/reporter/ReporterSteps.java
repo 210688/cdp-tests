@@ -129,18 +129,7 @@ public class ReporterSteps {
         });
     }
 
-    public static Response getFolderContentResponse(String folderId, int httpStatusCode) {
-        return step("Поиск файлов в папке " + folderId, () -> {
-            String urlWithId = SEARCH_FILES.getUrl().replace("{id}", folderId);
-            Response response = givenServiceUser()
-                    .get(urlWithId)
-                    .then()
-                    .extract()
-                    .response();
-            checkStatusCode(response.statusCode(), httpStatusCode);
-            return response;
-        });
-    }
+
 
     public static List<String> extractVersionSeriesIds(Response folderResponse) {
         return Optional.ofNullable(folderResponse.jsonPath().getList("files.versionSeriesId", String.class))

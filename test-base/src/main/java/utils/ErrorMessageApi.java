@@ -14,6 +14,8 @@ public enum ErrorMessageApi {
     DELETE_DOCUMENT_LAND("Удаление документа: ресурс не найден, Ошибка удаления документа" +
             " Кадастровый участок., Ошибка получения документа Кадастровый участок.," +
             " Документ не найден."),
+
+    GETTING_DOCUMENT_RESOURCE_NOT_FOUND_ADDRESS("Получение документа: ресурс не найден, Ошибка получения документа Кадастровыq участок., Документ не найден."),
     DELETE_DOCUMENT_PROVIDER("Удаление провайдера: ресурс не найден, Провайдер УЦ не найден."),
 
     DELETE_DOCUMENT_USER_REG_REQUEST("Удаление документа заданного типа: ресурс не найден," +
@@ -80,6 +82,14 @@ public enum ErrorMessageApi {
             " is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of" +
             " `java.util.ArrayList<java.lang.Object>` out of START_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+
+    JSON_PARSE_ERROR_LAND_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `ru.reinform.cdp.addresses.model.LandDocument` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `ru.reinform.cdp.addresses.model.LandDocument` out of START_ARRAY token\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 1]"),
+    JSON_PARSE_ERROR_LAND_CHARACTERS_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('!' (code 33)): was expecting double-quote to start field name; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected character ('!' (code 33)): was expecting double-quote to start field name\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 3]"),
+    ERROR_CREATE_TYPE_LAND("error on AbstractDocumentService.fetchDocument(id: create, type: LAND)"),
+    PROCESS_NOT_FOUND("java.lang.IllegalArgumentException: Process 1,1 not found"),
+    PROCESS_NOT_FOUND_LAND("java.lang.IllegalArgumentException: Process ! not found"),
     JSON_PARSE_ERROR_REQUEST_ADDRESS("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token; nested exception is com.fasterxml.jackson.databind.exc.MismatchedInputException: Cannot deserialize instance of `com.fasterxml.jackson.databind.node.ObjectNode` out of START_ARRAY token\n at [Source: (PushbackInputStream); line: 1, column: 1]"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE_ADDRESS("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
@@ -89,7 +99,6 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
             "Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
-
     ERROR_CALCULATING_SHORT_DOCUMENT_TYPE_CODES("Добавление записи лога виртуальной сущности: внутренняя ошибка сервера, " +
             "Ошибка вычисления краткого кода типа документа"),
     DOCUMENT_NOT_FOUND_MISSING_RIGHTS("Получение документа: ресурс не найден, " +
@@ -101,6 +110,8 @@ public enum ErrorMessageApi {
             " Ошибка получения документа Заявка на предоставление прав доступа., Документ не найден."),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST("Получение описания типа документа: ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_LAND("Получение описания типа документа: ошибочный запрос, " +
+            "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: LAND,LAND"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
             "Тип документа не поддерживается."),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND("Получение описания типа документа: ресурс не найден, " +
@@ -175,11 +186,13 @@ public enum ErrorMessageApi {
     SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_ONE("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 1"),
     SEARCH_FOR_DOCUMENTS_OF_GIVEN_TYPE_BY_NODES_BUILDING("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: BUILDING,BUILDING"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIPT("Получение количества документов заданного типа: ресурс не найден, Тип документа не поддерживается."),
+    ERROR_CALCULATING_DOCUMENT_TYPE("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: 1"),
     DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Получение документа заданного типа по идентификатору: ресурс не найден, Тип документа не поддерживается."),
     ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS("Получение документа: ресурс не найден, Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     ERROR_RECEIVING_DOCUMENT_CHARACTERISTICS_ADDRESS("Получение документа заданного типа по идентификатору: ресурс не найден, Ошибка получения документа Характеристики здания, строения, сооружения., Документ не найден."),
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED("Поиск документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
+    SEARCH_FOR_DOCUMENT_IDENTIFIERS_OF_GIVEN_TYPE_LAND("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: LAND,LAND"),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_TYPE_IS_NOT_SUPPORTED("Поиск идентификаторов документов заданного типа по узлам JSON: ресурс не найден, Тип документа не поддерживается."),
     SEARCH_FOR_DOCUMENT_IDENTIFIERS_DOCUMENT_INVALID_DOCUMENT("Поиск идентификаторов документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST("Поиск документов заданного типа по узлам JSON: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
@@ -202,6 +215,7 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     REQUEST_METHOD_POST_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' not supported"),
+    TYPE_LAND_NOTES_NULL("error on AbstractDocumentService.createDocument(type: LAND, notes: null)"),
     RETRIEVING_DOCUMENTS_OF_GIVEN_TYPES("Получение документов заданного типа по массиву идентификаторов: ошибочный запрос, Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: !"),
     DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND_BUILDINGS("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
@@ -210,8 +224,9 @@ public enum ErrorMessageApi {
             "Ошибка переиндексации документов, " +
             "Обновление документов: отказ в доступе => Ошибка подготовки данных для создания/обновления документов в Solr => У текущего пользователя нет доступа к данному действию"),
     ERROR_RETRIEVING_LOG_ENTRY("Получение полной информации записи лога документа/виртуальной сущности (включая состояние документа до и после внесения изменений): ресурс не найден, Ошибка получения записи лога."),
-
-    DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден.");
+    DOCUMENT_NOT_FOUND_ADDRESSES("Получение документа: ресурс не найден, Ошибка получения документа Адрес., Документ не найден."),
+    IMPORTING_RECORDS_FROM_SPECIFIC_FILE("Импорт записей из конкретного файла: внутренняя ошибка сервера"),
+    IMPORTING_ALL_RECORDS("Импорт всех записей: внутренняя ошибка сервера");
 
     public final String content;
 
