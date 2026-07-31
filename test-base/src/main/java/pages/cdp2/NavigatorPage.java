@@ -13,6 +13,7 @@ import java.util.Set;
 
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.DragAndDropOptions.to;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
@@ -552,6 +553,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         attr.doubleClick();
         areaFieldToDropInColumns.shouldHave(text(valueInArea));
         sleep(3000);
+        return this;
+    }
+    public NavigatorPage dragAndDropAttributeToAreaField(SelenideElement attr, String valueInArea) {
+        attr.dragAndDrop(to(areaFieldToDropInColumns));
+        areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
 
