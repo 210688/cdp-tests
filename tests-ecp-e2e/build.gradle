@@ -20,16 +20,18 @@ dependencies {
     testImplementation libs.awaitility
     testImplementation libs.vault
     testImplementation libs.poi.ooxml
+    testImplementation libs.postgresql
 
     testCompileOnly libs.lombok
     testAnnotationProcessor libs.lombok
 
     implementation project(":test-base")
+
 }
 
 tasks.withType(Test).configureEach {
 
-    def env = System.getProperty("environment") ?: "preprod" //preprod, prod
+    def env = System.getProperty("environment") ?: "stage" //preprod, prod
 
     systemProperty "environment", env
     systemProperties(System.getProperties())
