@@ -60,7 +60,7 @@ public class BpmManagerTests {
     @DisplayName("Получить список прикладных приложений с одним пустым полем \"systemCode\"")
     @Description("Проверить, что получаем список прикладных приложений с одним пустым полем \"systemCode\"")
     void getListOfApplicationApplicationsWithOneEmptyFieldSystemCode() throws IOException {
-        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE"));
+        String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE"));
         Response response = BpmManagerApiSteps.getListOfApplicationApplicationsWithOneEmptyFieldSystemCode(SC_OK);
         checkJsonBlockEquality("Проверить, что получаем список прикладных приложений",
                 expectedResponse, response, "code", "AUTOTEST");
