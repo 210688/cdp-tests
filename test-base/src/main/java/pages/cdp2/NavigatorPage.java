@@ -394,11 +394,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
         clickOnColumnsTab();
         sleep(2000);
-        dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
-        dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
-        dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
-        dragAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
-        dragAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
+        dragAndDropAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
+        dragAndDropAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
+        dragAndDropAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
+        dragAndDropAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
+        dragAndDropAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
         return this;
     }
 
@@ -556,7 +556,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
     public NavigatorPage dragAndDropAttributeToAreaField(SelenideElement attr, String valueInArea) {
-        attr.dragAndDrop(to(areaFieldToDropInColumns));
+        attr.click();
+        attr.doubleClick();
         areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
