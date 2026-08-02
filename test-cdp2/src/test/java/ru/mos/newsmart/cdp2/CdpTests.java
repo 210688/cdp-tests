@@ -654,8 +654,8 @@ public class CdpTests extends Cdp2TestBase {
                 .searchInNavigatorTree(String.valueOf(NAME_OF_DICT))
                 .openDictInSearchResult(String.valueOf(NAME_OF_DICT))
                 .checkNameOfCreatedDict()
-                .closeCurrentDictTabInNavigator();
-                //.checkAndDeleteCreatedTestDictAndFolder();
+                .closeCurrentDictTabInNavigator()
+                .checkAndDeleteCreatedTestDictAndFolder();
     }
 
     @Test
