@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 import static com.codeborne.selenide.ClickOptions.usingDefaultMethod;
+import static com.codeborne.selenide.ClickOptions.usingJavaScript;
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.DragAndDropOptions.to;
@@ -558,7 +559,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     }
     public NavigatorPage dragAndDropAttributeToAreaField(SelenideElement attr, String valueInArea) {
         attr.click();
-        attr.doubleClick(usingDefaultMethod());
+        attr.doubleClick(usingJavaScript());
         areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
