@@ -68,7 +68,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             refreshOfRootFolderButton = $("button.trvi-refresh"),
             refreshOfRolesAndUsersSectionButton = $("div.left-panel span.trvi-refresh"),
-            headerHoverOfIDColumn = $("span[title='1']"),
+            headerHoverOfIDColumn = $("span[title='2']"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
@@ -389,6 +389,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
         createdDictInTreeOfDicts.shouldBe(visible).doubleClick();
         areaFieldToDropInRows.shouldHave(text(String.valueOf(NAME_OF_DICT)));
+        sleep(4000);
         return this;
     }
 
@@ -396,11 +397,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage dragRowAttributesToAreaFieldOnColumnsTab() {
         clickOnColumnsTab();
         sleep(2000);
-        dragAndDropAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
-        dragAndDropAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
-        dragAndDropAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
-        dragAndDropAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
-        dragAndDropAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
+        dragAttributeToAreaField(rowAttributeIdentifier, String.valueOf(DRAGGED_ATTRIBUTE_IDENTIFIER));
+        dragAttributeToAreaField(rowAttributeName, String.valueOf(DRAGGED_ATTRIBUTE_NAME));
+        dragAttributeToAreaField(rowAttributeOrder, String.valueOf(DRAGGED_ATTRIBUTE_ORDER));
+        dragAttributeToAreaField(rowAttributeParent, String.valueOf(DRAGGED_ATTRIBUTE_PARENT));
+        dragAttributeToAreaField(rowAttributeTest, String.valueOf(DRAGGED_ATTRIBUTE_TEST));
         return this;
     }
 
@@ -552,14 +553,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Перенос атрибута {attr} в поле 'Области'")
     public NavigatorPage dragAttributeToAreaField(SelenideElement attr, String valueInArea) {
-        attr.doubleClick();
-        areaFieldToDropInColumns.shouldHave(text(valueInArea));
-        sleep(3000);
-        return this;
-    }
-    public NavigatorPage dragAndDropAttributeToAreaField(SelenideElement attr, String valueInArea) {
-        attr.click();
-        attr.doubleClick(usingJavaScript());
+        attr.doubleClick(usingDefaultMethod());
         areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
