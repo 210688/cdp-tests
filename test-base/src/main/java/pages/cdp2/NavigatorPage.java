@@ -12,10 +12,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 import static com.codeborne.selenide.ClickOptions.usingDefaultMethod;
-import static com.codeborne.selenide.ClickOptions.usingJavaScript;
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.DragAndDropOptions.to;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selectors.byTitle;
 import static com.codeborne.selenide.Selenide.*;
@@ -389,7 +387,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage dragTheCreatedTestDictIntoAreaField() {
         createdDictInTreeOfDicts.shouldBe(visible).doubleClick();
         areaFieldToDropInRows.shouldHave(text(String.valueOf(NAME_OF_DICT)));
-        sleep(4000);
         return this;
     }
 

@@ -700,8 +700,6 @@ public class CdpTests extends Cdp2TestBase {
                 .openCreatedReport()
                 .clickOnConstructorButtonInCreatedReport()
                 .dragTheCreatedTestDictIntoAreaField()
-                .clickOnDoneButtonToCloseReportConstructorWindow()
-                .clickOnConstructorButtonInCreatedReport()
                 .dragRowAttributesToAreaFieldOnColumnsTab()
                 .clickOnDoneButtonToCloseReportConstructorWindow()
                 .checkTheReportDisplaysElementsAndAttributesOfTestDict()
