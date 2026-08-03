@@ -74,7 +74,7 @@ public class BpmManagerTests {
     @Description("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с одним пустым полем \"systemCode\"")
     void getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithOneEmptyFieldSystemCode() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("BPM_MANAGER_APPREGISTRY_FORBP_RESPONSE"));
-        Response response = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithOneEmptyFieldProcessDefinitionKey
+        Response response = BpmManagerApiSteps.getAnApplicationForBusinessProcessFromTheBusinessProcessRegistryWithOneEmptyFieldSystemCode
                 ("apurisAddIS_AddIS", "", SC_OK);
         checkJsonEquality("Проверить, что получаем прикладное приложение для бизнес-процесса из Реестра бизнес-процессов с одним пустым полем \"systemCode\"",
                 expectedResponse, response);
