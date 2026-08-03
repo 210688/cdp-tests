@@ -2211,11 +2211,12 @@ public class AddressesTests {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2819")
     @AllureId("34666")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
-            @Tag("platform")})
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить описание типа документа \"LAND\"")
     @Description("Проверить, что получаем описание типа документа \"LAND\"")
     void getDescriptionOfTheDocumentTypeLand() throws IOException {

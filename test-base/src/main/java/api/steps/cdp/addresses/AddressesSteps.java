@@ -303,6 +303,7 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
