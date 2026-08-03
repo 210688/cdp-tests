@@ -301,8 +301,9 @@ public class AddressesSteps {
     public static Response getDescriptionOfDocumentTypeAddresses(String anyDocumentTypeCode, int expectedHttpStatusCode) {
         return step("Получить описание типа документа \"BUILDING\" по приложению \"ADDRESSES\"", () -> {
             Response response = givenServiceUser()
-                    .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode)
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
+                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -3595,6 +3596,17 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData getDocumentTypeDescriptionFromSpecialCharacters(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа из спецсимволов", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
 
     public static ErknmData getLogEntriesOfDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights(String anyDocumentTypeCode, String
             docId, String sort, int httpStatusCode) {
@@ -3609,7 +3621,17 @@ public class AddressesSteps {
             return response.as(ErknmData.class);
         });
     }
-
+    public static void checkThatWeAreGettingDocumentTypeDescriptionFromSpecialCharacters(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа из спецсимволов" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
     public static void verifyThatWeReceiveLogEntriesForDocumentVirtualEntityOfCertainTypeInAddressesWithMissingRights
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем записи лога документа/виртуальной сущности определенного типа в addresses с недостающими правами", () -> {
@@ -3620,6 +3642,142 @@ public class AddressesSteps {
                             expectedErrorMessage,
                             actualErrorMessage)
                     .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentTypeDescriptionWithMissingRights(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа \"BUILDING\" документа с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeAreGettingDocumentTypeDescriptionWithMissingRights(ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа \"BUILDING\" документа с недостающими правами" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDocumentTypeDescriptionWithThePostMethod(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа с методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void checkThatWeAreGettingDocumentTypeDescriptionWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание типа документа с методом post" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response getDescriptionOfTheDocumentTypeLand(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа \"LAND\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static Response getDescriptionOfTheDocumentTypeAddress(String anyDocumentTypeCode, int expectedHttpStatusCode) {
+        return step("Получить описание типа документа \"ADDRESS\"", () -> {
+            Response response = givenServiceUser()
+                    .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
+        });
+    }
+
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithMissingPermissions(int expectedHttpStatusCode) {
+        return step("Получить описания всех типов документов с недостающими правами", () -> {
+            Response response = givenAuthUser()
+                    .get(ADDRESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithMissingRights
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание всех типов документов с недостающими правами" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getDescriptionsOfAllDocumentTypesWithThePostMethod(int expectedHttpStatusCode) {
+        return step("Получить описания всех типов документов с методом post", () -> {
+            Response response = givenServiceUser()
+                    .post(ADDRESS_DOCUMENT_TYPES_ALL.getUrl())
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static void verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithThePostMethod
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что получаем описание всех типов документов с методом post" + expectedErrorUserMessage, () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static Response importRecordsFromSpecificFileWithOneFileNameField(String fileName, String number, int expectedHttpStatusCode) {
+        return step("Импорт записей из конкретного файла c одним полем \"fileName\"", () -> {
+            String url = String.format("%s/%s?fileName=%s", ADDRESS_END_IMPORT.getUrl(), number, fileName);
+            Response response = givenServiceUser()
+                    .post(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), expectedHttpStatusCode);
+            return response;
         });
     }
 
@@ -3661,6 +3819,27 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response;
+        });
+    }
+
+    public static void checkThatWeAreImportingRecordsFromSpecificFileWithOneFileNameField(Response response) {
+        step("Проверить, что получаем импорт записей из конкретного файла c одним полем \"fileName\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
         });
     }
 

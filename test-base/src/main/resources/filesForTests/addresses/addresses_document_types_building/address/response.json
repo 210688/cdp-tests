@@ -1,0 +1,8 @@
+{
+    "code": "ADDRESS",
+    "name": "Адрес",
+    "typeClass": "ru.reinform.cdp.addresses.model.AddressDocument",
+    "rootNodeClass": "generated.Address",
+    "schemaName": "address",
+    "virtual": false
+}

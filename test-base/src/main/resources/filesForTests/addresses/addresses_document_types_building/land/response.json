@@ -1,0 +1,8 @@
+{
+    "code": "LAND",
+    "name": "Кадастровыq участок",
+    "typeClass": "ru.reinform.cdp.addresses.model.LandDocument",
+    "rootNodeClass": "generated.Land",
+    "schemaName": "land",
+    "virtual": false
+}

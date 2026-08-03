@@ -1,0 +1,8 @@
+{
+        "code": "CATALOG",
+        "name": "Каталог",
+        "typeClass": "ru.reinform.cdp.catalogs.model.CatalogDocument",
+        "rootNodeClass": "ru.reinform.cdp.catalogs.model.Catalog",
+        "schemaName": "catalog",
+        "virtual": false
+    }
