@@ -114,6 +114,11 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: LAND,LAND"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
             "Тип документа не поддерживается."),
+    INCORRECT_SYSTEM_CODE_AUTOTEST("У текущего пользователя нет доступа к данному действию, " +
+            "Некорректный код системы: AUTOTEST,AUTOTEST"),
+    INCORRECT_SYSTEM_CODE_CHARACTERS("У текущего пользователя нет доступа к данному действию, " +
+            "Некорректный код системы: !"),
+    CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION("У текущего пользователя нет доступа к данному действию"),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND("Получение описания типа документа: ресурс не найден, " +
             "Тип документа не поддерживается."),
     CREATING_DOCUMENT_INTERNAL_SERVER_ERROR("Создание документа: внутренняя ошибка сервера, " +

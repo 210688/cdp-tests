@@ -594,6 +594,7 @@ public class DocumentValueProvider {
         stageValues.put("CATALOGS_ODOPM_PUBLISH_REQUEST", "filesForTests/catalogs/catalogs_odopm_puplish/request/request.json");
         stageValues.put("MESSAGE_TYPE", "ASUR_REQUEST");
         stageValues.put("SYSTEM_CODE", "UGD");
+        stageValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/stage/response.json");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_REQUEST", "filesForTests/addresses/addresses_address_create/request.json");
         stageValues.put("MANAGEMENT_API_DOCUMENT_ACCESS_CREATE", "filesForTests/management/management_api_document_access_create/request.json");
         stageValues.put("SEARCH_V1_SOLR_ADMIN_EXPORT_DICTIONARIES_RESPONSE", "filesForTests/search/search_v1_solr_admin_export/response.json");
@@ -624,6 +625,7 @@ public class DocumentValueProvider {
         stageValues.put("BPM_DEFINITIONS_FORM_RESPONSE", "filesForTests/bpm/bpm_defenitions_forms/stage/response.json");
         stageValues.put("MDM_USERS_ALL_RESPONSE", "filesForTests/mdm/mdm_users_all/stage/response.json");
         stageValues.put("MDM_USERS_ALL_SNILS", "112-233-445 95");
+        stageValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/all/stage/response.json");
         stageValues.put("ADDRESSES_ADDRESS_CREATE_ERROR_REQUEST", "filesForTests/addresses/addresses_address_create/error_request/request.json");
         stageValues.put("ADDRESSES_UPDATE_ID_TRUE_RESPONSE", "filesForTests/addresses/addresses_update_true_flags/response.json");
         stageValues.put("ACCESS_REQUEST_AVAILABLE_FOR_TS_USER_LIST_RESPONSES", "filesForTests/access/access_list_fio/stage/response.json");
@@ -680,8 +682,8 @@ public class DocumentValueProvider {
         preProdValues.put("BPM_USER_TASKS", "filesForTests/bpm/preprod/response.json");
         preProdValues.put("ADDRESSES_CRUD_FIND_ADDRESS_IDS_RESPONSE", "filesForTests/addresses/crud_find/address_response/ids_preprod/response.json");
         preProdValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesPreprod.json");
-        preProdValues.put("ONE_SIGN_IN_FILE", "filesForTests/filestore/oneSignInFile/oneSignFilesPreprod.json");
         preProdValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
+        preProdValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/all/preprod/response.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/preprod/response.json");
         preProdValues.put("RNIP_PAYMENT_CHARGE_UIN", "0316240000000000000605543");
         preProdValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/preprod/response.json");
@@ -1263,6 +1265,7 @@ public class DocumentValueProvider {
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_CHARACTERS_REQUEST", "filesForTests/addresses/addresses_find_by_unoms/request_characters/request.json");
         preProdValues.put("ADDRESSES_ADDRESS_FIND_BY_UNOMS_RESPONSE", "filesForTests/addresses/addresses_find_by_unoms/response/response.json");
         preProdValues.put("ADDRESSES_BUILDING_ID", "05e93d7f-1f86-4d65-84f6-32a24b884c13");
+        preProdValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/preprod/response.json");
         preProdValues.put("SMEV_REQUESTS_ORG_PROFILES_CODE", "OASI_PKR");
         preProdValues.put("ADDRESSES_CRUD_FETCH_ID_ADDRESS_RESPONSE", "filesForTests/addresses/addresses_crud_fetch_id/address_response/response.json");
         preProdValues.put("ADDRESSES_CRUD_FETCH_LAND_RESPONSE", "filesForTests/addresses/addresses_crud_fetch/response_land/preprod/response.json");
@@ -1272,6 +1275,7 @@ public class DocumentValueProvider {
 
         Map<String, String> prodValues = new HashMap<>();
         prodValues.put("ADDRESSES_ID_DOCUMENT", "0616e874-7bb2-4fa8-80f7-fae6f52a99c1");
+        prodValues.put("BPM_MANAGER_APPREGISTRY_ALL_RESPONSE", "filesForTests/bpm_manager/all/prod/response.json");
         prodValues.put("DICTIONARY_JSON_ID", "08e8f23f-f183-4cbd-8048-a711b1830d35");
         prodValues.put("ERKNM_ID_DOCUMENT", "0d7bde2c-0262-440e-b415-1b173f7ff1a8");
         prodValues.put("RNIP_DOCID_DOCUMENT", "918ae6ad-b774-4724-b208-50c9b8acbd1e");
@@ -1288,7 +1292,6 @@ public class DocumentValueProvider {
         prodValues.put("SEARCH_SOLR_ADMIN_LAST_UPDATE_DATA", "filesForTests/search/solr_admin/prod/response.json");
         prodValues.put("BPM_USER_TASKS", "filesForTests/bpm/prod/response.json");
         prodValues.put("LIST_SIGN_ATTRIBUTES", "filesForTests/filestore/listSignFile/listSignFilesProd.json");
-        prodValues.put("ONE_SIGN_IN_FILE", "filesForTests/filestore/oneSignInFile/oneSignFilesProd.json");
         prodValues.put("SAVE_SIGN", "filesForTests/filestore/saveSign.json");
         prodValues.put("RNIP_PAYMENT_CONTROLLER", "filesForTests/rnip/payment-controller/prod/response.json");
         prodValues.put("RNIP_PAYMENT_CHARGE_UIN_RESPONSE", "filesForTests/rnip/payment-charge-uin/prod/response.json");
@@ -1446,6 +1449,7 @@ public class DocumentValueProvider {
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_ID", "8d6c7601-86c8-443d-88ab-8ad1f8482498");
         prodValues.put("FILESTORE_V2_FOLDER_SYSTEM_CODE_SYSTEM", "AUTOTEST");
         prodValues.put("CATALOGS_SPECS_ID", "4235");
+        prodValues.put("BPM_MANAGER_APPREGISTRY_ALL_CODE_RESPONSE", "filesForTests/bpm_manager/code/prod/response.json");
         prodValues.put("FILESTORE_V2_FILES_SYSTEM_CODE_ID", "6c00610c-0cbf-47fd-8b4b-dc28278ca166");
         prodValues.put("ONE_SIGN_IN_FILE", "2e2f5684-d169-45a4-bb91-ea75c983b2e1");
         prodValues.put("ONE_ID_SIGN_IN_FILE", "62235bc3-b4c6-4807-ae71-8a4f80ded7f1");
