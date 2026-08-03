@@ -94,9 +94,10 @@ public class AddressesTests {
     @DisplayName("Получить описание типа документа")
     @Description("Проверить, что приходит ответ всех типов документов")
     void getDocumentTypeDescription() throws IOException {
-        String expectedResponse = readStringFromFile("filesForTests/addresses/addressesDocumentTypesAllTest.json");
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_ENDPOINT_RESPONSE"));
         Response response = getAllDocumentType(SC_OK);
-        checkingResponseAllTypeDocument(expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что приходит ответ всех типов документов", expectedResponse,
+                response, "code", "CATALOG");
     }
 
     @Test
@@ -1883,8 +1884,8 @@ public class AddressesTests {
     }
 
     @Test
-    @Defect("https://itpm.mos.ru/browse/CDP-2730")
     @AllureId("34464")
+    @Defect("https://itpm.mos.ru/browse/CDP-2730")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2111,6 +2112,35 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34663")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа из спецсимволов")
+    @Description("Проверить, что получаем описание типа документа из спецсимволов")
+    void getDocumentTypeDescriptionFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionFromSpecialCharacters(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2764")
+    @AllureId("34664")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа \"BUILDING\" документа с недостающими правами")
+    @Description("Проверить, что получаем описание типа \"BUILDING\" документа с недостающими правами")
+    void getDocumentTypeDescriptionWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithMissingRights
+                ("BUILDING", SC_FORBIDDEN);
+        AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionWithMissingRights(errorMessage, GETTING_DOCUMENT_TYPE_DESCRIPTION_INVALID_REQUEST_SHORT_CODE.content);
+    }
+
+    @Test
     @AllureId("34559")
     @Owner("Gordienko")
     @Layer("api")
@@ -2153,6 +2183,20 @@ public class AddressesTests {
     }
 
     @Test
+    @AllureId("34665")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа с методом post")
+    @Description("Проверить, что получаем описание типа документа с методом post")
+    void getDocumentTypeDescriptionWithThePostMethod() {
+        ErknmData errorMessage = AddressesSteps.getDocumentTypeDescriptionWithThePostMethod
+                ("LAND", SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.checkThatWeAreGettingDocumentTypeDescriptionWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
     @AllureId("34533")
     @Owner("Gordienko")
     @Layer("api")
@@ -2164,6 +2208,22 @@ public class AddressesTests {
         ErknmData errorMessage = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeFromSpecialCharacters(errorMessage, INCCORECT_SHORT_CODE_FOR_DOCUMENT_TYPE_RECEIVED.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2819")
+    @AllureId("34666")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описание типа документа \"LAND\"")
+    @Description("Проверить, что получаем описание типа документа \"LAND\"")
+    void getDescriptionOfTheDocumentTypeLand() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_LAND_RESPONSE"));
+        Response response = AddressesSteps.getDescriptionOfTheDocumentTypeLand("LAND", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"LAND\"",
+                expectedResponse, response);
     }
 
     @Test
@@ -2193,6 +2253,21 @@ public class AddressesTests {
     void getTheNumberOfDocumentsOfGivenTypeAddress() {
         Response response = AddressesSteps.getTheNumberOfDocumentsOfGivenTypeAddress("ADDRESS", SC_OK);
         AddressesSteps.checkThatWeReceiveTheNumberOfDocumentsOfGivenTypeAddress(response);
+    }
+
+    @Test
+    @AllureId("34667")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("positive"),
+            @Tag("platform")})
+    @DisplayName("Получить описание типа документа \"ADDRESS\"")
+    @Description("Проверить, что получаем описание типа документа \"ADDRESS\"")
+    void getDescriptionOfTheDocumentTypeAddress() throws IOException {
+        String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_DOCUMENT_TYPES_ADDRESS_RESPONSE"));
+        Response response = AddressesSteps.getDescriptionOfTheDocumentTypeAddress("ADDRESS", SC_OK);
+        checkJsonEquality("Проверить, что получаем описание типа документа \"ADDRESS\"",
+                expectedResponse, response);
     }
 
     @Test
@@ -2357,6 +2432,19 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
+    @DisplayName("Получить описания всех типов документов с недостающими правами")
+    @Description("Проверить, что получаем описание всех типов документов с недостающими правами")
+    void getDescriptionsOfAllDocumentTypesWithMissingPermissions() {
+        ErknmData errorMessage = AddressesSteps.getDescriptionsOfAllDocumentTypesWithMissingPermissions(SC_FORBIDDEN);
+        AddressesSteps.verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithMissingRights(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34672")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform"), @Tag("defect")})
     @DisplayName("Получить документ заданного типа по идентификатору с недостающими правами")
     @Description("Проверить, что получаем документ заданного типа по идентификатору с недостающими правами")
     void getDocumentOfGivenTypeByIdWithMissingRights() {
@@ -2367,6 +2455,19 @@ public class AddressesTests {
 
     @Test
     @AllureId("34571")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Получить описания всех типов документов с методом post в address")
+    @Description("Проверить, что получаем описание всех типов документов с методом post в address")
+    void getDescriptionsOfAllDocumentTypesWithThePostMethodAddress() {
+        ErknmData errorMessage = AddressesSteps.getDescriptionsOfAllDocumentTypesWithThePostMethod(SC_INTERNAL_SERVER_ERROR);
+        AddressesSteps.verifyThatWeReceiveDescriptionOfAllTypesOfDocumentsWithThePostMethod(errorMessage, REQUEST_METHOD_POST_NOT_SUPPORTED.content);
+    }
+
+    @Test
+    @AllureId("34670")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2409,6 +2510,19 @@ public class AddressesTests {
                 getDocumentValue("ADDRESSES_CRUD_FETCH_ID_LAND_ID"), SC_OK);
         checkJsonEquality("Проверить, что получаем документ заданного типа по идентификатору с типом \"LAND\"",
                 expectedResponse, response);
+    }
+
+    @Test
+    @AllureId("34703")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Импорт записей из конкретного файла c одним полем \"fileName\"")
+    @Description("Проверить, что получаем импорт записей из конкретного файла c одним полем \"fileName\"")
+    void importRecordsFromSpecificFileWithOneFileNameField() {
+        Response errorMessage = AddressesSteps.importRecordsFromSpecificFileWithOneFileNameField("1", "", SC_NOT_FOUND);
+        AddressesSteps.checkThatWeAreImportingRecordsFromSpecificFileWithOneFileNameField(errorMessage);
     }
 
     @Test
@@ -2626,7 +2740,7 @@ public class AddressesTests {
     }
 
     @Test
-    @AllureId("34594")
+    @AllureId("34540")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2652,6 +2766,7 @@ public class AddressesTests {
                 ("!", SC_BAD_REQUEST);
         AddressesSteps.verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters(errorMessage, SEARCH_DOCUMENT_TYPE_IS_NOT_SUPPORTED_FOR_RECEIVED_ERRONEOUS_REQUEST.content);
     }
+
 
     @Test
     @Defect("https://itpm.mos.ru/browse/CDP-2760")
@@ -3429,5 +3544,6 @@ public class AddressesTests {
         AddressesSteps.verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
 }
+
 
 
