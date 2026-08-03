@@ -227,7 +227,6 @@ public class PermissionsAndDeniedTests {
         );
 
         UserDto userAfterDeletingGroup = getUserById(userId, SC_OK);
-        System.out.println(userAfterDeletingGroup.getRoles());
         checkGroupRemovedForUser(userAfterDeletingGroup, groupToAdd);
     }
 }
