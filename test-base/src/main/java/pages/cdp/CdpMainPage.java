@@ -20,7 +20,7 @@ import static config.ConfigHelper.getEnvironment;
 import static io.qameta.allure.Allure.step;
 import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.longestTimeout;
 
 public class CdpMainPage {
     private final SelenideElement
@@ -108,7 +108,7 @@ public class CdpMainPage {
 
     @Step("Ввести в поле \"Найти задачу\" латинские буквы")
     public CdpMainPage enterLatinLettersInTheFindTaskField(String value) {
-        specialInTheFieldSymbols.shouldBe(visible, uiTimeout())
+        specialInTheFieldSymbols.shouldBe(visible, longestTimeout())
                 .setValue(value)
                 .pressEnter();
         return this;

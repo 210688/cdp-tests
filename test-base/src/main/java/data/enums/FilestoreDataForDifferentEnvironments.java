@@ -18,12 +18,14 @@ public class FilestoreDataForDifferentEnvironments {
     private static final String LIST_SIGN_FILE = "LIST_SIGN_FILE";
     private static final String FILES_ID_SEARCH = "FILES_ID_SEARCH";
     private static final String FILES_ID_SIGN_ALL = "FILES_ID_SIGN_ALL";
+    private static final String ONE_SIGN_IN_FILE = "ONE_SIGN_IN_FILE";
     private static final String SIGN_DOWNLOAD = "SIGN_DOWNLOAD";
     private static final String SIGN_ID_DOWNLOAD = "SIGN_ID_DOWNLOAD";
     private static final String PARENT_FOLDER_ID = "PARENT_FOLDER_ID";
     private static final String CREATE_SIGN_FILE = "CREATE_SIGN_FILE";
     private static final String DOUBLE_FILE_ID = "DOUBLE_FILE_ID";
     private static final String SAVE_SIGN = "SAVE_SIGN";
+    private static final String COPY_FILE_ID = "COPY_FILE_ID";
     private static final String RENAME_FILE_ID = "RENAME_FILE_ID";
     private static final String FILE_ID_PDF = "FILE_ID_PDF";
     private static final String FILE_ID_PDF_2 = "FILE_ID_PDF_2";
@@ -43,7 +45,6 @@ public class FilestoreDataForDifferentEnvironments {
     private static final String FILE_ID_BLANK_DOCUMENT = "FILE_ID_BLANK_DOCUMENT";
     private static final String REPORT_FOLDER_ID = "REPORT_FOLDER_ID";
     private static final String NOT_VALID_ID = "NOT_VALID_ID";
-
     private enum Environment {
         STAGE, PREPROD, PROD
     }
@@ -75,6 +76,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(CREATE_SIGN_FILE, "e03adacb-5819-4188-97c0-2a165b4f2d8f");
         values.put(FILE_ID_PDF, "92d3c69e-cb83-48a7-bcd9-5a210a35631f");
         values.put(SAVE_SIGN, "5538b582-425c-4dca-837f-1bb917851587");
+        values.put(ONE_SIGN_IN_FILE, "0140d09f-470e-4db3-8401-12acc2e4fc12");
+        values.put(COPY_FILE_ID, "6dbe8c1a-efdb-4b97-88f9-941587f01574");
         values.put(FILE_LIST_SIGN, "36fbbc2c-bbe3-4a41-8fbd-329fab5696ce");
         values.put(ENHANCE_SIGN, "7ed67403-a762-4166-9435-9cf8a6a227b8");
         values.put(FILE_ID_CONVERTER, "8a07aa8c-e5bb-4871-94b7-b41053d6b8d3");
@@ -106,6 +109,8 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(SIGN_ID_DOWNLOAD, "2bef9062-ea08-475c-888e-7f677f32eeb1");
         values.put(PARENT_FOLDER_ID, "4e6371d4-67d5-4061-9531-c1fa0bbb9739");
         values.put(CREATE_SIGN_FILE, "ea47af18-e121-433c-b3c7-467c49121425");;
+        values.put(ONE_SIGN_IN_FILE, "529d26bd-4a66-49bc-8045-9b2a7bb4a176");
+        values.put(COPY_FILE_ID, "b0c8bd9e-1964-4ffc-b0c1-4b2de520014b");
         values.put(SAVE_SIGN, "1f266f3e-18f9-45e9-bd2d-97c85f1e4c47");
         values.put(RENAME_FILE_ID, "c3c9065f-eb33-4684-8706-02483455a7d2");
         values.put(FILE_LIST_SIGN, "1b6d6116-1dcb-484c-bd25-e5e6a76a33aa");
@@ -135,12 +140,13 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(FILES_ID_INFO, "6c00610c-0cbf-47fd-8b4b-dc28278ca166");
         values.put(FILES_ID_SIGN_ALL, "e397d191-7539-40f5-bb44-cda8628789e0");
         values.put(LIST_SIGN_FILE, "1307141d-efea-4b88-9a88-8414eacdebb8");
+        values.put(ONE_SIGN_IN_FILE, "2e2f5684-d169-45a4-bb91-ea75c983b2e1");
         values.put(FILES_ID_SEARCH, "104b6335-037c-4a08-9216-bc102a7eda63");
         values.put(SAVE_SIGN, "045207db-fad8-477d-bb41-ca1e63d37a15");
         values.put(SIGN_DOWNLOAD, "a16e91c3-2e6a-4166-801a-95969582f24b");
         values.put(SIGN_ID_DOWNLOAD, "90ddee27-9851-44e1-b797-ed03453386a2");
         values.put(CREATE_SIGN_FILE, "66fa63e8-8e4e-4f12-8090-34b6ef814b63");
-        values.put(DOUBLE_FILE_ID, "f451729a-039f-4356-9b0a-a4ea9252b717");
+        values.put(COPY_FILE_ID, "e5b77ee6-6b42-48ae-9375-77170e5b5589");
         values.put(FILE_LIST_SIGN, "928d10ae-d494-4c54-8edb-927bbc76245d");
         values.put(ENHANCE_SIGN, "5340e1c6-1627-462e-a034-e10786f8f3e4");
         values.put(FILE_ID_CONVERTER, "6c00610c-0cbf-47fd-8b4b-dc28278ca166");
@@ -201,6 +207,3 @@ public class FilestoreDataForDifferentEnvironments {
         values.put(key, newValue);
     }
 }
-
-
-
