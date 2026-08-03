@@ -26,7 +26,6 @@ dependencies {
     testAnnotationProcessor libs.lombok
 
     implementation project(":test-base")
-
 }
 
 tasks.withType(Test).configureEach {

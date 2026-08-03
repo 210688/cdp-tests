@@ -66,6 +66,14 @@ public enum ErrorMessageApi {
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
 
+    JSON_PARSE_ERROR_ADDRESS_LAND("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse" +
+            " error: Missing type id when trying to resolve subtype of [simple type, class com.github.fge.jsonpatch.JsonPatchOperation]:" +
+            " missing type id property 'op' (for POJO property '#temporary-name'); nested exception is" +
+            " com.fasterxml.jackson.databind.exc.InvalidTypeIdException: Missing type id when trying to resolve subtype" +
+            " of [simple type, class com.github.fge.jsonpatch.JsonPatchOperation]: missing type id property 'op' (for POJO" +
+            " property '#temporary-name')\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 2] (through reference chain: java.util.ArrayList[0])"),
+
     UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
             " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
@@ -95,6 +103,7 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
+    TYPE_LAND_ADDRESS("error on AbstractDocumentService.fetchDocument(id: 1b55d6d2-dadb-468a-bb21-3b4791e660be, type: LAND)"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
@@ -114,6 +123,11 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: LAND,LAND"),
     RESOURCE_NOT_FOUND_DOCUMENT("Получение документа заданного типа по идентификатору: ресурс не найден, " +
             "Тип документа не поддерживается."),
+    INCORRECT_SYSTEM_CODE_AUTOTEST("У текущего пользователя нет доступа к данному действию, " +
+            "Некорректный код системы: AUTOTEST,AUTOTEST"),
+    INCORRECT_SYSTEM_CODE_CHARACTERS("У текущего пользователя нет доступа к данному действию, " +
+            "Некорректный код системы: !"),
+    CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION("У текущего пользователя нет доступа к данному действию"),
     GETTING_DOCUMENT_TYPE_DESCRIPTION_RESOURCE_NOT_FOUND("Получение описания типа документа: ресурс не найден, " +
             "Тип документа не поддерживается."),
     CREATING_DOCUMENT_INTERNAL_SERVER_ERROR("Создание документа: внутренняя ошибка сервера, " +
@@ -220,7 +234,6 @@ public enum ErrorMessageApi {
     BP_NOT_FOUND_IN_THE_REGISTRY("Ошибка получения прикладного приложения (подсистемы)., БП не найден в Реестре"),
     INCORRECT_SYSTEM_CODE_APURIS("У текущего пользователя нет доступа к данному действию, Некорректный код системы: APURIS,APURIS"),
     BUSINESS_PROCESS_DOES_NOT_BELONG_TO_THE_SYSTEM("Ошибка получения прикладного приложения (подсистемы)., Бизнес-процесс не принадлежит системе."),
-    CURRENT_USER_DOES_NOT_HAVE_ACCESS_TO_THIS_ACTION("У текущего пользователя нет доступа к данному действию"),
     DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Получение документов заданного типа по массиву идентификаторов: ресурс не найден, Тип документа не поддерживается."),
     DOCUMENT_NOT_FOUND_BUILDINGS("Получение документа по номеру БТИ: ресурс не найден, Ошибка получения документа БТИ по номеру., Документ не найден."),
     PAGE_BY_PAGE_DOCUMENT_TYPE_NOT_SUPPORTES_ARRAY("Постраничное получение документов заданного типа: ресурс не найден, Тип документа не поддерживается."),

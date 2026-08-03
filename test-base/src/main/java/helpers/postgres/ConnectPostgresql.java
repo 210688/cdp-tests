@@ -9,7 +9,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 import static config.ConfigHelper.getDbUrl;
-import static config.ConfigHelper.getDbUrl1; // Предполагаем, что вы добавили новый метод для получения второго URL
+import static config.ConfigHelper.getDbUrl1;
 
 public class ConnectPostgresql {
 

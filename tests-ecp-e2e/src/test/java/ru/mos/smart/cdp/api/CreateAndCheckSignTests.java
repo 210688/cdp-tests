@@ -115,7 +115,6 @@ public class CreateAndCheckSignTests {
         checkSignatureList(deleteResponse);
     }
 
-
     @Test
     @AllureId("20254")
     @Owner("Soldatov")
@@ -143,8 +142,8 @@ public class CreateAndCheckSignTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
-    @DisplayName("Проверить список ЭП файла")
-    @Description("Проверить, что получаем список ЭП файла")
+    @DisplayName("Проверить ЭП файла")
+    @Description("Проверить, что получаем ЭП файла")
     void checkListSignFile() throws IOException {
         FileFolderData fileData = setFileIdRequestData(
                 getIdValue("LIST_SIGN_FILE"),

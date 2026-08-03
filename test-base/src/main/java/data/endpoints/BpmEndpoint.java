@@ -32,8 +32,7 @@ public enum BpmEndpoint {
 
     BPM_BP_DEFINITIONS_DEPLOYMENT_INFO("app/sys/bpm/bpdefinitions/"),
     BPM_BP_DEFINITIONS_EXTERNAL("app/sys/bpm/bpdefinitions/"),
-    BPM_BP_DEFINITIONS_LAST_VERSION("app/sys/bpm/bpdefinitions/"),
-    BPM_MANAGER_BPMYTASKS("app/sys/bpm-manager/bpmytasks/recompile/apgr");
+    BPM_BP_DEFINITIONS_LAST_VERSION("app/sys/bpm/bpdefinitions/");
 
     private final String url;
 
