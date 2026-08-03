@@ -96,7 +96,8 @@ public class AddressesTests {
     void getDocumentTypeDescription() throws IOException {
         String expectedResponse = readStringFromFile(getDocumentValue("ADDRESSES_ENDPOINT_RESPONSE"));
         Response response = getAllDocumentType(SC_OK);
-        checkingResponseAllTypeDocument(expectedResponse, response);
+        checkJsonBlockEquality("Проверить, что приходит ответ всех типов документов", expectedResponse,
+                response, "code", "CATALOG");
     }
 
     @Test
