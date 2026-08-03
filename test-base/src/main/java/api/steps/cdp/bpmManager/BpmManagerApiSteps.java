@@ -57,7 +57,7 @@ public class BpmManagerApiSteps {
     }
 
     public static ErknmData getListOfApplicationApplicationsWithTwoAutotest(String systemCode, String systemCodes, int httpStatusCode) {
-        return step("Получить список прикладных приложений", () -> {
+        return step("Получить список прикладных приложений с двумя \"AUTOTEST\"", () -> {
             String url = String.format("/%s?systemCode=%s,%s", BPM_MANAGER_APPREGISTRY_ALL.getUrl(), systemCode, systemCodes);
             Response response = givenServiceUser()
                     .get(url)
