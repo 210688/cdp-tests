@@ -1,7 +1,9 @@
 package api.steps.constructorForm2;
 
+import io.restassured.common.mapper.TypeRef;
 import io.restassured.response.Response;
 import models.cdp_2.UserDto;
+import models.constructorForm.ExtendedUserDto;
 
 import java.util.List;
 
@@ -14,23 +16,35 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class PermissionsSteps {
 
-
-    public static String searchUserForLogin(String userName, int expectedStatusCode) {
-        return step(format("Поиск пользователя %s по логину", userName), () -> {
-            String url = SEARCH_USERS_FOR_LOGIN.getUrlWithParams(userName); // TODO: API bug — Swagger описывает object, фактически возвращается array.
-            // После фикса бэка заменить на response.as(ExtendedUserDto.class)
-             Response response = givenAs()
-                    .get(url)
+    public static String getUserIdByLogin(String userName) {
+        return step(format("Получить id пользователя с логином '%s'", userName), () -> {
+            Response response = givenAs()
+                    .get(SEARCH_USERS_FOR_LOGIN.getUrlWithParams(userName))
                     .then()
                     .extract()
                     .response();
-            checkStatusCode(response.statusCode(), expectedStatusCode);
-            List<String> ids = response.jsonPath().getList("id");
-            if (ids == null || ids.isEmpty()) {
-                throw new AssertionError("Пользователь с логином " + userName + " не найден");
-            }
 
-            return ids.get(0);
+            checkStatusCode(response.statusCode(), 200);
+
+            List<ExtendedUserDto> users = response.as(new TypeRef<>() {});
+
+            return findUserByLogin(users, userName).getId();
+
+        });
+    }
+
+    private static ExtendedUserDto findUserByLogin(List<ExtendedUserDto> users, String userName) {
+        return step(format("Проверить, что найден пользователь с логином '%s'", userName), () -> {
+            ExtendedUserDto user = users.stream()
+                    .filter(item -> userName.equals(item.getUserName()))
+                    .findFirst()
+                    .orElse(null);
+
+            assertThat(user)
+                    .as("Пользователь с логином '%s' должен присутствовать в ответе", userName)
+                    .isNotNull();
+
+            return user;
         });
     }
 
@@ -110,14 +124,58 @@ public class PermissionsSteps {
         });
     }
 
-    public static void checkGroupAddForUser(UserDto userDto) {
-
+    public static void checkUserHasNoAccessGroups(UserDto userDto) {
         String userName = userDto.getUserName();
         List<String> currentGroups = userDto.getRoles();
-        step(String.format("Проверить группы доступа пользователя %s", userName), () -> {
+
+        step(String.format("Проверить группы доступа у пользователя %s", userName), () -> {
             assertThat(currentGroups)
-                    .as("У пользователя %s должно быть ровно 0 групп", userName)
-                    .hasSize(0);
+                    .as("У пользователя '%s' не должно быть групп доступа", userName)
+                    .isEmpty();
+        });
+    }
+
+    public static void checkGroupAddedForUser(
+            UserDto userDto,
+            String expectedGroup
+    ) {
+        String userName = userDto.getUserName();
+        List<String> currentGroups = userDto.getRoles();
+
+        step(format(
+                "Проверить наличие группы '%s' у пользователя '%s'",
+                expectedGroup,
+                userName
+        ), () -> {
+            assertThat(currentGroups)
+                    .as(
+                            "У пользователя '%s' должна присутствовать группа '%s'",
+                            userName,
+                            expectedGroup
+                    )
+                    .contains(expectedGroup);
+        });
+    }
+
+    public static void checkGroupRemovedForUser(
+            UserDto userDto,
+            String expectedGroup
+    ) {
+        String userName = userDto.getUserName();
+        List<String> currentGroups = userDto.getRoles();
+
+        step(format(
+                "Проверить отсутствие группы '%s' у пользователя '%s'",
+                expectedGroup,
+                userName
+        ), () -> {
+            assertThat(currentGroups)
+                    .as(
+                            "У пользователя '%s' не должна присутствовать группа '%s'",
+                            userName,
+                            expectedGroup
+                    )
+                    .doesNotContain(expectedGroup);
         });
     }
 }
