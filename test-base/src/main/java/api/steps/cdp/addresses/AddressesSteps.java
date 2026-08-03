@@ -4031,7 +4031,7 @@ public class AddressesSteps {
     }
 
     public static Response getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"", () -> {
+        return step("Получить документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -4574,7 +4574,7 @@ public class AddressesSteps {
     public static Response updateLandDocumentDataWithOneEmptyIdField(String id, int httpStatusCode) {
         return step("Обновить данные документа land с одним пустым полем \"id\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -5212,7 +5212,7 @@ public class AddressesSteps {
             ids, int httpStatusCode) {
         return step("Обновить данные документа land c двумя \"id\"", () -> {
             String url = String.format("%s/%s,%s", ADDRESSES_LAND.getUrl(), id, ids);
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -5298,7 +5298,7 @@ public class AddressesSteps {
             (String id, int httpStatusCode) {
         return step("Обновить данные документа land из спецсимволов", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .patch(url)
@@ -5387,7 +5387,7 @@ public class AddressesSteps {
             (String id, int httpStatusCode) {
         return step("Обновить данные документа land с недостающими правами", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
             Response response = givenAuthUser()
                     .body(requestBody)
                     .patch(url)
@@ -5835,7 +5835,7 @@ public class AddressesSteps {
              int httpStatusCode) {
         return step("Обновить данные документа land с методом get", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
-            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
             Response response = givenServiceUser()
                     .body(requestBody)
                     .get(url)
