@@ -36,7 +36,6 @@ public final class RandomUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(RandomUtils.class);
 
-    private static final Random RANDOM = ThreadLocalRandom.current();
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private static final Pattern FILE_NAME_REGEX = Pattern.compile("^[^<>:\"/|?*]+$");
@@ -75,8 +74,15 @@ public final class RandomUtils {
         StringBuilder result = new StringBuilder(length);
 
         for (int i = 0; i < length; i++) {
-            char letter = DEFAULT_CHARSET.charAt(randomInt(0, DEFAULT_CHARSET.length() - 1));
-            result.append(RANDOM.nextBoolean() ? Character.toUpperCase(letter) : letter);
+            char letter = DEFAULT_CHARSET.charAt(
+                    randomInt(0, DEFAULT_CHARSET.length() - 1)
+            );
+
+            result.append(
+                    ThreadLocalRandom.current().nextBoolean()
+                            ? Character.toUpperCase(letter)
+                            : letter
+            );
         }
 
         return result.toString();

@@ -18,12 +18,12 @@ import static api.steps.cdp.jdbc.CdpauditSteps.testAuditTrailCdpMain;
 @Story("CDPAUDIT")
 public class CdpauditTests {
     @Test
-    @Comment(description = "Нужно переписывать метод на авторизацию")
+    @Comment(description = "Запускается только на stage и пп")
     @OnPreprodAndStageAndLcsOnly
     @AllureId("20514")
     @Owner("Gordienko")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod"), @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("positive"), @Tag("cdpaudit"), @Tag("onlyStageAndPreprod"), @Tag("platform")})
     @DisplayName("Работоспособность сервиса cdpaudit")
     @Description("Проверить, что присутствуют данные в БД cdpaudit")
     public void performanceOfTheCdpauditService() {

@@ -129,4 +129,8 @@ public final class ConfigHelper {
     public static String getDbUrl() {
         return appConfig().dbUrl();
     }
+
+    public static String getDbUrl1() {
+        return appConfig().db1Url1();
+    }
 }

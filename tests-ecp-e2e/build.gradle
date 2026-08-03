@@ -20,6 +20,7 @@ dependencies {
     testImplementation libs.awaitility
     testImplementation libs.vault
     testImplementation libs.poi.ooxml
+    testImplementation libs.postgresql
 
     testCompileOnly libs.lombok
     testAnnotationProcessor libs.lombok
