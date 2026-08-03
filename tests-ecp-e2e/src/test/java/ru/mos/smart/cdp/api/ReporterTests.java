@@ -151,22 +151,20 @@ public class ReporterTests {
 
 
     @Test
-    @Flaky
     @AllureId("20301")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"),
-            @Tag("flaky")})
+    @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("cdp"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата конвертации Html")
     @Description("Проверить, что создаётся файл на превью результата конвертации html")
     void previewResultConverterFromHtml() {
-        final String expectedFileName = "html_converter.pdf";
+        final String expectedFileName = "html_convert.pdf";
         final String expectedText = "Проверка работы конвертации html";
         final Path downloadPath = Path.of(TEMP_PATH);
 
         File file = createTextFileWithContent(
                 TEMP_PATH,
-                "html_converter",
+                "html_convert",
                 expectedText,
                 "pdf"
         );
@@ -209,6 +207,7 @@ public class ReporterTests {
         clearTempDirectory(TEMP_PATH);
         removeFileFromFolder(trimmedFileId);
     }
+
 
     @Test
     @AllureId("20274")
@@ -524,7 +523,7 @@ public class ReporterTests {
     @DisplayName("Превью результата конвертации Word (Html, Rtf)")
     @Description("Проверить, что создаётся файл для превью результата конвертации Word (Html, Rtf)")
     void previewResultConverterFromDoc() {
-        final String expectedFileName = "converter.pdf";
+        final String expectedFileName = "Для теста.pdf";
         final String expectedText = "Проверка конвертации doc";
         final Path downloadPath = Path.of(TEMP_PATH);
 
@@ -548,7 +547,7 @@ public class ReporterTests {
 
         ConverterData converterData = new ConverterData()
                 .setDstFileFormat("pdf")
-                .setDstFileName(expectedFileName)
+                .setDstFileName("converter.pdf")
                 .setSrcVersionSeriesGuid(trimmedFileId);
 
         Response response =
@@ -580,7 +579,8 @@ public class ReporterTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата добавления номеров страниц или надписей на страницы pdf-файла")
-    @Description("Проверить, что создаётся файл превью результата добавления номеров страниц или надписей на страницы pdf-файла")
+    @Description("Проверить, что создаётся файл превью результата добавления номеров страниц " +
+            "или надписей на страницы pdf-файла")
     void checkCreateAddPdfPageNumberOrLabelFile() {
         final String expectedFileName = "addPdfPageNumber.pdf";
         final String expectedText = "Страница 1 из 2";
@@ -680,15 +680,14 @@ public class ReporterTests {
                 new FileDownloadManager(downloadPath, expectedFileName);
 
         AppendedPdfPageResponse appendRequest = AppendedPdfPageResponse.builder()
-                .appendedVersionSeriesGuid(basePdfId)
+                .appendedVersionSeriesGuid(appendPdfId)
                 .fromAppendedPdfPageNum(1)
-                .resFileName(expectedFileName)
                 .toAppendedPdfPageNum(1)
-                .versionSeriesGuid(appendPdfId)
+                .versionSeriesGuid(basePdfId)
+                .resFileName(expectedFileName)
                 .build();
 
-        Response response =
-                previewAppendedPdfPage(appendRequest, SC_OK);
+        Response response = previewAppendedPdfPage(appendRequest, SC_OK);
 
         Path downloadedFile =
                 downloadManager.downloadAndValidate(response, ".pdf");
@@ -704,13 +703,13 @@ public class ReporterTests {
         downloadManager.checkPdfFileContentOnPage(
                 downloadedFileName,
                 1,
-                appendedPdfText
+                basePdfText
         );
 
         downloadManager.checkPdfFileContentOnPage(
                 downloadedFileName,
                 2,
-                basePdfText
+                appendedPdfText
         );
 
         clearTempDirectory(TEMP_PATH);
@@ -724,17 +723,17 @@ public class ReporterTests {
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("flaky")})
     @DisplayName("Превью результата вставки Html в документ Word (Html, Rtf)")
-    @Description("Проверить, что создаётся файл превью результата добавления вставки Html в документ Word (Html, Rtf)")
+    @Description("Проверить, что создаётся файл превью результата вставки Html в документ Word (Html, Rtf)")
     void checkResultAddHtmlInWordFile() {
         final String expectedFileName = "blank_document.docx";
         final String expectedText = "Проверка добавления записи в документ";
-        final String placeholder = "{pp{html}pp}";
         final Path downloadPath = Path.of(TEMP_PATH);
 
-        File file = createDocxFileWithContent(
+        File file = createTextFileWithContent(
                 TEMP_PATH,
                 "blank_document",
-                placeholder
+                "<b>" + expectedText + "</b>",
+                "docx"
         );
 
         FilesInfoWrapperResponse filesResponse =
@@ -752,7 +751,7 @@ public class ReporterTests {
                 .substitution(
                         WordText.Substitution.builder()
                                 .html("<b>" + expectedText + "</b>")
-                                .placeholder(placeholder)
+                                .placeholder("{pp{html}pp}")
                                 .build()
                 )
                 .resFileName(expectedFileName)
@@ -765,8 +764,11 @@ public class ReporterTests {
         Path downloadedFile =
                 downloadManager.downloadAndValidate(response, ".docx");
 
+        String downloadedFileName =
+                downloadedFile.getFileName().toString();
+
         downloadManager.checkDocxFileContent(
-                downloadedFile.getFileName().toString(),
+                downloadedFileName,
                 expectedText
         );
 
@@ -861,7 +863,7 @@ public class ReporterTests {
     @Owner("Soldatov")
     @Layer("api")
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("reporter"), @Tag("platform"), @Tag("oasi")})
-    @DisplayName("Добавление страниц в pdf-файл и запись результата в хранилище")
+    @DisplayName("Добавить страницы в pdf-файл и записать результат в хранилище")
     @Description("Проверить, что создаётся добавление страниц в pdf-файл и запись результата в хранилище")
     void checkResultAppendPdfPages() {
         final String expectedFileName = "appendedPagesToFile.pdf";

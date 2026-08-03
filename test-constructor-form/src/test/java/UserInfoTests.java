@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 
-import static api.steps.constructorForm2.PermissionsSteps.searchUserForLogin;
+import static api.steps.constructorForm2.PermissionsSteps.getUserIdByLogin;
 import static api.steps.constructorForm2.userInfo.UserInfoAssertions.verifyUsersResponse;
 import static api.steps.constructorForm2.userInfo.UserInfoSteps.*;
 import static data.enums.constructorForm2.DataKey.USER_IDENTIFICATOR;
@@ -120,9 +120,11 @@ public class UserInfoTests {
     @Tags({@Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("lcs"), @Tag("cdpmain"), @Tag("preprodCdpV2"), @Tag("prodCdpV2")})
     @DisplayName("Поиск пользователя по логину")
     @Description("Проверить, что найденный пользователь соответствует ожидаемым данным")
-    void checkUserAccessAddGroup() {
-        String user = searchUserForLogin("check_user_from_autotest", SC_OK);
-        UserDto actualUser = getUserById(user, 200);
+    void checkUserSearchByLogin() {
+        String userId = getUserIdByLogin("check_user_from_autotest");
+
+        UserDto actualUser = getUserById(userId, SC_OK);
+
         checkUserData(
                 actualUser,
                 List.of("NEW_USER"),

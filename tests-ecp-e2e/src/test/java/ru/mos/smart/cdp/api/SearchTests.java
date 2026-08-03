@@ -158,17 +158,15 @@ public class SearchTests {
                 "Код поля Имя поля в SOLR Тип поля Множественность Индексировать";
         final Path downloadPath = Path.of(TEMP_PATH);
 
-        String sanitizedFileName =
-                sanitize(SearchTests.FILE_NAME);
+        String sanitizedFileName = sanitize(SearchTests.FILE_NAME);
 
         FileDownloadManager fileDownloadManager =
                 new FileDownloadManager(downloadPath, sanitizedFileName);
 
-        Response response =
-                SolrSteps.downloadReportOnSettingsOfDocumentType(
-                        "EXTRAS_MANAGEMENT_USER-REG-REQUEST",
-                        SC_OK
-                );
+        Response response = SolrSteps.downloadReportOnSettingsOfDocumentType(
+                "EXTRAS_MANAGEMENT_USER-REG-REQUEST",
+                SC_OK
+        );
 
         Path downloadedFile =
                 fileDownloadManager.downloadAndValidate(response, ".xlsx");

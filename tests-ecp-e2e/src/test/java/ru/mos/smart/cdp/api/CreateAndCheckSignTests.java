@@ -1,5 +1,6 @@
 package ru.mos.smart.cdp.api;
 
+import api.steps.cdp.fileStore.FileStoreSteps;
 import helpers.junit.annotations.Layer;
 import io.qameta.allure.*;
 import io.restassured.response.Response;
@@ -34,7 +35,6 @@ import static org.slf4j.LoggerFactory.getLogger;
 import static utils.FileUtils.readStringFromFile;
 import static utils.SoftAssertUtils.assertAll;
 
-
 @Epic("OASI")
 @Feature("CDP")
 @Story("FILESTORE")
@@ -44,77 +44,118 @@ public class CreateAndCheckSignTests {
     final String DOC_TYPE_ID = "default";
     final String DOCUMENT_NAME = "test_create_sign.pdf";
     final String FILE_NAME = "download.sig";
-    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/12.sig";
-    private static final String TEMP_PATH =  get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
+    final String SIGN_PATH = "src/test/resources/filesForTest/filestore/sign/test_krlb.sig";
+    private static final String TEMP_PATH = get(getProperty("user.dir"), "test-base", "filesForTemp").toString();
     final String PDF_PATH = "src/test/resources/filesForTest/filestore/sign/test_create_sign.pdf";
 
     @Test
     @AllureId("20271")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сохранить ЭП")
     @Description("Проверить, что сохраняется ЭП")
     void checkSaveSign() throws IOException {
-        File signature = new File(SIGN_PATH);
-        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("DOUBLE_FILE_ID"), SYSTEM_CODE);
-        SignAttrResponseItem actualResponse = saveSignature(fileFolderData, signature, SC_OK);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("SAVE_SIGN"));
-        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
+        File signatureFile = new File(SIGN_PATH);
 
-        actualResponse.getAttrs().getCertAttrs().stream()
-                .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
-                .findFirst()
-                .ifPresent(certAttrsItem -> checkSignData(certAttrsItem, expectedCertData));
+        FileFolderData fileData = setFileIdRequestData(
+                getIdValue("SAVE_SIGN"),
+                SYSTEM_CODE
+        );
+
+        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(
+                readStringFromFile(getDocumentValue("SAVE_SIGN"))
+        );
+
+        SignAttrResponseItem actualResponse = saveSignature(
+                fileData,
+                signatureFile,
+                SC_OK
+        );
+
+        assertSignatureCertificateInResponse(actualResponse, expectedCertData);
+
+        assertAll();
+
+        SignAttrResponseItem deleteResponse = deleteAllSignFile(fileData, SC_OK);
+
+        checkSignatureList(deleteResponse);
     }
 
     @Test
     @AllureId("20260")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Создать подпись")
     @Description("Проверить, что создаётся подпись")
     void checkCreateSignFile() throws IOException {
         File signature = new File(SIGN_PATH);
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
-        SignAttrResponseItem actualResponse = createSign(fileSignInfo, signature, SC_OK);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("CREATE_SIGN_ATTRIBUTES"));
-        ExpectedCertData expectedCertData = readExpectedCertDataFromResources(expectedJsonFilePath);
 
-        actualResponse.getAttrs().getCertAttrs().stream()
-                .filter(certAttrsItem -> certAttrsItem.getCertSerialNumber().equals(expectedCertData.getCertSerialNumber()))
-                .findFirst()
-                .ifPresent(certAttrsItem -> checkSignData(certAttrsItem, expectedCertData));
+        FileFolderData fileData = setFileIdRequestData(
+                getIdValue("CREATE_SIGN_FILE"),
+                SYSTEM_CODE
+        );
+
+        SignAttrResponseItem actualResponse = createSign(fileData, signature, SC_OK);
+
+        String expectedJsonFilePath = readStringFromFile(
+                getDocumentValue("CREATE_SIGN_ATTRIBUTES")
+        );
+
+        ExpectedCertData expectedCertData =
+                readExpectedCertDataFromResources(expectedJsonFilePath);
+
+        assertSignatureCertificateInResponse(actualResponse, expectedCertData);
+
         assertAll();
+
+        SignAttrResponseItem deleteResponse = deleteAllSignFile(fileData, SC_OK);
+
+        checkSignatureList(deleteResponse);
     }
 
     @Test
     @AllureId("20254")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Удалить все ЭП файла")
     @Description("Проверить, что в ответе отображается описание файла без ЭП")
     void checkTheFileIsNotSign() {
         File signature = new File(SIGN_PATH);
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("CREATE_SIGN_FILE"), SYSTEM_CODE);
-        createSign(fileSignInfo, signature, SC_OK);
-        SignAttrResponseItem deleteData = deleteAllSignFile(fileSignInfo, SC_OK);
-        checkSignatureList(deleteData);
+
+        FileFolderData fileData = setFileIdRequestData(
+                getIdValue("CREATE_SIGN_FILE"),
+                SYSTEM_CODE
+        );
+
+        createSign(fileData, signature, SC_OK);
+
+        SignAttrResponseItem deleteResponse = deleteAllSignFile(fileData, SC_OK);
+
+        checkSignatureList(deleteResponse);
     }
 
     @Test
     @AllureId("20269")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("cdp"), @Tag("platform")})
-    @DisplayName("Проверить список ЭП файла")
-    @Description("Проверить, что получаем список ЭП файла")
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
+    @DisplayName("Проверить ЭП файла")
+    @Description("Проверить, что получаем ЭП файла")
     void checkListSignFile() throws IOException {
-        FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
-        String expectedJsonFilePath = readStringFromFile(getDocumentValue("LIST_SIGN_ATTRIBUTES"));
-        Response actualResponse = getListSignFiles(fileSignInfo, SC_OK);
+        FileFolderData fileData = setFileIdRequestData(
+                getIdValue("LIST_SIGN_FILE"),
+                SYSTEM_CODE
+        );
+
+        String expectedJsonFilePath = readStringFromFile(
+                getDocumentValue("LIST_SIGN_ATTRIBUTES")
+        );
+
+        Response actualResponse = getListSignFiles(fileData, SC_OK);
+
         checkFileSignatureResponse(actualResponse, expectedJsonFilePath);
     }
 
@@ -122,14 +163,14 @@ public class CreateAndCheckSignTests {
     @AllureId("20261")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Проверить все ЭП файла")
     @Description("Проверить, что получаем все ЭП файла")
-    void checkAllSignFiles(){
+    void checkAllSignFiles() {
         FileFolderData fileSignInfo = setFileIdRequestData(getIdValue("FILES_ID_SIGN_ALL"), SYSTEM_CODE);
         SignAttrResponse infoAllForCertificate = getAllSignFiles(fileSignInfo, SC_OK);
-        String expectedCommonName = "УЦ ГКУ Инфогород";
-        String expectedOrganization = "ГКУ Инфогород";
+        String expectedCommonName = "Тестовый УЦ 2.0 АО «Электронная Москва»";
+        String expectedOrganization = "АО \"Электронная Москва\"";
         checkInfoForSign(infoAllForCertificate, expectedCommonName, expectedOrganization);
     }
 
@@ -137,7 +178,7 @@ public class CreateAndCheckSignTests {
     @AllureId("20299")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сохранить файл с ЭП")
     @Description("Проверить, что происходит создание файла с ЭП у файла присутствует поле подписи")
     void checkCreateFileForSign() {
@@ -155,7 +196,7 @@ public class CreateAndCheckSignTests {
     @AllureId("25536")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Получить ссылку на скачивание ЭП файла")
     @Description("Проверить, что приходит ЭП файла и подпись скачивается")
     void getLinkToDownloadSignPresentFolder() {
@@ -163,12 +204,6 @@ public class CreateAndCheckSignTests {
 
         FileDownloadManager fileDownloadManager =
                 new FileDownloadManager(downloadPath, FILE_NAME);
-
-        log.info(
-                "Старт скачивания файла с ID: {}, Sign ID: {}",
-                getIdValue("SIGN_DOWNLOAD"),
-                getIdValue("SIGN_ID_DOWNLOAD")
-        );
 
         FileFolderData fileFolderDataInfoData = createFileRequest();
 
@@ -178,12 +213,6 @@ public class CreateAndCheckSignTests {
         fileDownloadManager.downloadAndValidate(response);
 
         clearTempDirectory(TEMP_PATH);
-
-        log.info(
-                "Файл {} успешно скачан и сохранён в папке {}.",
-                FILE_NAME,
-                TEMP_PATH
-        );
     }
 
     private FileFolderData createFileRequest() {
@@ -194,10 +223,33 @@ public class CreateAndCheckSignTests {
     }
 
     @Test
+    @AllureId("24318")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Скачать ЭП файла")
+    @Description("Проверить, что ЭП файла скачивается")
+    void getFilesEp() {
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getFilesEp(
+                getDocumentValue("ONE_SIGN_IN_FILE"),
+                getDocumentValue("ONE_ID_SIGN_IN_FILE"),
+                SYSTEM_CODE,
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
+
+    @Test
     @AllureId("20286")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Сформировать технологическую подпись (без сохранения в ХД)")
     @Description("Проверить, что сформировывается технологическая подпись (без сохранения в ХД)")
     void checkCreateTechSignWithoutSaving() {
@@ -210,16 +262,15 @@ public class CreateAndCheckSignTests {
     @AllureId("20251")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Усовершенствовать ЭП")
     @Description("Проверить, что при создании усовершенствуется ЭП")
     void checkEnhanceSign() {
-        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("ENHANCE_SIGN"), "AUTOTEST");
+        FileFolderData fileFolderData = setFileIdRequestData(getIdValue("ENHANCE_SIGN"), SYSTEM_CODE);
         SignAttrResponse infoForCertificate = enhanceSign(fileFolderData, SC_OK);
         String expectedCommonName = "Тестовый УЦ 2.0 АО «Электронная Москва»";
         String expectedOrganization = "АО \"Электронная Москва\"";
         checkInfoForSign(infoForCertificate, expectedCommonName, expectedOrganization);
-        assertAll();
     }
 
     @ParameterizedTest
@@ -229,19 +280,49 @@ public class CreateAndCheckSignTests {
             "GOST3411_2012_256, D4E68846E69BA92B2E611383311012DAE66750DCF4EB51412F11B00BC56A72F3",
             "GOST3411_2012_512, 23572D40B7E77F666A4D993C6E44866431E28F19A74B369846A97A0A9F57781F9E6C74841ECB47386E1B12D8B196D2AB25AB3B0608D50BA14BCD6F2563193EF3"
     })
-    @Test
+
     @AllureId("20253")
     @Owner("Soldatov")
     @Layer("api")
-    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp")})
+    @Tags({@Tag("cdp"), @Tag("filestore"), @Tag("platform"), @Tag("stage"), @Tag("preprod"), @Tag("prod")})
     @DisplayName("Получить хэш файла по заданным алгоритмам")
     @Description("Проверить, что получаем заданные хэши файла")
     void getHashHexFile(String algorithm, String expectedHash) {
-        FileFolderData fileFolderData;
-        fileFolderData = setFileIdRequestData(getIdValue("FILES_ID_INFO"), "AUTOTEST");
+        FileFolderData fileFolderData = setFileIdRequestData(
+                getIdValue("FILES_ID_INFO"),
+                SYSTEM_CODE
+        );
+
         fileFolderData.setDigestAlg(algorithm);
-        String actualHashFile = HashHexFile(fileFolderData, 200);
+
+        String actualHashFile = HashHexFile(fileFolderData, SC_OK);
+
         checkHashFile(actualHashFile, expectedHash);
     }
+
+    @Test
+    @AllureId("20289")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Скачать ЭП файла в одном контейнере")
+    @Description("Проверить, что скачиваются ЭП файла в одном контейнере")
+    void getAllEpOfFileInOneContainer() {
+        final String FILE_NAME = "9F80BE82BEBABEBBD1D1D0D0D1D0D0D0D0D0D1D0D0D0D02082B58182B880BEB2B0BDB8.pdf.sig";
+
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getAllEpOfFileInOneContainer(
+                getDocumentValue("ONE_SIGN_IN_FILE"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
+
 }
 
