@@ -2905,6 +2905,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Обновить данные документа land с одним пустым полем \"id\"")
+    @Description("Проверить, что обновляются данные документа land с одним пустым полем \"id\"")
+    void updateLandDocumentDataWithOneEmptyIdField() {
+        Response errorMessage = AddressesSteps.updateLandDocumentDataWithOneEmptyIdField
+                ("", SC_NOT_FOUND);
+        verifyThatTheLandDocumentDataIsUpdatedWithOneEmptyIdField(errorMessage);
+    }
+
+    @Test
+    @AllureId("34745")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Получить документ land с одним пустым полем \"id\"")
     @Description("Проверить, что получаем документ land с одним пустым полем \"id\"")
     void getLandDocumentWithOneEmptyIdField() {
@@ -2915,6 +2929,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34730")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land с одним пустым полем \"jsonPatch\"")
+    @Description("Проверить, что обновляются данные документа land с одним пустым полем \"jsonPatch\"")
+    void updateLandDocumentDataWithOneEmptyJsonPatchField() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithOneEmptyJsonPatchField
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithOneEmptyJsonPatchField(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34746")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2933,6 +2961,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform")})
+    @DisplayName("Обновить данные документа land со всеми пустыми полями")
+    @Description("Проверить, что обновляются данные документа land со всеми пустыми полями")
+    void updateLandDocumentDataWithAllFieldsEmpty() {
+        Response errorMessage = AddressesSteps.updateLandDocumentDataWithAllFieldsEmpty
+                ("", SC_NOT_FOUND);
+        verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithAllFieldsEmpty(errorMessage);
+    }
+
+    @Test
+    @AllureId("34747")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Создать документ land с одним пустым полем \"document\"")
     @Description("Проверить, что создаётся документ land с одним пустым полем \"document\"")
     void createLandDocumentWithOneEmptyDocumentField() {
@@ -2942,6 +2984,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34772")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land c двумя \"id\"")
+    @Description("Проверить, что обновляются данные документа land c двумя \"id\"")
+    void updateLandDocumentDataWithTwoId() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithTwoId
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", "765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTwoId(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
+    }
+
+    @Test
+    @AllureId("34748")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -2956,6 +3012,21 @@ public class AddressesTests {
 
     @Test
     @AllureId("34731")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land из спецсимволов")
+    @Description("Проверить, что обновляются данные документа land из спецсимволов")
+    void updateLandDocumentDataFromSpecialCharacters() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataFromSpecialCharacters
+                ("!", SC_BAD_REQUEST);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedFromSpecialCharacters(errorMessage, JSON_PARSE_ERROR_ADDRESS_LAND.content);
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2778")
+    @AllureId("34749")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3045,6 +3116,20 @@ public class AddressesTests {
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
             @Tag("platform"), @Tag("defect")})
+    @DisplayName("Обновить данные документа land с недостающими правами")
+    @Description("Проверить, что обновляются данные документа land с недостающими правами")
+    void updateLandDocumentDataWithMissingRights() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithMissingRights
+                ("765bef38-49af-4d19-8dc8-4af2ffb69d9e", SC_FORBIDDEN);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithMissingRights(errorMessage, JSON_PARSE_ERROR.content);
+    }
+
+    @Test
+    @AllureId("34750")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
     @DisplayName("Получить документ land с недостающими правами")
     @Description("Проверить, что получаем документ land с недостающими правами")
     void getLandDocumentWithMissingRights() {
@@ -3055,6 +3140,20 @@ public class AddressesTests {
 
     @Test
     @AllureId("34733")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
+            @Tag("platform")})
+    @DisplayName("Обновить данные документа land с методом get")
+    @Description("Проверить, что обновляются данные документа land с методом get")
+    void updateLandDocumentDataWithTheGetMethod() {
+        ErknmData errorMessage = AddressesSteps.updateLandDocumentDataWithTheGetMethod
+                ("1b55d6d2-dadb-468a-bb21-3b4791e660be", SC_NOT_FOUND);
+        AddressesSteps.verifyThatTheLandDocumentDataIsUpdatedWithTheGetMethod(errorMessage, TYPE_LAND_ADDRESS.content);
+    }
+
+    @Test
+    @AllureId("34701")
     @Owner("Gordienko")
     @Layer("api")
     @Tags({@Tag("addresses"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("ehd"), @Tag("negative"),
@@ -3302,6 +3401,7 @@ public class AddressesTests {
                 (getDocumentValue("ADDRESSES_LAND_ID"), SC_INTERNAL_SERVER_ERROR);
         AddressesSteps.makeSureWeDeleteTheLandDocumentWithThePostMethod(errorMessage, REQUEST_METHOD_POST.content);
     }
+
     @Test
     @AllureId("34707")
     @Owner("Gordienko")

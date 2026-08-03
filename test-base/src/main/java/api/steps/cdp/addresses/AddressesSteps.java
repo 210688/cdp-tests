@@ -4033,7 +4033,7 @@ public class AddressesSteps {
     }
 
     public static Response getDocumentsOfGivenTypeByAnArrayOfIdentifiersWithTheTypeAddress(String anyDocumentTypeCode, int httpStatusCode) {
-        return step("Проверить, что получаем документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"", () -> {
+        return step("Получить документы заданного типа по массиву идентификаторов с типом \"ADDRESS\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode);
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FETCH_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -4572,6 +4572,22 @@ public class AddressesSteps {
         });
     }
 
+
+    public static Response updateLandDocumentDataWithOneEmptyIdField(String id, int httpStatusCode) {
+        return step("Обновить данные документа land с одним пустым полем \"id\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static void checkThatTheImportOfRecordsComesFromSpecificFileWithTheGetMethod
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что приходит импорт записей из конкретного файла с методом get" + expectedErrorUserMessage, () -> {
@@ -4585,7 +4601,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData importAllRecordsWithOneEmptyFileNameField(String fileName, int expectedHttpStatusCode) {
+    public static ErknmData importAllRecordsWithOneEmptyFileNameField(String fileName,
+                                                                      int expectedHttpStatusCode) {
         return step("Импорт всех записей c одним пустым полем \"fileName\"", () -> {
             String url = String.format("%s?fileName=%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName);
             Response response = givenServiceUser()
@@ -4598,7 +4615,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData importAllRecordsWithTwoFilesFileName(String fileName, String fileNames, int expectedHttpStatusCode) {
+    public static ErknmData importAllRecordsWithTwoFilesFileName(String fileName, String fileNames,
+                                                                 int expectedHttpStatusCode) {
         return step("Импорт всех записей с двумя файлами \"fileName\"", () -> {
             String url = String.format("%s?fileName=%s,%s", ADDRESS_END_IMPORT_ALL.getUrl(), fileName, fileNames);
             Response response = givenServiceUser()
@@ -4611,7 +4629,8 @@ public class AddressesSteps {
         });
     }
 
-    public static void checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void checkThatAllRecordsAreReceivedWithOneEmptyFileNameField(ErknmData errorMessage, String
+            expectedErrorUserMessage) {
         step("Проверить, что приходят все записи c одним пустым полем \"fileName\"" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -4779,7 +4798,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentOfGivenTypeByIdWithThePostMethod(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static ErknmData getDocumentOfGivenTypeByIdWithThePostMethod(String anyDocumentTypeCode, String id,
+                                                                        int httpStatusCode) {
         return step("Получить документ заданного типа по идентификатору с методом post", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
@@ -4792,7 +4812,8 @@ public class AddressesSteps {
         });
     }
 
-    public static void verifyThatWeReceiveLandDocumentWithThePostMethod(ErknmData errorMessage, String expectedErrorUserMessage) {
+    public static void verifyThatWeReceiveLandDocumentWithThePostMethod(ErknmData errorMessage, String
+            expectedErrorUserMessage) {
         step("Проверить, что получаем документ land с методом post" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -4829,7 +4850,29 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getDocumentOfGivenTypeByIdWithTheTypeAddress(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithOneEmptyIdField(Response response) {
+        step("Проверить, что обновляются данные документа land с одним пустым полем \"id\"", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
+
+    public static Response getDocumentOfGivenTypeByIdWithTheTypeAddress(String
+                                                                                anyDocumentTypeCode, String id, int httpStatusCode) {
         return step("Получить документ заданного типа по идентификатору с типом \"ADDRESS\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
@@ -4863,6 +4906,22 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateLandDocumentDataWithOneEmptyJsonPatchField(String id,
+                                                                             int httpStatusCode) {
+        return step("Обновить данные документа land с одним пустым полем \"jsonPatch\"", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static Response deleteLandDocumentWithTwoId(String id, String ids, int httpStatusCode) {
         return step("Удалить документ land c двумя \"id\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_LAND.getUrl(), id, ids);
@@ -4876,7 +4935,8 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getDocumentOfGivenTypeByIdWithTheTypeLand(String anyDocumentTypeCode, String id, int httpStatusCode) {
+    public static Response getDocumentOfGivenTypeByIdWithTheTypeLand(String anyDocumentTypeCode, String
+            id, int httpStatusCode) {
         return step("Получить документ заданного типа по идентификатору с типом \"LAND\"", () -> {
             String url = String.format("%s/%s/%s/", ADDRESSES_CRUD_FETCH_ID.getUrl(), anyDocumentTypeCode, id);
             Response response = givenServiceUser()
@@ -4924,6 +4984,19 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithOneEmptyJsonPatchField(ErknmData
+                                                                                                errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land с одним пустым полем \"jsonPatch\"", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static ErknmData getPageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
             (String anyDocumentTypeCode, String pageNum,
              String pageSize, int httpStatusCode) {
@@ -4952,6 +5025,22 @@ public class AddressesSteps {
         });
     }
 
+    public static Response updateLandDocumentDataWithAllFieldsEmpty(String id,
+                                                                    int httpStatusCode) {
+        return step("Обновить данные документа land со всеми пустыми полями", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = "{}";
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response;
+        });
+    }
+
     public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithOneAnyDocumentTypeCodeField
             (ErknmData errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что получаем постранично документы заданного типа с одним полем \"anyDocumentTypeCode\"", () -> {
@@ -4964,7 +5053,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData deleteLandDocumentWithMissingRights(String id, int httpStatusCode) {
+    public static ErknmData deleteLandDocumentWithMissingRights(String id,
+                                                                int httpStatusCode) {
         return step("Удалить документ land с недостающими правами", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
             Response response = givenAuthUser()
@@ -5005,9 +5095,9 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getPageByPageDocumentsOfGivenTypeWithOnePageSizeField(String
-                                                                                          anyDocumentTypeCode, String pageNum,
-                                                                                  String pageSize, int httpStatusCode) {
+    public static ErknmData getPageByPageDocumentsOfGivenTypeWithOnePageSizeField
+            (String anyDocumentTypeCode, String pageNum,
+             String pageSize, int httpStatusCode) {
         return step("Получить постранично документы заданного типа с одним полем \"pageSize\"", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
@@ -5075,6 +5165,29 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatWeReceiveLogEntriesForDocumentsAndVirtualEntitiesWithAllFieldsEmpty
+            (Response response) {
+        step("Проверить, что обновляются данные документа land со всеми пустыми полями", () -> {
+            assertThat(response.statusCode()).isEqualTo(404);
+
+            // Assert: Проверяем Content-Type
+            assertThat(response.contentType()).isEqualTo("text/html;charset=utf-8");
+
+            // Assert: Проверяем тело — содержит стандартную HTML-страницу 404
+            String responseBody = response.asString();
+            assertThat(responseBody).contains("<h1>HTTP Status 404 – Not Found</h1>");
+            assertThat(responseBody).contains("<title>HTTP Status 404 – Not Found</title>");
+            assertThat(responseBody).contains("</html>");
+
+            // Assert: Проверяем ключевые заголовки безопасности (опционально, но рекомендуется)
+            assertThat(response.header("X-Content-Type-Options")).isEqualTo("nosniff");
+            assertThat(response.header("X-Frame-Options")).isEqualTo("DENY");
+            assertThat(response.header("Cache-Control")).contains("no-cache");
+            assertThat(response.header("Content-Language")).isEqualTo("en");
+        });
+    }
+
+
     public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithTwoTypesAnyDocumentTypeCode
             (Response response) {
         step("Проверить, что получаем постранично документы заданного типа с двумя типами \"anyDocumentTypeCode\"", () -> {
@@ -5097,9 +5210,26 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getPageByPageDocumentsOfGivenTypeFromSpecialCharacters(String
-                                                                                           anyDocumentTypeCode, String pageNum,
-                                                                                   String pageSize, int httpStatusCode) {
+    public static ErknmData updateLandDocumentDataWithTwoId(String id, String
+            ids, int httpStatusCode) {
+        return step("Обновить данные документа land c двумя \"id\"", () -> {
+            String url = String.format("%s/%s,%s", ADDRESSES_LAND.getUrl(), id, ids);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData getPageByPageDocumentsOfGivenTypeFromSpecialCharacters
+            (String
+                     anyDocumentTypeCode, String pageNum,
+             String pageSize, int httpStatusCode) {
         return step("Получить постранично документы заданного типа из спецсимволов", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
@@ -5109,6 +5239,18 @@ public class AddressesSteps {
                     .response();
             checkStatusCode(response.statusCode(), httpStatusCode);
             return response.as(ErknmData.class);
+        });
+    }
+
+
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithTwoId
+            (ErknmData errorMessage, String expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land c двумя \"id\"", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое сообщение - [%s]", expectedErrorMessage, actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
         });
     }
 
@@ -5124,9 +5266,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getPageByPageDocumentsOfGivenTypeWithMissingRights(String
-                                                                                       anyDocumentTypeCode, String pageNum,
-                                                                               String pageSize, int httpStatusCode) {
+    public static ErknmData getPageByPageDocumentsOfGivenTypeWithMissingRights
+            (String
+                     anyDocumentTypeCode, String pageNum,
+             String pageSize, int httpStatusCode) {
         return step("Получить постранично документы заданного типа с недостающими правами", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenAuthUser()
@@ -5139,8 +5282,9 @@ public class AddressesSteps {
         });
     }
 
-    public static void makeSureWeDeleteTheLandDocumentWithMissingRights(ErknmData
-                                                                                errorMessage, String expectedErrorUserMessage) {
+    public static void makeSureWeDeleteTheLandDocumentWithMissingRights
+            (ErknmData
+                     errorMessage, String expectedErrorUserMessage) {
         step("Проверить, что удаляем документ land с недостающими правами" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = String.join(", ", errorMessage.getUserMessages()).trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -5152,8 +5296,25 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateLandDocumentDataFromSpecialCharacters
+            (String id, int httpStatusCode) {
+        return step("Обновить данные документа land из спецсимволов", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithMissingRights
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем постранично документы заданного типа с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5164,7 +5325,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData deleteLandDocumentWithThePostMethod(String id, int httpStatusCode) {
+    public static ErknmData deleteLandDocumentWithThePostMethod
+            (String id, int httpStatusCode) {
         return step("Удалить документ land с методом post", () -> {
             String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
             Response response = givenServiceUser()
@@ -5177,9 +5339,25 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getPageByPageDocumentsOfGivenTypeWithThePostMethod(String
-                                                                                       anyDocumentTypeCode, String pageNum,
-                                                                               String pageSize, int httpStatusCode) {
+
+    public static void verifyThatTheLandDocumentDataIsUpdatedFromSpecialCharacters
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land из спецсимволов", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
+    public static ErknmData getPageByPageDocumentsOfGivenTypeWithThePostMethod
+            (String
+                     anyDocumentTypeCode, String pageNum,
+             String pageSize, int httpStatusCode) {
         return step("Получить постранично документы заданного типа с методом post", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
@@ -5192,8 +5370,10 @@ public class AddressesSteps {
         });
     }
 
-    public static void makeSureWeDeleteTheLandDocumentWithThePostMethod(ErknmData
-                                                                                errorMessage, String expectedErrorUserMessage) {
+    public static void makeSureWeDeleteTheLandDocumentWithThePostMethod
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что удаляем документ land с методом post" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -5205,8 +5385,25 @@ public class AddressesSteps {
         });
     }
 
+    public static ErknmData updateLandDocumentDataWithMissingRights
+            (String id, int httpStatusCode) {
+        return step("Обновить данные документа land с недостающими правами", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenAuthUser()
+                    .body(requestBody)
+                    .patch(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
     public static void verifyThatWeReceivePageByPageDocumentsOfGivenTypeWithThePostMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем постранично документы заданного типа с методом post" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5218,9 +5415,11 @@ public class AddressesSteps {
     }
 
 
-    public static Response getPageByPageDocumentsOfGivenTypeAddress(String
-                                                                            anyDocumentTypeCode, String pageNum,
-                                                                    String pageSize, int httpStatusCode) {
+    public static Response getPageByPageDocumentsOfGivenTypeAddress
+            (String
+                     anyDocumentTypeCode, String pageNum,
+             String pageSize,
+             int httpStatusCode) {
         return step("Получить постранично документы заданного типа \"ADDRESS\"", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
@@ -5233,9 +5432,11 @@ public class AddressesSteps {
         });
     }
 
-    public static Response getPageByPageDocumentsOfGivenTypeLand(String
-                                                                         anyDocumentTypeCode, String pageNum,
-                                                                 String pageSize, int httpStatusCode) {
+    public static Response getPageByPageDocumentsOfGivenTypeLand
+            (String
+                     anyDocumentTypeCode, String pageNum,
+             String pageSize,
+             int httpStatusCode) {
         return step("Получить постранично документы заданного типа \"LAND\"", () -> {
             String url = String.format("%s/%s/%s/%s/%s/%s/", ADDRESSES_CRUD_FETCH.getUrl(), anyDocumentTypeCode, "/pageNum/", pageNum, "/pageSize/", pageSize);
             Response response = givenServiceUser()
@@ -5249,7 +5450,8 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
@@ -5264,7 +5466,8 @@ public class AddressesSteps {
     }
 
     public static void checkThatAllRecordsAreReceivedWithTheGetMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что приходят все записи с методом get" + expectedErrorUserMessage, () -> {
             String actualErrorMessage = errorMessage.getMessage().trim();
             String expectedErrorMessage = expectedErrorUserMessage.trim();
@@ -5277,7 +5480,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldAnyDocumentTypeCode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5288,8 +5492,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode(String
-                                                                                                anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithSingleQueryNode
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"", () -> {
             String requestMessage = "{}";
             Response response = givenServiceUser()
@@ -5304,7 +5510,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithOneFieldQueryNode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с одним полем \"queryNode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5315,8 +5522,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty(String
-                                                                                               anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON со всеми пустыми полями", () -> {
             String requestMessage = "{}";
             Response response = givenServiceUser()
@@ -5331,7 +5540,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAllFieldsEmpty
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5343,7 +5553,9 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
-            (String anyDocumentTypeCode, String anyDocumentTypeCodes, int expectedHttpStatusCode) {
+            (String anyDocumentTypeCode, String
+                    anyDocumentTypeCodes,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
@@ -5358,7 +5570,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5370,7 +5583,8 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON c неверным форматом тела запроса", () -> {
             String requestMessage = "[]";
             Response response = givenServiceUser()
@@ -5385,7 +5599,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5397,7 +5612,8 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON из спецсимволов", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
@@ -5412,7 +5628,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesFromSpecialCharacters
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5423,7 +5640,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData createLandDocumentWithOneEmptyDocumentField(int httpStatusCode) {
+    public static ErknmData createLandDocumentWithOneEmptyDocumentField
+            (int httpStatusCode) {
         return step("Создать документ land с одним пустым полем \"document\"", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
             String requestBody = "{}";
@@ -5438,8 +5656,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights(String
-                                                                                              anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с недостающими правами", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
@@ -5454,7 +5674,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatLandDocumentIsCreatedWithOneEmptyDocumentField
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что создаётся документ land с одним пустым полем \"document\"", () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5466,7 +5687,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithMissingRights
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5477,8 +5699,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod(String
-                                                                                             anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа по узлам JSON с методом get", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_REQUEST"));
             Response response = givenServiceUser()
@@ -5493,7 +5717,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithTheGetMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5504,8 +5729,9 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData createLandDocumentWithAnInvalidRequestBodyFormat(
-            int httpStatusCode) {
+    public static ErknmData createLandDocumentWithAnInvalidRequestBodyFormat
+            (
+                    int httpStatusCode) {
         return step("Создать документ land c неверным форматом тела запроса", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
             String requestBody = "[]";
@@ -5521,7 +5747,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatLandDocumentIsCreatedWithAnInvalidRequestBodyFormat
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что создаётся документ land c неверным форматом тела запроса", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5532,7 +5759,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData createLandDocumentFromSpecialCharacters(int httpStatusCode) {
+    public static ErknmData createLandDocumentFromSpecialCharacters
+            (int httpStatusCode) {
         return step("Создать документ land из спецсимволов", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
             String requestBody = "{!}";
@@ -5548,7 +5776,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatLandDocumentIsCreatedFromSpecialCharacters
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
         step("Проверить, что создаётся документ land из спецсимволов", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5559,7 +5788,8 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData createLandDocumentWithMissingRights(int httpStatusCode) {
+    public static ErknmData createLandDocumentWithMissingRights
+            (int httpStatusCode) {
         return step("Создать документ land с недостающими правами", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_REQUEST"));
@@ -5574,8 +5804,24 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithMissingRights
+            (ErknmData errorMessage, String
+                    expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land с недостающими правами", () -> {
+            String actualErrorMessage = String.join(", ", errorMessage.getMessage()).trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatLandDocumentIsCreatedWithMissingRights
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что создаётся документ land с недостающими правами", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5586,7 +5832,25 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData createLandDocumentWithTheGetMethod(int httpStatusCode) {
+    public static ErknmData updateLandDocumentDataWithTheGetMethod
+            (String id,
+             int httpStatusCode) {
+        return step("Обновить данные документа land с методом get", () -> {
+            String url = String.format("%s/%s/", ADDRESSES_LAND.getUrl(), id);
+            String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_ADDRESS_CREATE_REQUEST"));
+            Response response = givenServiceUser()
+                    .body(requestBody)
+                    .get(url)
+                    .then()
+                    .extract()
+                    .response();
+            checkStatusCode(response.statusCode(), httpStatusCode);
+            return response.as(ErknmData.class);
+        });
+    }
+
+    public static ErknmData createLandDocumentWithTheGetMethod
+            (int httpStatusCode) {
         return step("Создать документ land с методом get", () -> {
             String url = String.format("%s/", ADDRESSES_LAND_CREATE.getUrl());
             String requestBody = readStringFromFile(getDocumentValue("ADDRESSES_LAND_ID_REQUEST"));
@@ -5601,8 +5865,25 @@ public class AddressesSteps {
         });
     }
 
+    public static void verifyThatTheLandDocumentDataIsUpdatedWithTheGetMethod
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
+        step("Проверить, что обновляются данные документа land с методом get", () -> {
+            String actualErrorMessage = errorMessage.getMessage().trim();
+            String expectedErrorMessage = expectedErrorUserMessage.trim();
+            assertThat(actualErrorMessage)
+                    .as("Ожидаемое сообщение об ошибке - [%s], фактическое - [%s]",
+                            expectedErrorMessage,
+                            actualErrorMessage)
+                    .isEqualTo(expectedErrorMessage);
+        });
+    }
+
     public static void verifyThatLandDocumentIsCreatedWithTheGetMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что создаётся документ land с методом get", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5613,8 +5894,10 @@ public class AddressesSteps {
         });
     }
 
-    public static Response processExecutionInformationWithOneEmptyProcessIdField(String
-                                                                                         processId, int httpStatusCode) {
+    public static Response processExecutionInformationWithOneEmptyProcessIdField
+            (String
+                     processId,
+             int httpStatusCode) {
         return step("Информация о выполнении процесса с одним пустым полем \"processId\"", () -> {
             String url = String.format("%s/%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId);
             Response response = givenServiceUser()
@@ -5627,8 +5910,10 @@ public class AddressesSteps {
         });
     }
 
-    public static Response searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes(String
-                                                                                       anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static Response searchForDocumentsOfTheSpecifiedTypeLandByJsonNodes
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"LAND\" по узлам JSON", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_REQUEST"));
             Response response = givenServiceUser()
@@ -5643,7 +5928,8 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithOneEmptyProcessIdField
-            (Response response) {
+            (Response
+                     response) {
         step("Проверить, что получаем информацию о выполнении процесса с одним пустым полем \"processId\"", () -> {
             assertThat(response.statusCode()).isEqualTo(404);
 
@@ -5664,8 +5950,11 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData processExecutionInformationWithTwoProcessId(String
-                                                                                processId, String processIds, int httpStatusCode) {
+    public static ErknmData processExecutionInformationWithTwoProcessId
+            (String
+                     processId, String
+                     processIds,
+             int httpStatusCode) {
         return step("Информация о выполнении процесса c двумя \"processId\"", () -> {
             String url = String.format("%s/%s,%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId, processIds);
             Response response = givenServiceUser()
@@ -5678,8 +5967,10 @@ public class AddressesSteps {
         });
     }
 
-    public static Response searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes(String
-                                                                                          anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static Response searchForDocumentsOfTheSpecifiedTypeAddressByJsonNodes
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск документов заданного типа \"ADDRESS\" по узлам JSON", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -5694,7 +5985,9 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleAnyDocumentTypeCodeField
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -5709,7 +6002,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithTwoProcessId
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем информацию о выполнении процесса c двумя \"processId\"", () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5721,7 +6016,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithSingleAnyDocumentTypeCodeField
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5733,7 +6030,9 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithSingleQueryNodeField
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"queryNode\"", () -> {
             String requestMessage = "{}";
             Response response = givenServiceUser()
@@ -5748,7 +6047,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithSingleQueryNodeField
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с одним полем \"queryNode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5759,8 +6060,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithAllFieldsEmpty(String
-                                                                                                 anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithAllFieldsEmpty
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON со всеми пустыми полями", () -> {
             String requestMessage = "{}";
             Response response = givenServiceUser()
@@ -5776,7 +6079,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithAllFieldsEmpty
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON со всеми пустыми полями" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5788,7 +6093,10 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithTwoTypesAnyDocumentTypeCode
-            (String anyDocumentTypeCode, String anyDocumentTypeCodes, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode, String
+                     anyDocumentTypeCodes,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -5803,7 +6111,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesWithTwoTypesAnyDocumentTypeCode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5815,7 +6125,9 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithAnInvalidRequestBodyFormat
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON c неверным форматом тела запроса", () -> {
             String requestMessage = "[]";
             Response response = givenServiceUser()
@@ -5831,7 +6143,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentsOfGivenTypeByJsonNodesWithAnIncorrectRequestBodyFormat
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON c неверным форматом тела запроса" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5842,8 +6156,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData processExecutionInformationFromSpecialCharacters(String processId,
-                                                                             int httpStatusCode) {
+    public static ErknmData processExecutionInformationFromSpecialCharacters
+            (String
+                     processId,
+             int httpStatusCode) {
         return step("Информация о выполнении процесса из спецсимволов", () -> {
             String url = String.format("%s/%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId);
             Response response = givenServiceUser()
@@ -5857,7 +6173,9 @@ public class AddressesSteps {
     }
 
     public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesFromSpecialCharacters
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -5872,7 +6190,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessFromSpecialCharacters
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем информацию о выполнении процесса из спецсимволов", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5884,7 +6204,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodesFromSpecialCharacters
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON из спецсимволов" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5895,8 +6217,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData processExecutionInformationWithMissingRights(String processId,
-                                                                         int httpStatusCode) {
+    public static ErknmData processExecutionInformationWithMissingRights
+            (String
+                     processId,
+             int httpStatusCode) {
         return step("Информация о выполнении процесса c недостающими правами", () -> {
             String url = String.format("%s/%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId);
             Response response = givenAuthUser()
@@ -5909,8 +6233,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights(String
-                                                                                                anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithMissingRights
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenAuthUser()
@@ -5925,7 +6251,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithMissingRights
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем информацию о выполнении процесса с недостающими правами", () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5937,7 +6265,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithMissingRights
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск идентификаторов документов заданного типа по узлам JSON с недостающими правами" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5948,8 +6278,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData processExecutionInformationWithThePostMethod(String processId,
-                                                                         int httpStatusCode) {
+    public static ErknmData processExecutionInformationWithThePostMethod
+            (String
+                     processId,
+             int httpStatusCode) {
         return step("Информация о выполнении процесса с методом post", () -> {
             String url = String.format("%s/%s/", ADDRESSES_PROCESS_INFO.getUrl(), processId);
             Response response = givenServiceUser()
@@ -5962,8 +6294,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod(String
-                                                                                               anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData searchForDocumentIdsOfGivenTypeByJsonNodesWithTheGetMethod
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа по узлам JSON с методом get", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -5978,7 +6312,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveInformationAboutTheExecutionOfProcessWithThePostMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем информацию о выполнении процесса с методом post" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -5990,7 +6326,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeAreGettingSearchForDocumentIdsOfGivenTypeAcrossJsonNodeWithTheGetMethod
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем поиск документов заданного типа по узлам JSON с методом GET" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = Collections.singletonList(errorMessage.getMessage());
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -6001,8 +6339,10 @@ public class AddressesSteps {
         });
     }
 
-    public static Response searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes(String
-                                                                                                 anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static Response searchForDocumentIdentifiersOfTheSpecifiedTypeLandByJsonNodes
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа \"LAND\" по узлам JSON", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_LAND_REQUEST"));
             Response response = givenServiceUser()
@@ -6017,7 +6357,9 @@ public class AddressesSteps {
     }
 
     public static Response searchForDocumentIdentifiersOfTheSpecifiedTypeAddressByJsonNodes
-            (String anyDocumentTypeCode, int expectedHttpStatusCode) {
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Поиск идентификаторов документов заданного типа \"ADDRESS\" по узлам JSON", () -> {
             String requestMessage = readStringFromFile(getDocumentValue("ADDRESSES_CRUD_FIND_ADDRESS_REQUEST"));
             Response response = givenServiceUser()
@@ -6031,8 +6373,10 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode(String
-                                                                                                 anyDocumentTypeCode, int expectedHttpStatusCode) {
+    public static ErknmData getDocumentTypeDescriptionWithSingleFieldAnyDocumentTypeCode
+            (String
+                     anyDocumentTypeCode,
+             int expectedHttpStatusCode) {
         return step("Получить описание типа документа с одним полем \"anyDocumentTypeCode\"", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode)
@@ -6045,7 +6389,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveDocumentTypeDescriptionWithOneFieldAnyDocumentTypeCode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа с одним полем \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();
@@ -6056,8 +6402,11 @@ public class AddressesSteps {
         });
     }
 
-    public static ErknmData getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode(String
-                                                                                              anyDocumentTypeCode, String anyDocumentTypeCodes, int expectedHttpStatusCode) {
+    public static ErknmData getDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode
+            (String
+                     anyDocumentTypeCode, String
+                     anyDocumentTypeCodes,
+             int expectedHttpStatusCode) {
         return step("Получить описание типа документа с двумя типами \"anyDocumentTypeCode\"", () -> {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES_BUILDING.getUrl() + anyDocumentTypeCode + "," + anyDocumentTypeCodes)
@@ -6070,7 +6419,9 @@ public class AddressesSteps {
     }
 
     public static void verifyThatWeReceiveDocumentTypeDescriptionWithTwoTypesAnyDocumentTypeCode
-            (ErknmData errorMessage, String expectedErrorUserMessage) {
+            (ErknmData
+                     errorMessage, String
+                     expectedErrorUserMessage) {
         step("Проверить, что получаем описание типа документа с двумя типами \"anyDocumentTypeCode\"" + expectedErrorUserMessage, () -> {
             List<String> actualErrorMessageList = errorMessage.getUserMessages();
             String actualErrorMessage = String.join(", ", actualErrorMessageList).trim();

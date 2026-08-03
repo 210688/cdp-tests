@@ -66,6 +66,14 @@ public enum ErrorMessageApi {
             " instance of `java.util.ArrayList<com.github.fge.jsonpatch.JsonPatchOperation>` out of END_OBJECT token\n" +
             " at [Source: (PushbackInputStream); line: 1, column: 2]"),
 
+    JSON_PARSE_ERROR_ADDRESS_LAND("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse" +
+            " error: Missing type id when trying to resolve subtype of [simple type, class com.github.fge.jsonpatch.JsonPatchOperation]:" +
+            " missing type id property 'op' (for POJO property '#temporary-name'); nested exception is" +
+            " com.fasterxml.jackson.databind.exc.InvalidTypeIdException: Missing type id when trying to resolve subtype" +
+            " of [simple type, class com.github.fge.jsonpatch.JsonPatchOperation]: missing type id property 'op' (for POJO" +
+            " property '#temporary-name')\n" +
+            " at [Source: (PushbackInputStream); line: 1, column: 2] (through reference chain: java.util.ArrayList[0])"),
+
     UNRECOGNIZED_TOKEN("org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error:" +
             " Unexpected character ('(' (code 40)): expected a valid value (JSON String, Number, Array, Object or token" +
             " 'null', 'true' or 'false'); nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected" +
@@ -95,6 +103,7 @@ public enum ErrorMessageApi {
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     INVALID_DOCUMENT_ADDRESS("Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: ADDRESS,ADDRESS"),
     REQUEST_METHOD_GET_NOT_SUPPORTED("org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' not supported"),
+    TYPE_LAND_ADDRESS("error on AbstractDocumentService.fetchDocument(id: 1b55d6d2-dadb-468a-bb21-3b4791e660be, type: LAND)"),
     INVALID_DOCUMENT_TYPE_SHORT_CODE("Обновление данных документа заданного типа через JSON Patch (частичное): ошибочный запрос, " +
             "Ошибка вычисления краткого кода типа документа, Некорректный краткий код типа документа: REQUEST,REQUEST"),
     DOCUMENT_NOT_FOUND_BUILDING("Получение документа: ресурс не найден, " +
