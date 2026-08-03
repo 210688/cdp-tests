@@ -57,7 +57,6 @@ public class FileStoreSteps {
             Response response = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
 
@@ -308,7 +307,6 @@ public class FileStoreSteps {
             Response response = givenServiceUser()
                     .get(FILESTORE_ENDPOINT.getUrl() + endpoint)
                     .then()
-                    .log().all()
                     .extract().response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(VersionModel.class);
@@ -329,6 +327,7 @@ public class FileStoreSteps {
                     .then()
                     .extract()
                     .response();
+
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
             return response.as(FilesInfoWrapperResponse.class);
         });

@@ -26,12 +26,10 @@ dependencies {
     testAnnotationProcessor libs.lombok
 
     implementation project(":test-base")
-
 }
 
 tasks.withType(Test).configureEach {
-
-    def env = System.getProperty("environment") ?: "stage" //preprod, prod
+    def env = System.getProperty("environment") ?: "prod" //preprod, stage
 
     systemProperty "environment", env
     systemProperties(System.getProperties())

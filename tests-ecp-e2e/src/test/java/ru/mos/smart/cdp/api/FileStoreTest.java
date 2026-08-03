@@ -904,6 +904,28 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         clearTempDirectory(TEMP_PATH);
     }
 
+    @Test
+    @AllureId("24318")
+    @Owner("Gordienko")
+    @Layer("api")
+    @Tags({@Tag("filestore"), @Tag("stage"), @Tag("preprod"), @Tag("prod"), @Tag("cdp"), @Tag("platform")})
+    @DisplayName("Получить ЭП файла")
+    @Description("Проверить, что получаем ЭП файла")
+    void getFilesEp() {
+        FileDownloadManager fileDownloadManager =
+                new FileDownloadManager(Path.of(TEMP_PATH), FILE_NAME);
+
+        Response response = FileStoreSteps.getFilesEp(
+                getDocumentValue("FILESTORE_V2_FILES_SYSTEM_CODE_ID"),
+                getDocumentValue("FILESTORE_V2_SIGN_ID"),
+                "AUTOTEST",
+                SC_OK
+        );
+
+        fileDownloadManager.downloadAndValidate(response);
+
+        clearTempDirectory(TEMP_PATH);
+    }
 
     @Test
     @AllureId("24321")
