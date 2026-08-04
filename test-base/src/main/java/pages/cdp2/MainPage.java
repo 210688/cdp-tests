@@ -453,7 +453,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         } else {
             throw new RuntimeException("Число не найдено в тексте: " + counterText);
         }
-        int actualFavRegistersCount = formRegistersPage.countFavouriteFormRegistersPage();
+        int actualFavRegistersCount = formRegistersPage.    countFavouriteFormRegistersPage();
 
         assert expectedFavRegistersCount == actualFavRegistersCount :
                 "Количество избранных реестров из формы (" + actualFavRegistersCount +

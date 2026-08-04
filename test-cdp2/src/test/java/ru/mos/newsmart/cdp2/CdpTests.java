@@ -3,15 +3,16 @@ package ru.mos.newsmart.cdp2;
 import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
-import org.junit.jupiter.api.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
+import org.junit.jupiter.api.*;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2135,6 +2136,15 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Проверка видимости столбцов реестра КСГ")
     @Description("Проверить, что отображаются столбцы реестра КСГ")
     void checkingTheVisibilityOfTheKsgRegistryColumns() {
-
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage();
+        $(byText("filter_list")).click();
     }
 }
