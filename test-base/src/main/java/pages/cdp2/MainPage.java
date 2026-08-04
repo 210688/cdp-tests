@@ -5,10 +5,12 @@ import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import utils.PdfComparison;
 import utils.download.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
 import utils.validators.PdfValidator;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -129,6 +131,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         "Ошибка при сравнении скриншотов");
         return this;
     }
+
 
     @Step("Скачать обучающий PDF файл")
     public MainPage downloadTheTrainingPDFFile(
