@@ -2148,10 +2148,12 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
         formRegistersPage
                 .openFormRegistersPage()
-                .clickOnTheFilterButton();
+                .clickOnTheFilterButton()
+                .enterTheRegistryNameRegisterOfCalendar()
+                .clickTheApplyButton();
         //$(byText("filter_list")).click();
-        $(".formly-input-text__control").setValue("Реестр календарно-сетевых графиков");
-        $(byText("Применить")).click();
+        //$(".formly-input-text__control").setValue("Реестр календарно-сетевых графиков");
+        //$(byText("Применить")).click();
         $(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
         $(byText("Реестр календарно-сетевых графиков")).click();
         $(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));

@@ -17,7 +17,9 @@ public class FormRegistersPage {
             sidebarButtonToRegister = $(byText("Реестры")),
             titleOfRegisterPage = $("h1.bs-text-ex__h1"),
             fav = $("div.checked"),
-            clickOnTheFilterButton = $(byText("filter_list"));
+            clickOnTheFilterButton = $(byText("filter_list")),
+            enterTheRegistryNameRegisterOfCalendar = $(".formly-input-text__control"),
+            clickTheApplyButton = $(byText("Применить"));
 
     @Step("Открыть страницу \"Реестры\"")
     public FormRegistersPage openFormRegistersPage() {
@@ -42,6 +44,18 @@ public class FormRegistersPage {
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
         clickOnTheFilterButton.click();
+        return this;
+    }
+
+    @Step("Ввести в поле \"Наименование реестра\" название реестра \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage enterTheRegistryNameRegisterOfCalendar() {
+        enterTheRegistryNameRegisterOfCalendar.setValue("Реестр календарно-сетевых графиков");
+        return this;
+    }
+
+    @Step("Нажать кнопку \"Применить\"")
+    public FormRegistersPage clickTheApplyButton() {
+        clickTheApplyButton.click();
         return this;
     }
 }
