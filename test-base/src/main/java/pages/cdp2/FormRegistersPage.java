@@ -16,7 +16,8 @@ public class FormRegistersPage {
             sidebarButtonInformationAndAnalytics = $(byText("Информация и аналитика")),
             sidebarButtonToRegister = $(byText("Реестры")),
             titleOfRegisterPage = $("h1.bs-text-ex__h1"),
-            fav = $("div.checked");
+            fav = $("div.checked"),
+            clickOnTheFilterButton = $(byText("filter_list"));
 
     @Step("Открыть страницу \"Реестры\"")
     public FormRegistersPage openFormRegistersPage() {
@@ -38,5 +39,9 @@ public class FormRegistersPage {
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
     }
-
+    @Step("Нажать на кнопку \"Фильтр\"")
+    public FormRegistersPage clickOnTheFilterButton() {
+        clickOnTheFilterButton.click();
+        return this;
+    }
 }

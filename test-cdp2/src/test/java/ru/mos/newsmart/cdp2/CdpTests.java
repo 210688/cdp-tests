@@ -2142,12 +2142,14 @@ public class CdpTests extends Cdp2TestBase {
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
+                .checkVisibleMessageForTestUser()
                 .checkVisibleSidebar();
         sidebarPage
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
         formRegistersPage
-                .openFormRegistersPage();
-        $(byText("filter_list")).click();
+                .openFormRegistersPage()
+                .clickOnTheFilterButton();
+        //$(byText("filter_list")).click();
         $(".formly-input-text__control").setValue("Реестр календарно-сетевых графиков");
         $(byText("Применить")).click();
         $(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
