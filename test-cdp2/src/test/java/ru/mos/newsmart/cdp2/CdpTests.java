@@ -2196,6 +2196,6 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Добавление/изменение реестра")).shouldHave(text("Добавление/изменение реестра"));
         $("input[placeholder='Введите наименование реестра']").setValue("Реестр для автотестов");
         $("input[placeholder='Введите идентификатор']").setValue("777");
-        $("a:contains('Выберите обладателя информации')").click();
+        $(byText("Выберите обладателя информации")).click();
     }
 }
