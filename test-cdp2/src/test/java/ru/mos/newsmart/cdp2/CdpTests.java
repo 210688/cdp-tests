@@ -21,7 +21,6 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2206,8 +2205,19 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Выберите иконку")).click();
         $(byText("Дрон, персиковый фон")).click();
         $(".no-height.ng-valid").click();
-        $(byText("Добавить/изменить")).shouldBe(visible, defaultTimeout()).click();
+        $(".btn.btn-type-main").click();
         $(byText("Добавить/убрать доступ")).shouldBe(visible);
-
+        loginPage
+                .closeBrowser()
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheFilterButton();
     }
 }
