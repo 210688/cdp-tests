@@ -2150,20 +2150,30 @@ public class CdpTests extends Cdp2TestBase {
                 .openFormRegistersPage()
                 .clickOnTheFilterButton()
                 .enterTheRegistryNameRegisterOfCalendar()
-                .clickTheApplyButton();
+                .clickTheApplyButton()
+                .checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsDisplayed()
+                .clickOnTheRegistryRegisterOfCalendarAndNetworkSchedules()
+                .checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen()
+                .clickOnTheColumnVisibilityButton()
+                .checkThatTheColumnVisibilityPopUpHasOpened()
+                .clickOnTheSelectAllButton()
+                .clickOnTheCheckboxNumber()
+                .clickOnTheCheckboxName()
+                .clickOnTheCheckboxKsgSerialNumber()
+                .clickOnTheCheckboxReady();
         //$(byText("filter_list")).click();
         //$(".formly-input-text__control").setValue("Реестр календарно-сетевых графиков");
         //$(byText("Применить")).click();
-        $(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
-        $(byText("Реестр календарно-сетевых графиков")).click();
-        $(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
-        $(byText("Видимость столбцов")).click();
-        $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-        $(byText("Выбрать все")).click();
-        $$("label.ng-star-inserted .text").filter(Condition.text("№")).first().click();
-        $$("label.ng-star-inserted .text").filter(Condition.text("Наименование")).first().click();
-        $$("label.ng-star-inserted .text").filter(Condition.text("Порядковый номер КСГ")).first().click();
-        $(byText("Готово")).click();
+        //$(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
+        //$(byText("Реестр календарно-сетевых графиков")).click();
+        //$(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
+        //$(byText("Видимость столбцов")).click();
+        //$(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
+        //$(byText("Выбрать все")).click();
+        //$$("label.ng-star-inserted .text").filter(Condition.text("№")).first().click();
+        //$$("label.ng-star-inserted .text").filter(Condition.text("Наименование")).first().click();
+        //$$("label.ng-star-inserted .text").filter(Condition.text("Порядковый номер КСГ")).first().click();
+        //$(byText("Готово")).click();
         $(".ag-header-cell-text[title='№']").shouldBe(Condition.visible);
         $(".ag-header-cell-text[title='Наименование ']").shouldBe(Condition.visible);
         $(".ag-header-cell-text[title='Порядковый номер КСГ']").shouldBe(Condition.visible);

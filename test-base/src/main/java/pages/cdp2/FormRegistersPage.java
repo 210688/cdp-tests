@@ -1,5 +1,7 @@
 package pages.cdp2;
 
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
@@ -7,11 +9,13 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 public class FormRegistersPage {
     private static final SelenideElement
+
             registersBlock = $(".ag-center-cols-clipper"),
             sidebarButtonInformationAndAnalytics = $(byText("Информация и аналитика")),
             sidebarButtonToRegister = $(byText("Реестры")),
@@ -19,7 +23,22 @@ public class FormRegistersPage {
             fav = $("div.checked"),
             clickOnTheFilterButton = $(byText("filter_list")),
             enterTheRegistryNameRegisterOfCalendar = $(".formly-input-text__control"),
-            clickTheApplyButton = $(byText("Применить"));
+            clickTheApplyButton = $(byText("Применить")),
+            registryRegisterOfCalendarAndNetworkSchedulesIsDisplayed = $(byText("Реестр календарно-сетевых графиков")),
+            clickOnTheRegistryRegisterOfCalendarAndNetworkSchedules = $(byText("Реестр календарно-сетевых графиков")),
+            checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen = $(byText("Реестр календарно-сетевых графиков")),
+            clickOnTheColumnVisibilityButton = $(byText("Видимость столбцов")),
+            checkThatTheColumnVisibilityPopUpHasOpened = $(byText("Видимость столбцов")),
+            clickOnTheSelectAllButton = $(byText("Выбрать все")),
+            clickOnTheCheckboxReady = $(byText("Готово"));
+    private final ElementsCollection
+
+            clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
+            clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
+            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text");
+
+
+
 
     @Step("Открыть страницу \"Реестры\"")
     public FormRegistersPage openFormRegistersPage() {
@@ -56,6 +75,66 @@ public class FormRegistersPage {
     @Step("Нажать кнопку \"Применить\"")
     public FormRegistersPage clickTheApplyButton() {
         clickTheApplyButton.click();
+        return this;
+    }
+
+    @Step("Проверить, что отображается реестр \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsDisplayed() {
+        registryRegisterOfCalendarAndNetworkSchedulesIsDisplayed.shouldHave(text("Реестр календарно-сетевых графиков"));
+        return this;
+    }
+
+    @Step("Нажать на реестр \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage clickOnTheRegistryRegisterOfCalendarAndNetworkSchedules() {
+        clickOnTheRegistryRegisterOfCalendarAndNetworkSchedules.click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся реестр \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen() {
+        checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen.shouldHave(text("Реестр календарно-сетевых графиков"));
+        return this;
+    }
+
+    @Step("Нажать на кнопку \"Видимость столбцов\"")
+    public FormRegistersPage clickOnTheColumnVisibilityButton() {
+        clickOnTheColumnVisibilityButton.click();
+        return this;
+    }
+
+    @Step("Проверить что открылся попап \"Видимость столбцов\"")
+    public FormRegistersPage checkThatTheColumnVisibilityPopUpHasOpened() {
+        checkThatTheColumnVisibilityPopUpHasOpened.shouldHave(text("Видимость столбцов"));
+        return this;
+    }
+
+    @Step("Нажать на кнопку \"Выбрать всё\"")
+    public FormRegistersPage clickOnTheSelectAllButton() {
+        clickOnTheSelectAllButton.click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс \"№\"")
+    public FormRegistersPage clickOnTheCheckboxNumber() {
+        clickOnTheCheckboxNumber.filter(Condition.text("№")).first().click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс \"Наименование\"")
+    public FormRegistersPage clickOnTheCheckboxName() {
+        clickOnTheCheckboxName.filter(Condition.text("Наименование")).first().click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс \"Порядковый номер КСГ\"")
+    public FormRegistersPage clickOnTheCheckboxKsgSerialNumber() {
+        clickOnTheCheckboxKsgSerialNumber.filter(Condition.text("Порядковый номер КСГ")).first().click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс \"Готово\"")
+    public FormRegistersPage clickOnTheCheckboxReady() {
+        clickOnTheCheckboxReady.click();
         return this;
     }
 }
