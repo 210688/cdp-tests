@@ -21,6 +21,7 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2198,5 +2199,15 @@ public class CdpTests extends Cdp2TestBase {
         $("input[placeholder='Введите идентификатор']").setValue("777");
         $(byText("Выберите обладателя информации")).click();
         $(byText("Главархив Москвы")).click();
+        $(byText("Выберите ответственного")).click();
+        $(byText("админ")).click();
+        $(byText("Выберите статус")).click();
+        $(byText("Активен")).click();
+        $(byText("Выберите иконку")).click();
+        $(byText("Дрон, персиковый фон")).click();
+        $(".no-height.ng-valid").click();
+        $(byText("Добавить/изменить")).shouldBe(visible, defaultTimeout()).click();
+        $(byText("Добавить/убрать доступ")).shouldBe(visible);
+
     }
 }
