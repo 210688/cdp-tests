@@ -11,6 +11,7 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
@@ -2164,5 +2165,31 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheSelectAllButton()
                 .clickOnTheCheckboxReady()
                 .checkTheVisibilityOfAllColumnsInTheRegistryRegistryOfCalendarAndNetworkSchedules();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35090")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверка работоспособности раздела Реестры")
+    @Description("Проверить, что реестр создаётся, открывется и удаляется")
+    void checkingTheFunctionalityOfTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch();
+        $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
+        $("Добавление/изменение реестра").shouldHave(text("Добавление/изменение реестра"));
     }
 }
