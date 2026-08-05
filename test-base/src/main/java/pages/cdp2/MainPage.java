@@ -396,6 +396,8 @@ public class MainPage extends Cdp2TestBaseForPages {
     public MainPage openNewsAndNotificationRegistry() {
         openNotificationWindow();
         sleep(4000);
+        refresh();
+        sleep(10000);
         boolean isNotificationAppears = firstNotification.exists();
         if (isNotificationAppears){
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
