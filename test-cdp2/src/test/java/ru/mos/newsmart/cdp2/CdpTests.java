@@ -13,6 +13,7 @@ import java.io.IOException;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2190,6 +2191,6 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch();
         $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
-        $("Добавление/изменение реестра").shouldHave(text("Добавление/изменение реестра"));
+        $(byText("Добавление/изменение реестра")).shouldHave(text("Добавление/изменение реестра"));
     }
 }
