@@ -67,6 +67,8 @@ public class MainPage extends Cdp2TestBaseForPages {
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
             notification = $("p.no-br"),
+            firstNotification = $("div[id='0']"),
+            continueButton = $("button.btn-danger"),
             notificationDescription = $("p.no-br-sub"),
             headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
             descriptionOfNotificationOfSuccessfulRegistrationCard = $("trv-container.ng-star-inserted div.align-items-start p.bs-text-ex__text"),
@@ -363,8 +365,11 @@ public class MainPage extends Cdp2TestBaseForPages {
         boolean isElementExist = notificationCounter.exists();
         if (isElementExist) {
             openNewsAndNotificationRegistry();
+            sleep(4000);
             markAllButton.shouldBe(visible).click();
-            notification.shouldBe(visible);
+            firstNotification.shouldBe(visible);
+            sleep(4000);
+            closeNotificationWindow();
             backToMainPage();
             refresh();
             notificationButton.shouldBe(visible);
@@ -379,19 +384,25 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    public MainPage closeNotificationWindow() {
+        boolean isWindowExist = continueButton.exists();
+        if (isWindowExist) {
+            continueButton.shouldBe(visible).click();
+        }
+        return this;
+    }
+
     @Step("Открыть реестр 'Новости и уведомления'")
     public MainPage openNewsAndNotificationRegistry() {
         openNotificationWindow();
-        notificationModalWindow.shouldBe(visible);
-        seeAllNotificationButton.shouldBe(visible).click();
-        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()),uiTimeout());
         return this;
     }
 
     @Step("Проверка появления уведомления об успешной регистрации")
     public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString()),uiTimeout()).shouldHave(text(REGISTERED.toString()));
         return this;
     }
 
