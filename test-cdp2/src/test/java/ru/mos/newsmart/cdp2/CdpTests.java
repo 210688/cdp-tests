@@ -2228,7 +2228,7 @@ public class CdpTests extends Cdp2TestBase {
         $(".cell-text-ellipsis.cell-check").click();
         $(byText("Избранное")).click();
         $(byText("Реестр для автотестов")).shouldHave(text("Реестр для автотестов"));
-        $(".cell-text-ellipsis.cell-check").click();
+        $$(".cell-text-ellipsis.cell-check").get(1).click();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
         $(byText("Реестр для автотестов")).click();
