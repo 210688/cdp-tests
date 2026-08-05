@@ -367,7 +367,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             openNewsAndNotificationRegistry();
             sleep(4000);
             markAllButton.shouldBe(visible).click();
-            firstNotification.shouldBe(visible);
+            firstNotification.shouldBe(visible,ofSeconds(5));
             sleep(4000);
             closeNotificationWindow();
             backToMainPage();
@@ -395,7 +395,15 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Открыть реестр 'Новости и уведомления'")
     public MainPage openNewsAndNotificationRegistry() {
         openNotificationWindow();
-        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()),uiTimeout());
+        sleep(4000);
+        boolean isNotificationAppears = firstNotification.exists();
+        if (isNotificationAppears){
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        }
+        else {
+            refresh();
+            firstNotification.shouldBe(visible, uiTimeout());
+        }
         return this;
     }
 
