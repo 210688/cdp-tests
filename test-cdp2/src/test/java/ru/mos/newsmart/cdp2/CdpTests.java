@@ -2230,12 +2230,16 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Реестр для автотестов")).shouldHave(text("Реестр для автотестов"));
         $$(".cell-text-ellipsis.cell-check").get(1).click();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
+        $(byText("Сбросить")).click();
         $(byText("Все реестры")).click();
-        $(byText("Реестр для автотестов")).click();
         $(byText("Реестр государственных услуг")).click();
         $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-
-
+        $(byText(" Реестры  ")).click();
+        $(byText(" Реестры  ")).shouldHave(text(" Реестры  "));
+        $(byText("filter_list")).click();
+        $(".formly-input-text__control").setValue("Заявления");
+        $(byText("Применить")).click();
+        $(byText("Заявления на выдачу Градостроительных планов земельных участков")).shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
 
     }
 }
