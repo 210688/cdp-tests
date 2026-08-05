@@ -2232,6 +2232,8 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
         $(byText("Реестр для автотестов")).click();
+        $(byText("Реестр государственных услуг")).click();
+        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
 
 
 
