@@ -2164,39 +2164,5 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheSelectAllButton()
                 .clickOnTheCheckboxReady()
                 .checkTheVisibilityOfAllColumnsInTheRegistryRegistryOfCalendarAndNetworkSchedules();
-        //$(byText("filter_list")).click();
-        //$(".formly-input-text__control").setValue("Реестр календарно-сетевых графиков");
-        //$(byText("Применить")).click();
-        //$(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
-        //$(byText("Реестр календарно-сетевых графиков")).click();
-        //$(byText("Реестр календарно-сетевых графиков")).shouldHave(text("Реестр календарно-сетевых графиков"));
-        //$(byText("Видимость столбцов")).click();
-        //$(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-        //$(byText("Выбрать все")).click();
-        //$$("label.ng-star-inserted .text").filter(Condition.text("№")).first().click();
-        //$$("label.ng-star-inserted .text").filter(Condition.text("Наименование")).first().click();
-        //$$("label.ng-star-inserted .text").filter(Condition.text("Порядковый номер КСГ")).first().click();
-        //$(byText("Готово")).click();
-        //$(".ag-header-cell-text[title='№']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Наименование ']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Порядковый номер КСГ']").shouldBe(Condition.visible);
-        //$(byText("Видимость столбцов")).click();
-        //$(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-        //$(byText("Выбрать все")).click();
-        //$(byText("Готово")).click();
-        //$(".ag-header-cell-text[title='№']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Наименование ']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Порядковый номер КСГ']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Организация']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Представитель организации']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Статус']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Дата создания']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Отрасль']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Наличие геометрии']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='ИД КСГ']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Версия КСГ']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='ИД набора']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Наименование набора']").shouldBe(Condition.visible);
-        //$(".ag-header-cell-text[title='Код набора']").shouldBe(Condition.visible);
     }
 }

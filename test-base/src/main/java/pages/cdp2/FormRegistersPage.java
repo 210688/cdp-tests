@@ -32,7 +32,7 @@ public class FormRegistersPage {
             clickOnTheSelectAllButton = $(byText("Выбрать все")),
             clickOnTheCheckboxReady = $(byText("Готово")),
             checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsNumber = $(".ag-header-cell-text[title='№']"),
-            checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsName = $(".ag-header-cell-text[title='Наименование']"),
+            checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsName = $(".ag-header-cell-text[title='Наименование ']"),
             checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsKsgSerialNumber = $(".ag-header-cell-text[title='Порядковый номер КСГ']"),
             checkThatTheColumnIsNumber = $(".ag-header-cell-text[title='№']"),
             checkThatTheColumnIsName = $(".ag-header-cell-text[title='Наименование ']"),
