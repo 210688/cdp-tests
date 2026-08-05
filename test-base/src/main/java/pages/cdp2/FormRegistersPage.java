@@ -30,7 +30,25 @@ public class FormRegistersPage {
             clickOnTheColumnVisibilityButton = $(byText("Видимость столбцов")),
             checkThatTheColumnVisibilityPopUpHasOpened = $(byText("Видимость столбцов")),
             clickOnTheSelectAllButton = $(byText("Выбрать все")),
-            clickOnTheCheckboxReady = $(byText("Готово"));
+            clickOnTheCheckboxReady = $(byText("Готово")),
+            checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsNumber = $(".ag-header-cell-text[title='№']"),
+            checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsName = $(".ag-header-cell-text[title='Наименование']"),
+            checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsKsgSerialNumber = $(".ag-header-cell-text[title='Порядковый номер КСГ']"),
+            checkThatTheColumnIsNumber = $(".ag-header-cell-text[title='№']"),
+            checkThatTheColumnIsName = $(".ag-header-cell-text[title='Наименование ']"),
+            checkThatTheColumnIsKsgSerialNumber = $(".ag-header-cell-text[title='Порядковый номер КСГ']"),
+            checkThatTheColumnIsKsgSerialOrganization = $(".ag-header-cell-text[title='Организация']"),
+            checkThatTheColumnIsKsgSerialRepresentativeOfTheOrganization = $(".ag-header-cell-text[title='Представитель организации']"),
+            checkThatTheColumnIsKsgSerialStatus = $(".ag-header-cell-text[title='Статус']"),
+            checkThatTheColumnIsKsgSerialDateOfCreation = $(".ag-header-cell-text[title='Дата создания']"),
+            checkThatTheColumnIsKsgSerialIndustry = $(".ag-header-cell-text[title='Отрасль']"),
+            checkThatTheColumnIsKsgSerialPresenceOfGeometry = $(".ag-header-cell-text[title='Наличие геометрии']"),
+            checkThatTheColumnIsKsgSerialIdKsg = $(".ag-header-cell-text[title='ИД КСГ']"),
+            checkThatTheColumnIsKsgSerialKsgVersion = $(".ag-header-cell-text[title='Версия КСГ']"),
+            checkThatTheColumnIsKsgSerialSetiD = $(".ag-header-cell-text[title='ИД набора']"),
+            checkThatTheColumnIsKsgSerialNameOfTheSet = $(".ag-header-cell-text[title='Наименование набора']"),
+            checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']");
+
     private final ElementsCollection
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
@@ -135,6 +153,33 @@ public class FormRegistersPage {
     @Step("Нажать на чек-бокс \"Готово\"")
     public FormRegistersPage clickOnTheCheckboxReady() {
         clickOnTheCheckboxReady.click();
+        return this;
+    }
+
+    @Step("Проверить видимость столбцов в реестре \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumns() {
+        checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsNumber.shouldBe(Condition.visible);
+        checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsName.shouldBe(Condition.visible);
+        checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumnsKsgSerialNumber.shouldBe(Condition.visible);
+        return this;
+    }
+
+    @Step("Проверить видимость всех столбцов в реестре \"Реестр календарно-сетевых графиков\"")
+    public FormRegistersPage checkTheVisibilityOfAllColumnsInTheRegistryRegistryOfCalendarAndNetworkSchedules() {
+        checkThatTheColumnIsNumber.shouldBe(Condition.visible);
+        checkThatTheColumnIsName.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialNumber.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialOrganization.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialRepresentativeOfTheOrganization.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialStatus.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialDateOfCreation.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialIndustry.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialPresenceOfGeometry.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialIdKsg.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialKsgVersion.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialSetiD.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialNameOfTheSet.shouldBe(Condition.visible);
+        checkThatTheColumnIsKsgSerialSetCode.shouldBe(Condition.visible);
         return this;
     }
 }
