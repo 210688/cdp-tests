@@ -943,15 +943,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32710")
-    @Disabled
-    @Comment(description = "Реестр уведомлений не загружается удаленно")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
