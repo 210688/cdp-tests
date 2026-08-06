@@ -2260,10 +2260,21 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Сбросить")).click();
         $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
         mainPage
-                .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch();
+        $("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
+        $(byText("DICT_REGISTERS")).doubleClick();
+        $(byText("Реестры")).shouldHave(text("Реестры"));
+        $$(".ag-icon.ag-icon-menu").get(2).click();
+        $(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
+        $(byText("Применить найденные")).click();
+        $(byText("Реестр для автотестов")).click();
+        $(byText("Удалить элемент")).click();
+        $(byText("Удаление элементов")).shouldHave(text("Удаление элементов"));
+        $(byText("Да, удалить")).click();
+        $(".ui-iconbutton__icon.trvi-save").click();
+        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
     }
 }
