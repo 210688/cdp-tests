@@ -21,6 +21,7 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2192,7 +2193,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorSearch();
         $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
         $("span.navigator__search_results__item__name").shouldHave(text("Добавление/изменение реестра"));
-        $(byText("Добавление/изменение реестра")).doubleClick();
+        $(byText("Добавление/изменение реестра")).shouldBe(visible, defaultTimeout()).doubleClick();
         $(".bs-text-ex__h3.ng-star-inserted").shouldHave(text("Добавление/изменение реестра"));
         $("input[placeholder='Введите наименование реестра']").setValue("Реестр для автотестов");
         $("input[placeholder='Введите идентификатор']").setValue("777");
