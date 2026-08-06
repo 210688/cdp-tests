@@ -2257,6 +2257,13 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("админ")).click();
         $(byText("Применить")).click();
         $(byText("админ")).shouldHave(text("админ"));
-
+        $(byText("Сбросить")).click();
+        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch();
     }
 }
