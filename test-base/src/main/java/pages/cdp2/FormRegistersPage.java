@@ -80,7 +80,7 @@ public class FormRegistersPage {
     }
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
-        clickOnTheFilterButton.click();
+        clickOnTheFilterButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
