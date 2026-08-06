@@ -403,14 +403,14 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Проверка появления уведомления об успешной регистрации")
     public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString()),uiTimeout()).shouldHave(text(REGISTERED.toString()));
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString()),uiTimeout()).shouldHave(text(REGISTERED.toString()));
         return this;
     }
 
     @Step("Открыть уведомление об успешной регистрации")
     public MainPage openNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
         headerOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(HEADER_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
         return this;
     }
