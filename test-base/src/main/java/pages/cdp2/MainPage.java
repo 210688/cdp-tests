@@ -68,6 +68,7 @@ public class MainPage extends Cdp2TestBaseForPages {
             markAllButton = $(byText("Отметить все")),
             notification = $("p.no-br"),
             firstNotification = $("div[id='0']"),
+            firstNotificationText = $("div[id='0'] p.bs-text-ex__text"),
             continueButton = $("button.btn-danger"),
             notificationDescription = $("p.no-br-sub"),
             headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
@@ -365,10 +366,8 @@ public class MainPage extends Cdp2TestBaseForPages {
         boolean isElementExist = notificationCounter.exists();
         if (isElementExist) {
             openNewsAndNotificationRegistry();
-            sleep(4000);
             markAllButton.shouldBe(visible).click();
             firstNotification.shouldBe(visible,ofSeconds(5));
-            sleep(4000);
             closeNotificationWindow();
             backToMainPage();
             refresh();
@@ -395,7 +394,7 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Открыть реестр 'Новости и уведомления'")
     public MainPage openNewsAndNotificationRegistry() {
         openNotificationWindow();
-        refresh();
+        newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
         firstNotification.should(exist,ofSeconds(100)).shouldBe(visible, ofSeconds(10));
         return this;
     }
@@ -410,7 +409,8 @@ public class MainPage extends Cdp2TestBaseForPages {
     @Step("Открыть уведомление об успешной регистрации")
     public MainPage openNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        firstNotification.shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        firstNotificationText.click();
         headerOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(HEADER_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
         return this;
     }
