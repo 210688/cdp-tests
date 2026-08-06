@@ -2243,5 +2243,13 @@ public class CdpTests extends Cdp2TestBase {
         $(".formly-input-text__control").setValue("абгд");
         $(byText("Применить")).click();
         $(".ag-center-cols-container").shouldNot(text("абгд"));
+        $(byText("Сбросить")).click();
+        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        $(byText("Выберите обладателя информации")).click();
+        $(".selector-parameters__search.ng-pristine").setValue("Комитет по архитектуре и градостроительству города Москвы");
+        $(".cell-check.checked").click();
+        $(byText("Применить")).click();
+        $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+
     }
 }
