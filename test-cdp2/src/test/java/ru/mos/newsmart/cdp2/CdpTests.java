@@ -21,7 +21,6 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2220,9 +2219,9 @@ public class CdpTests extends Cdp2TestBase {
         formRegistersPage
                 .openFormRegistersPage()
                 .clickOnTheFilterButton();
-        $(".formly-input-text__control").setValue("Реестр для автотестов").shouldBe(visible, defaultTimeout());
+        $(".formly-input-text__control").setValue("Реестр для автотестов").shouldBe(visible);
         $(byText("Применить")).click();
-        $(byText("Реестр для автотестов")).shouldHave(text("Реестр для автотестов"));
+        $(byText("span.hyperlinkText:contains('Реестр для автотестов')")).shouldHave(text("Реестр для автотестов"));
         $(byText("Избранное")).click();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
