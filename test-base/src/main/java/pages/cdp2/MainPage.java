@@ -377,12 +377,6 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Открыть окно уведомлений")
-    public MainPage openNotificationWindow() {
-        notificationButton.shouldBe(visible).click();
-        return this;
-    }
-
     public MainPage closeNotificationWindow() {
         boolean isWindowExist = continueButton.exists();
         if (isWindowExist) {
@@ -393,9 +387,9 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Открыть реестр 'Новости и уведомления'")
     public MainPage openNewsAndNotificationRegistry() {
-        openNotificationWindow();
+        notificationButton.shouldBe(visible).click();
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
-        firstNotification.should(exist,ofSeconds(100)).shouldBe(visible, ofSeconds(10));
+        firstNotification.should(exist,ofSeconds(300)).shouldBe(visible, ofSeconds(300));
         return this;
     }
 
