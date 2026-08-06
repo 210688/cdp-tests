@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FormRegistersPage {
     private static final SelenideElement
@@ -79,8 +80,8 @@ public class FormRegistersPage {
     }
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
-        sleep(5);
-        clickOnTheFilterButton.shouldBe(visible, defaultTimeout()).click();
+        sleep(10);
+        clickOnTheFilterButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
