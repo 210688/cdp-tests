@@ -389,6 +389,7 @@ public class MainPage extends Cdp2TestBaseForPages {
     public MainPage openNewsAndNotificationRegistry() {
         notificationButton.shouldBe(visible).click();
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        sleep(4000000);
         firstNotification.should(exist,ofSeconds(300)).shouldBe(visible, ofSeconds(300));
         return this;
     }
