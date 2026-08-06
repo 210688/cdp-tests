@@ -2234,12 +2234,14 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Все реестры")).click();
         $(byText("Реестр государственных услуг")).click();
         $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        $(byText(" Реестры  ")).click();
-        $(byText(" Реестры  ")).shouldHave(text(" Реестры  "));
+        $(".bs-text-ex__link.ng-star-inserted").click();
+        $(byText("Реестры")).shouldHave(text(" Реестры  "));
         $(byText("filter_list")).click();
         $(".formly-input-text__control").setValue("Заявления");
         $(byText("Применить")).click();
         $(byText("Заявления на выдачу Градостроительных планов земельных участков")).shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
-
+        $(".formly-input-text__control").setValue("абгд");
+        $(byText("Применить")).click();
+        $(".ag-center-cols-container").shouldNot(text("абгд"));
     }
 }
