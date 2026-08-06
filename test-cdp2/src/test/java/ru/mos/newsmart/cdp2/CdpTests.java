@@ -1,5 +1,6 @@
 package ru.mos.newsmart.cdp2;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
@@ -2221,7 +2222,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheFilterButton();
         $(".formly-input-text__control").setValue("Реестр для автотестов");
         $(byText("Применить")).click();
-        $(".cellDiv.cell-text-ellipsis.hyperlinkCell").shouldHave(text("Реестр для автотестов"));
+        $(".cellDiv.cell-text-ellipsis.hyperlinkCell").shouldHave(text("Реестр для автотестов")).should(Condition.exist);
         $(byText("Избранное")).click();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
