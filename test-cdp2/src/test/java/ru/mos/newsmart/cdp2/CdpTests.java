@@ -2223,7 +2223,7 @@ public class CdpTests extends Cdp2TestBase {
         sleep(10);
         $(byText("Применить")).click();
         sleep(10);
-        $(".cellDiv.cell-text-ellipsis.hyperlinkCell").shouldBe(visible);
+        $$(".cellDiv.cell-text-ellipsis.hyperlinkCell").get(0).shouldBe(visible);
         $(byText("Избранное")).click();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
