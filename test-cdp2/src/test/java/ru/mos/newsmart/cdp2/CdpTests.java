@@ -2194,7 +2194,7 @@ public class CdpTests extends Cdp2TestBase {
         $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
         $(byText("Добавление/изменение реестра")).shouldHave(text("Добавление/изменение реестра"), defaultTimeout());
         $(byText("Добавление/изменение реестра")).doubleClick();
-        $(byText("Добавление/изменение реестра")).shouldHave(text("Добавление/изменение реестра"));
+        $(".bs-text-ex__h3.ng-star-inserted").shouldHave(text("Добавление/изменение реестра"));
         $("input[placeholder='Введите наименование реестра']").setValue("Реестр для автотестов");
         $("input[placeholder='Введите идентификатор']").setValue("777");
         $(byText("Выберите обладателя информации")).click();
