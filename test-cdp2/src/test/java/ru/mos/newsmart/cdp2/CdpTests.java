@@ -2247,9 +2247,16 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
         $(byText("Выберите обладателя информации")).click();
         $(".selector-parameters__search.ng-pristine").setValue("Комитет по архитектуре и градостроительству города Москвы");
-        $(".cell-check.checked").click();
+        $(byText("Выбрать найденные")).click();
         $(byText("Применить")).click();
         $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        $(byText("Сбросить")).click();
+        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        $(byText("Выберите ответственного ДИТ")).click();
+        $(".selector-parameters__search.ng-pristine").setValue("админ");
+        $(byText("админ")).click();
+        $(byText("Применить")).click();
+        $(byText("админ")).shouldHave(text("админ"));
 
     }
 }
