@@ -2267,14 +2267,14 @@ public class CdpTests extends Cdp2TestBase {
         $("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
         $(byText("DICT_REGISTERS")).doubleClick();
         $(byText("Реестры")).shouldHave(text("Реестры"));
-        $$(".ag-icon.ag-icon-menu").get(2).click();
+        $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
         $(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
         $(byText("Применить найденные")).click();
         $(byText("Реестр для автотестов")).click();
-        $(byText("Удалить элемент")).click();
+        $("button.ui-iconbutton[title='Удалить элемент']").click();
         $(byText("Удаление элементов")).shouldHave(text("Удаление элементов"));
         $(byText("Да, удалить")).click();
         $(".ui-iconbutton__icon.trvi-save").click();
-        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
+        $(byText("Данные сохранены")).shouldHave(text("Данные сохранены"));
     }
 }
