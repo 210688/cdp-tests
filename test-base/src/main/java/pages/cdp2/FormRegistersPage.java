@@ -8,8 +8,7 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
@@ -80,6 +79,7 @@ public class FormRegistersPage {
     }
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
+        sleep(5);
         clickOnTheFilterButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
