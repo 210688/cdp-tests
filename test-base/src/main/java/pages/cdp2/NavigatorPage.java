@@ -11,6 +11,7 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
+import static com.codeborne.selenide.ClickOptions.usingDefaultMethod;
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -65,7 +66,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             refreshOfDictButton = $("div.edit__top span.trvi-refresh"),
             refreshOfRootFolderButton = $("button.trvi-refresh"),
             refreshOfRolesAndUsersSectionButton = $("div.left-panel span.trvi-refresh"),
-            headerHoverOfIDColumn = $("span[title='1']"),
+            headerHoverOfIDColumn = $("span[title='2']"),
             headerHoverOf2Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("2")),
             headerHoverOf4Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("4")),
             headerHoverOf5Column = $$("bsc-ui-header-group-cell.ag-header-cell-sortable").findBy(text("5")),
@@ -513,7 +514,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         headerHoverOfIDColumn.shouldBe(visible).hover().click();
         sortByIdentifierButton.click();
         fieldOfAllElementsInFiltrationWindowOfColumn.shouldBe(visible);
-        thirdElementInFiltrationWindowOfColumn.shouldBe(visible);
+        thirdElementInFiltrationWindowOfColumn.shouldBe(visible, uiTimeout());
         secondElementInFiltrationWindowOfColumn.shouldNotBe(visible);
         emptySpace.click();
         return this;
@@ -549,7 +550,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Перенос атрибута {attr} в поле 'Области'")
     public NavigatorPage dragAttributeToAreaField(SelenideElement attr, String valueInArea) {
-        attr.doubleClick();
+        attr.doubleClick(usingDefaultMethod());
         areaFieldToDropInColumns.shouldHave(text(valueInArea));
         return this;
     }
