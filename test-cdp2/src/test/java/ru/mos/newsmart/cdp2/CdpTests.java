@@ -2205,7 +2205,7 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Дрон, персиковый фон")).click();
         $(".no-height.ng-valid").click();
         $(".btn.btn-type-main").click();
-        $(byText("Добавить/убрать доступ")).shouldBe(visible);
+        $$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible);
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
