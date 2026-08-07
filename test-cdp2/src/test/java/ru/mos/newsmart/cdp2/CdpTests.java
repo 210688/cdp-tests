@@ -2197,7 +2197,10 @@ public class CdpTests extends Cdp2TestBase {
                 .enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField()
                 .enterTheIdentifierNameInTheEnterIdentifierField()
                 .clickOnTheDropDownListSelectTheOwnerOfTheInformation()
-                .selectFromTheDropDownListGlavarchivOfMoscow();
+                .selectFromTheDropDownListGlavarchivOfMoscow()
+                .clickOnTheDropDownListSelectResponsiblePerson()
+                .selectAdminFromTheDropDownList()
+                .clickOnTheDropDownListSelectStatus();
         //$("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
         //$("span.navigator__search_results__item__name").shouldHave(text("Добавление/изменение реестра"));
         //$(byText("Добавление/изменение реестра")).doubleClick();
@@ -2206,9 +2209,9 @@ public class CdpTests extends Cdp2TestBase {
         //$("input[placeholder='Введите идентификатор']").setValue("777");
         //$(byText("Выберите обладателя информации")).click();
         //$(byText("Главархив Москвы")).click();
-        $(byText("Выберите ответственного")).click();
-        $(byText("админ")).click();
-        $(byText("Выберите статус")).click();
+        //$(byText("Выберите ответственного")).click();
+        //$(byText("админ")).click();
+        //$(byText("Выберите статус")).click();
         $(byText("Активен")).click();
         $(byText("Выберите иконку")).click();
         $(byText("Дрон, персиковый фон")).click();

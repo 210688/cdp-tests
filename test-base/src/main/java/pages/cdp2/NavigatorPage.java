@@ -249,7 +249,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField = $("input[placeholder='Введите наименование реестра']"),
             enterTheIdentifierNameInTheEnterIdentifierField = $("input[placeholder='Введите идентификатор']"),
             clickOnTheDropDownListSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
-            selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы"));
+            selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы")),
+            clickOnTheDropDownListSelectResponsiblePerson = $(byText("Выберите ответственного")),
+            selectAdminFromTheDropDownList = $(byText("админ")),
+            clickOnTheDropDownListSelectStatus = $(byText("Выберите статус"));
+
 
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
@@ -1683,6 +1687,24 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Выбрать из выпадающего списка 'Главархив Москвы'")
     public NavigatorPage selectFromTheDropDownListGlavarchivOfMoscow() {
         selectFromTheDropDownListGlavarchivOfMoscow.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите ответственного'")
+    public NavigatorPage clickOnTheDropDownListSelectResponsiblePerson() {
+        clickOnTheDropDownListSelectResponsiblePerson.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'админ'")
+    public NavigatorPage selectAdminFromTheDropDownList() {
+        selectAdminFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите статус'")
+    public NavigatorPage clickOnTheDropDownListSelectStatus() {
+        clickOnTheDropDownListSelectStatus.click();
         return this;
     }
 }
