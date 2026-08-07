@@ -22,18 +22,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static api.steps.constructorForm2.filestorage.FileDeleteDsl.deleteFile;
+import static api.steps.constructorForm2.filestorage.FileGetDsl.getFile;
 import static api.steps.constructorForm2.filestorage.FileGetDsl.getFileAsBase64;
 import static api.steps.constructorForm2.filestorage.FileStorageAssertions.*;
+import static api.steps.constructorForm2.filestorage.FileStorageErrorAssertions.*;
+import static api.steps.constructorForm2.filestorage.FileStorageResponseAssertions.assertThat;
 import static api.steps.constructorForm2.filestorage.FileStorageSettingsDsl.getDefaultStorageType;
 import static api.steps.constructorForm2.filestorage.FileUploadDsl.uploadFile;
 import static api.steps.constructorForm2.filestorage.FileUploadResultAssertions.assertThat;
-import static api.steps.constructorForm2.filestorage.FilestorageErrorAssertions.*;
-import static api.steps.constructorForm2.filestorage.FilestorageResponseAssertions.assertThat;
 import static io.qameta.allure.Allure.addAttachment;
 import static io.qameta.allure.Allure.step;
 import static java.util.UUID.randomUUID;
-import static steps.ConstructorFormSteps.getFileFromStorage;
-import static steps.ConstructorFormSteps.removeFileFromStorage;
 import static utils.TestFileFactory.pdf;
 import static utils.TestFileFactory.txt;
 import static utils.constructorFormUtils.TestFileFactory.fileMb;
@@ -64,7 +64,10 @@ public class FileStorageUploadTests {
     private void removeUploadedFileSafely(String fileId) {
         try {
             step("Удалить загруженный файл: " + fileId, () -> {
-                removeFileFromStorage(fileId);
+                deleteFile()
+                        .withFileId(fileId)
+                        .expectStatus(200)
+                        .execute();
             });
         } catch (Exception e) {
             log.warn("Failed to remove uploaded file with id {}", fileId, e);
@@ -227,7 +230,10 @@ public class FileStorageUploadTests {
 
         String fileId = uploadResponse.getFileId();
 
-        Response downloadResponse = getFileFromStorage(fileId);
+        Response downloadResponse = getFile()
+                .withFileId(fileId)
+                .expectStatus(200)
+                .execute();
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
         downloadManager.downloadAndValidate(downloadResponse, ".jpg");
@@ -256,7 +262,10 @@ public class FileStorageUploadTests {
         String fileId = uploadResponse.getFileId();
         markFileForCleanup(fileId);
 
-        Response downloadResponse = getFileFromStorage(fileId);
+        Response downloadResponse = getFile()
+                .withFileId(fileId)
+                .expectStatus(200)
+                .execute();
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
         downloadManager.downloadAndValidate(downloadResponse, ".pdf");
@@ -337,9 +346,12 @@ public class FileStorageUploadTests {
     void returnNotFoundWhenFileDoesNotExist() {
         String fileId = UUID.randomUUID().toString();
 
-        Response response = getFileFromStorage(fileId);
+        Response downloadResponse = getFile()
+                .withFileId(fileId)
+                .expectStatus(200)
+                .execute();
 
-        assertThat(response)
+        assertThat(downloadResponse)
                 .fileNotFound()
                 .assertAll();
     }
@@ -397,7 +409,10 @@ public class FileStorageUploadTests {
 
         markFileForCleanup(uploadResponse.getFileId());
 
-        Response response = getFileFromStorage(uploadResponse.getFileId());
+        Response response = getFile()
+                .withFileId(uploadResponse.getFileId())
+                .expectStatus(200)
+                .execute();
 
         assertThat(response)
                 .hasStatusCode(200)
@@ -423,7 +438,10 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        Response response = removeFileFromStorage(uploadResult.getFileId());
+        Response response = deleteFile()
+                .withFileId(uploadResult.getFileId())
+                .expectStatus(200)
+                .execute();
 
         assertThat(response)
                 .deleted()
@@ -446,17 +464,19 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .execute();
 
-        Response deleteResponse = removeFileFromStorage(uploadResult.getFileId());
+        Response response = deleteFile()
+                .withFileId(uploadResult.getFileId())
+                .expectStatus(200)
+                .execute();
 
-        assertThat(deleteResponse)
+        assertThat(response)
                 .deleted()
                 .assertAll();
 
-        Response getResponse = getFileFromStorage(uploadResult.getFileId());
-
-        assertThat(getResponse)
-                .fileNotFound()
-                .assertAll();
+        Response getResponse = getFile()
+                .withFileId(uploadResult.getFileId())
+                .expectStatus(404)
+                .execute();
     }
 
     @Test
@@ -540,7 +560,10 @@ public class FileStorageUploadTests {
                 .expectStatus(200)
                 .executeUpdate();
 
-        Response downloadResponse = getFileFromStorage(fileId);
+        Response downloadResponse = getFile()
+                .withFileId(fileId)
+                .expectStatus(200)
+                .execute();
 
         FileDownloadManager downloadManager = new FileDownloadManager(dir);
         Path downloadedFile = downloadManager.downloadAndValidate(downloadResponse, ".txt");

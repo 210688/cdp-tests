@@ -28,10 +28,10 @@ import java.util.List;
 import static api.steps.constructorForm2.PivotCellFileSteps.addFileToDictionaryCell;
 import static api.steps.constructorForm2.PivotInstanceSteps.getPivotInstanceId;
 import static api.steps.constructorForm2.dictionary.DictionarySteps.addElement;
+import static api.steps.constructorForm2.filestorage.FileGetDsl.getFile;
 import static api.steps.constructorForm2.filestorage.FileUploadResultAssertions.assertThat;
 import static helpers.constructorForm.ModelHelper.DEFAULT_ATTRIBUTES;
 import static helpers.constructorForm.ObjectType.DICTIONARY;
-import static steps.ConstructorFormSteps.getFileFromStorage;
 import static steps.FileStorageValidator.loadFileInDictionaryCell;
 import static utils.TestFileFactory.txt;
 import static utils.TestFileFactory.xml;
@@ -177,9 +177,10 @@ public class DownloadLoadFilesFromDictionaryTests {
                 .hasUploadedFile(".*\\.txt")
                 .assertAll();
 
-        Response downloadResponse = getFileFromStorage(
-                uploadResponse.getFileId()
-        );
+        Response downloadResponse = getFile()
+                .withFileId(uploadResponse.getFileId())
+                .expectStatus(200)
+                .execute();
 
         new FileDownloadManager(dir)
                 .downloadAndValidate(downloadResponse, ".txt");

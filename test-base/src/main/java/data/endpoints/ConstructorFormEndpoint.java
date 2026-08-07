@@ -616,6 +616,39 @@ public enum ConstructorFormEndpoint {
                     PRODCDPV2, "filestorage/api/File/GetDefaultStorageType"
             ),
             "Получить файл из хранилища по умолчанию."
+    ),
+
+    CREATE_TUS_UPLOAD(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/tus",
+                    PRODCDPV2, "filestorage/tus"
+            ),
+            "Создать TUS-загрузку."
+    ),
+
+    ADD_FILE_WITH_TUS_WITH_DEFAULT_STORAGE_TYPE(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/AddFileWithTusWithDefaultStorageType",
+                    PRODCDPV2, "filestorage/api/File/AddFileWithTusWithDefaultStorageType"
+            ),
+            "Добавить TUS-файл в файловое хранилище по умолчанию."
+    ),
+
+    GET_UPLOAD_STATUS(
+            Map.of(
+                    STAGE, "app/cdpmain/navigator/#/home",
+                    PREPROD, "app/cdpmain/navigator/#/home",
+                    PROD, "app/cdpmain/navigator/#/home",
+                    PREPRODCDPV2, "filestorage/api/File/GetUploadStatus?fileGuid=%s",
+                    PRODCDPV2, "filestorage/api/File/GetUploadStatus?fileGuid=%s"
+            ),
+            "Получить статус TUS-загрузки."
     );
 
 

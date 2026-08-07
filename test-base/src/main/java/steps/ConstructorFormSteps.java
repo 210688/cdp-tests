@@ -362,26 +362,6 @@ public class ConstructorFormSteps {
         });
     }
 
-    public static Response getFileFromStorage(String fileId) {
-        return step("Получить файл из хранилища", () ->
-                givenAs()
-                        .get(GET_FILES_STORAGE_ENDPOINT.getUrlWithParams(fileId))
-                        .then()
-                        .extract()
-                        .response()
-        );
-    }
-
-    public static Response removeFileFromStorage(String fileId) {
-        return step("Удалить файл в хранилище", () ->
-                givenAs()
-                        .delete(DELETE_FILE_FROM_FILESTORE.getUrlWithParams(fileId))
-                        .then()
-                        .extract()
-                        .response()
-        );
-    }
-
     public static void removeFileInStoragee(int expectedHttpStatusCode) {
         step("Удалить созданный файл в хранилище", () -> {
             String url = "filestorage/tus";

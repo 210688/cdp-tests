@@ -4,21 +4,21 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.assertj.core.api.SoftAssertions;
 
-public class FilestorageResponseAssertions {
+public class FileStorageResponseAssertions {
 
     private final Response response;
     private final SoftAssertions softly = new SoftAssertions();
 
-    private FilestorageResponseAssertions(Response response) {
+    private FileStorageResponseAssertions(Response response) {
         this.response = response;
     }
 
-    public static FilestorageResponseAssertions assertThat(Response response) {
-        return new FilestorageResponseAssertions(response);
+    public static FileStorageResponseAssertions assertThat(Response response) {
+        return new FileStorageResponseAssertions(response);
     }
 
     @Step("Проверить, что файл найден")
-    public FilestorageResponseAssertions fileExists(String fileId) {
+    public FileStorageResponseAssertions fileExists(String fileId) {
 
         softly.assertThat(response.statusCode())
                 .as("Код ответа")
@@ -32,7 +32,7 @@ public class FilestorageResponseAssertions {
     }
 
     @Step("Проверить, что файл не найден")
-    public FilestorageResponseAssertions fileNotFound() {
+    public FileStorageResponseAssertions fileNotFound() {
 
         softly.assertThat(response.statusCode())
                 .as("Код ответа")
@@ -46,7 +46,7 @@ public class FilestorageResponseAssertions {
     }
 
     @Step("Проверить успешное удаление файла")
-    public FilestorageResponseAssertions deleted() {
+    public FileStorageResponseAssertions deleted() {
 
         softly.assertThat(response.statusCode())
                 .as("Код ответа удаления")
@@ -56,7 +56,7 @@ public class FilestorageResponseAssertions {
     }
 
     @Step("Проверить скачанный файл")
-    public FilestorageResponseAssertions downloadedFile(
+    public FileStorageResponseAssertions downloadedFile(
             String expectedContentType,
             String expectedFileName,
             String expectedBody
@@ -69,7 +69,7 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-    public FilestorageResponseAssertions hasContentType(String expectedContentType) {
+    public FileStorageResponseAssertions hasContentType(String expectedContentType) {
 
         softly.assertThat(response.contentType())
                 .as("content-type")
@@ -78,7 +78,7 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-    public FilestorageResponseAssertions hasContentDispositionFileName(String expectedFileName) {
+    public FileStorageResponseAssertions hasContentDispositionFileName(String expectedFileName) {
 
         softly.assertThat(response.header("content-disposition"))
                 .as("content-disposition")
@@ -88,7 +88,7 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-    public FilestorageResponseAssertions hasBody(String expectedBody) {
+    public FileStorageResponseAssertions hasBody(String expectedBody) {
 
         softly.assertThat(response.asString())
                 .as("body")
@@ -97,7 +97,7 @@ public class FilestorageResponseAssertions {
         return this;
     }
 
-    public FilestorageResponseAssertions hasStatusCode(int expectedStatusCode) {
+    public FileStorageResponseAssertions hasStatusCode(int expectedStatusCode) {
 
         softly.assertThat(response.statusCode())
                 .as("status code")
