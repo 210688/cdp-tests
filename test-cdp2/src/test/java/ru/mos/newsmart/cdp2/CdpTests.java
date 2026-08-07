@@ -2266,7 +2266,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openNavigatorSearch();
         $("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
         $(byText("DICT_REGISTERS")).doubleClick();
-        $(byText("Реестры")).shouldHave(text("Реестры"));
+        $("div.editable label[title='Реестры']").shouldHave(text("Реестры"));
         $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
         $(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
         $(byText("Применить найденные")).click();
