@@ -2200,7 +2200,13 @@ public class CdpTests extends Cdp2TestBase {
                 .selectFromTheDropDownListGlavarchivOfMoscow()
                 .clickOnTheDropDownListSelectResponsiblePerson()
                 .selectAdminFromTheDropDownList()
-                .clickOnTheDropDownListSelectStatus();
+                .clickOnTheDropDownListSelectStatus()
+                .selectActiveFromTheDropDownList()
+                .clickOnTheSelectIconDropDownList()
+                .selectDronePeachBackgroundFromTheDropDownList()
+                .clickTheCheckboxTheRegistryIsSystem()
+                .clickOnTheAddEditButton()
+                .checkTheDisplayOfTheAddRemoveAccessButton();
         //$("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
         //$("span.navigator__search_results__item__name").shouldHave(text("Добавление/изменение реестра"));
         //$(byText("Добавление/изменение реестра")).doubleClick();
@@ -2212,12 +2218,12 @@ public class CdpTests extends Cdp2TestBase {
         //$(byText("Выберите ответственного")).click();
         //$(byText("админ")).click();
         //$(byText("Выберите статус")).click();
-        $(byText("Активен")).click();
-        $(byText("Выберите иконку")).click();
-        $(byText("Дрон, персиковый фон")).click();
-        $(".no-height.ng-valid").click();
-        $(".btn.btn-type-main").click();
-        $$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible);
+        //$(byText("Активен")).click();
+        //$(byText("Выберите иконку")).click();
+        //$(byText("Дрон, персиковый фон")).click();
+        //$(".no-height.ng-valid").click();
+        //$(".btn.btn-type-main").click();
+        //$$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible);
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()

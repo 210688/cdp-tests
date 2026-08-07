@@ -252,7 +252,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы")),
             clickOnTheDropDownListSelectResponsiblePerson = $(byText("Выберите ответственного")),
             selectAdminFromTheDropDownList = $(byText("админ")),
-            clickOnTheDropDownListSelectStatus = $(byText("Выберите статус"));
+            clickOnTheDropDownListSelectStatus = $(byText("Выберите статус")),
+            selectActiveFromTheDropDownList = $(byText("Активен")),
+            clickOnTheSelectIconDropDownList = $(byText("Выберите иконку")),
+            selectDronePeachBackgroundFromTheDropDownList = $(byText("Дрон, персиковый фон")),
+            clickTheCheckboxTheRegistryIsSystem = $(".no-height.ng-valid"),
+            clickOnTheAddEditButton = $(".btn.btn-type-main");
 
 
     private static final ElementsCollection
@@ -264,7 +269,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
             typeOfDataAttribute = $$("a[title='Строка']"),
             stackOfAddedElements = $$("div[title='Новый элемент']"),
-            closeTabButton = $$("button.tabs__item__cross");
+            closeTabButton = $$("button.tabs__item__cross"),
+            checkTheDisplayOfTheAddRemoveAccessButton = $$(".btn.btn-type-main.medium.no-width.no-height");
+
 
 
     static String valueOfDescriptionOfProcess;
@@ -1705,6 +1712,42 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Нажать на выпадающий список 'Выберите статус'")
     public NavigatorPage clickOnTheDropDownListSelectStatus() {
         clickOnTheDropDownListSelectStatus.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Активен'")
+    public NavigatorPage selectActiveFromTheDropDownList() {
+        selectActiveFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите иконку'")
+    public NavigatorPage clickOnTheSelectIconDropDownList() {
+        clickOnTheSelectIconDropDownList.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Дрон, персиковый фон'")
+    public NavigatorPage selectDronePeachBackgroundFromTheDropDownList() {
+        selectDronePeachBackgroundFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс 'Реестр является системным'")
+    public NavigatorPage clickTheCheckboxTheRegistryIsSystem() {
+        clickTheCheckboxTheRegistryIsSystem.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить'")
+    public NavigatorPage clickOnTheAddEditButton() {
+        clickOnTheAddEditButton.click();
+        return this;
+    }
+
+    @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
+    public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
+        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible);
         return this;
     }
 }
