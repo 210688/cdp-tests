@@ -244,7 +244,11 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             welcomeMessage = $("h1.home__title"),
             enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
             checkingTheDisplayOfTheFormAddingRegisterDirectory = $("span.navigator__search_results__item__name"),
-            clickOnTheAddModifyRegistryDirectory = $(byText("Добавление/изменение реестра"));
+            clickOnTheAddModifyRegistryDirectory = $(byText("Добавление/изменение реестра")),
+            makeSureThatTheAddModifyRegistryDirectoryIsOpen = $(".bs-text-ex__h3.ng-star-inserted"),
+            enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField = $("input[placeholder='Введите наименование реестра']"),
+            enterTheIdentifierNameInTheEnterIdentifierField = $("input[placeholder='Введите идентификатор']");
+
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
@@ -1647,6 +1651,24 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Нажать на справочник 'Добавление/изменение реестра'")
     public NavigatorPage clickOnTheAddModifyRegistryDirectory() {
         clickOnTheAddModifyRegistryDirectory.doubleClick();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник 'Добавление/изменение реестра'")
+    public NavigatorPage makeSureThatTheAddModifyRegistryDirectoryIsOpen() {
+        makeSureThatTheAddModifyRegistryDirectoryIsOpen.shouldHave(text("Добавление/изменение реестра"));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите наименование реестра' наименование реестра 'Реестр для автотестов'")
+    public NavigatorPage enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField() {
+        enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField.setValue("Реестр для автотестов");
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите идентификатор' наименование идентификатор '777'")
+    public NavigatorPage enterTheIdentifierNameInTheEnterIdentifierField() {
+        enterTheIdentifierNameInTheEnterIdentifierField.setValue("777");
         return this;
     }
 }
