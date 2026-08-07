@@ -2225,13 +2225,13 @@ public class CdpTests extends Cdp2TestBase {
         sleep(10);
         $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldBe(visible);
         $(byText("Избранное")).click();
-        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
+        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
         $(".cell-text-ellipsis.cell-check").click();
         $(byText("Избранное")).click();
         $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldBe(be(visible));
         $$(".cell-text-ellipsis.cell-check").get(1).click();
-        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
+        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"));
         $(byText("Сбросить")).click();
         $(byText("Все реестры")).click();
         $(byText("Реестр государственных услуг")).click();
