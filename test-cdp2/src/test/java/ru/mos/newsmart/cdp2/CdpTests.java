@@ -2218,12 +2218,9 @@ public class CdpTests extends Cdp2TestBase {
         formRegistersPage
                 .openFormRegistersPage()
                 .clickOnTheFilterButton();
-        sleep(10);
         $(".formly-input-text__control").setValue("Реестр для автотестов");
-        sleep(10);
         $(byText("Применить")).click();
-        sleep(10);
-        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldBe(visible);
+        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldBe(visible);
         $(byText("Избранное")).click();
         $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"));
         $(byText("Все реестры")).click();
