@@ -2223,7 +2223,7 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Применить")).click();
         $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
         $(byText("Избранное")).click();
-        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"));
+        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
         $(byText("Все реестры")).click();
         $(".cell-text-ellipsis.cell-check").click();
         $(byText("Избранное")).shouldBe(visible, defaultTimeout()).click();
