@@ -2195,15 +2195,17 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheAddModifyRegistryDirectory()
                 .makeSureThatTheAddModifyRegistryDirectoryIsOpen()
                 .enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField()
-                .enterTheIdentifierNameInTheEnterIdentifierField();
+                .enterTheIdentifierNameInTheEnterIdentifierField()
+                .clickOnTheDropDownListSelectTheOwnerOfTheInformation()
+                .selectFromTheDropDownListGlavarchivOfMoscow();
         //$("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
         //$("span.navigator__search_results__item__name").shouldHave(text("Добавление/изменение реестра"));
         //$(byText("Добавление/изменение реестра")).doubleClick();
         //$(".bs-text-ex__h3.ng-star-inserted").shouldHave(text("Добавление/изменение реестра"));
         //$("input[placeholder='Введите наименование реестра']").setValue("Реестр для автотестов");
         //$("input[placeholder='Введите идентификатор']").setValue("777");
-        $(byText("Выберите обладателя информации")).click();
-        $(byText("Главархив Москвы")).click();
+        //$(byText("Выберите обладателя информации")).click();
+        //$(byText("Главархив Москвы")).click();
         $(byText("Выберите ответственного")).click();
         $(byText("админ")).click();
         $(byText("Выберите статус")).click();

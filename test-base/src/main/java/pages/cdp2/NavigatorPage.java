@@ -247,7 +247,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             clickOnTheAddModifyRegistryDirectory = $(byText("Добавление/изменение реестра")),
             makeSureThatTheAddModifyRegistryDirectoryIsOpen = $(".bs-text-ex__h3.ng-star-inserted"),
             enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField = $("input[placeholder='Введите наименование реестра']"),
-            enterTheIdentifierNameInTheEnterIdentifierField = $("input[placeholder='Введите идентификатор']");
+            enterTheIdentifierNameInTheEnterIdentifierField = $("input[placeholder='Введите идентификатор']"),
+            clickOnTheDropDownListSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
+            selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы"));
 
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
@@ -1669,6 +1671,18 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Ввести в поле 'Введите идентификатор' наименование идентификатор '777'")
     public NavigatorPage enterTheIdentifierNameInTheEnterIdentifierField() {
         enterTheIdentifierNameInTheEnterIdentifierField.setValue("777");
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите обладателя информации'")
+    public NavigatorPage clickOnTheDropDownListSelectTheOwnerOfTheInformation() {
+        clickOnTheDropDownListSelectTheOwnerOfTheInformation.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Главархив Москвы'")
+    public NavigatorPage selectFromTheDropDownListGlavarchivOfMoscow() {
+        selectFromTheDropDownListGlavarchivOfMoscow.click();
         return this;
     }
 }
