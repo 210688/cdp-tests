@@ -241,7 +241,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             loadingIndicatorInLinesTab = $("div.dictElementsContainer div.loading-indicator"),
             loadingIndicatorInRootFolder = $("div.navigator__main__content div.loading-indicator"),
             cancelButton = $x("//button[contains(text(), 'Отмена')]"),
-            welcomeMessage = $("h1.home__title");
+            welcomeMessage = $("h1.home__title"),
+            enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
+            checkingTheDisplayOfTheFormAddingRegisterDirectory = $("span.navigator__search_results__item__name"),
+            clickOnTheAddModifyRegistryDirectory = $(byText("Добавление/изменение реестра"));
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
@@ -1629,5 +1632,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return isDisplayed && Boolean.TRUE.equals(result);
     }
 
+    @Step("Ввести в поле 'Найти объекты' название справочника 'FORM_ADDIDNG_REGISTER'")
+    public NavigatorPage enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField() {
+        enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField.setValue("FORM_ADDIDNG_REGISTER");
+        return this;
+    }
 
+    @Step("Проверка отображения справочника 'FORM_ADDIDNG_REGISTER'")
+    public NavigatorPage checkingTheDisplayOfTheFormAddingRegisterDirectory() {
+        checkingTheDisplayOfTheFormAddingRegisterDirectory.shouldHave(text("Добавление/изменение реестра"));
+        return this;
+    }
+
+    @Step("Нажать на справочник 'Добавление/изменение реестра'")
+    public NavigatorPage clickOnTheAddModifyRegistryDirectory() {
+        clickOnTheAddModifyRegistryDirectory.doubleClick();
+        return this;
+    }
 }
