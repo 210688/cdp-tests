@@ -47,15 +47,15 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialKsgVersion = $(".ag-header-cell-text[title='Версия КСГ']"),
             checkThatTheColumnIsKsgSerialSetiD = $(".ag-header-cell-text[title='ИД набора']"),
             checkThatTheColumnIsKsgSerialNameOfTheSet = $(".ag-header-cell-text[title='Наименование набора']"),
-            checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']");
+            checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
+            enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control");
+
 
     private final ElementsCollection
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text");
-
-
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -78,6 +78,7 @@ public class FormRegistersPage {
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
     }
+
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
         sleep(10);
@@ -181,6 +182,11 @@ public class FormRegistersPage {
         checkThatTheColumnIsKsgSerialSetiD.shouldBe(Condition.visible);
         checkThatTheColumnIsKsgSerialNameOfTheSet.shouldBe(Condition.visible);
         checkThatTheColumnIsKsgSerialSetCode.shouldBe(Condition.visible);
+        return this;
+    }
+    @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр для автотестов'")
+    public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField() {
+        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue("Реестр для автотестов");
         return this;
     }
 }

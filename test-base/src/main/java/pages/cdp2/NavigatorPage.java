@@ -258,8 +258,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             selectDronePeachBackgroundFromTheDropDownList = $(byText("Дрон, персиковый фон")),
             clickTheCheckboxTheRegistryIsSystem = $(".no-height.ng-valid"),
             clickOnTheAddEditButton = $(".btn.btn-type-main");
-
-
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
