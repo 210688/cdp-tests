@@ -52,7 +52,7 @@ public class FormRegistersPage {
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
-            clickOnTheStarButtonFavorites = $(".cell-text-ellipsis.cell-check"),
+            clickOnTheStarButtonFavorites = $("div.cellDiv.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
 
 
@@ -61,8 +61,8 @@ public class FormRegistersPage {
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
-            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
-            clickTheSecondTimeOnTheStarButtonFavorites = $$(".cell-text-ellipsis.cell-check");
+            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text");
+    //clickTheSecondTimeOnTheStarButtonFavorites = $$(".cell-text-ellipsis.cell-check");
 
 
 
@@ -230,7 +230,7 @@ public class FormRegistersPage {
 
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
-        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, defaultTimeout()).click();
+        clickOnTheStarButtonFavorites.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 }
