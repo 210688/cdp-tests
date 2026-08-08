@@ -48,7 +48,9 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialSetiD = $(".ag-header-cell-text[title='ИД набора']"),
             checkThatTheColumnIsKsgSerialNameOfTheSet = $(".ag-header-cell-text[title='Наименование набора']"),
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
-            enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control");
+            enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
+            verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
+,
 
 
     private final ElementsCollection
@@ -187,6 +189,12 @@ public class FormRegistersPage {
     @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр для автотестов'")
     public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField() {
         enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue("Реестр для автотестов");
+        return this;
+    }
+
+    @Step("Проверить, что отображается реестр в блоке 'Реестр для автотестов'")
+    public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
+        verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldHave(text("Реестр для автотестов"), defaultTimeout());
         return this;
     }
 }
