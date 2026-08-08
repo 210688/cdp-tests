@@ -50,20 +50,20 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
+
             clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
-            clickOnTheStarButtonFavorites = $("div.cellDiv.cell-text-ellipsis.cell-check"),
-            verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
 
+            clickOnTheStarButtonFavorites = $("div.cell-text-ellipsis.cell-check"),
+            verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
 
 
     private final ElementsCollection
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
-            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text");
-    //clickTheSecondTimeOnTheStarButtonFavorites = $$(".cell-text-ellipsis.cell-check");
-
+            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
+            clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cell-text-ellipsis.cell-check");
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -192,6 +192,7 @@ public class FormRegistersPage {
         checkThatTheColumnIsKsgSerialSetCode.shouldBe(Condition.visible);
         return this;
     }
+
     @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр для автотестов'")
     public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField() {
         enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue("Реестр для автотестов");
@@ -212,13 +213,13 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку 'Все реестры'")
     public FormRegistersPage clickOnTheAllRegistriesButton() {
-        clickOnTheAllRegistriesButton.click();
+        clickOnTheAllRegistriesButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Нажать на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickOnTheStarButtonFavorites() {
-        clickOnTheStarButtonFavorites.click();
+        clickOnTheStarButtonFavorites.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -230,7 +231,7 @@ public class FormRegistersPage {
 
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
-        clickOnTheStarButtonFavorites.shouldBe(visible, defaultTimeout()).click();
+        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 }
