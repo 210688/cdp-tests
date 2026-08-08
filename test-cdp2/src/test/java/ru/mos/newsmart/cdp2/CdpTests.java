@@ -11,7 +11,8 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
@@ -20,7 +21,6 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2238,18 +2238,25 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheFilterButton()
                 .enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField()
                 .clickTheApplyButton()
-                .verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock();
+                .verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock()
+                .clickOnTheStarButtonFavorites()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock()
+                .clickTheSecondTimeOnTheStarButtonFavorites()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock();
         //$(".formly-input-text__control").setValue("Реестр для автотестов");
         //$(byText("Применить")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
-        $(byText("Избранное")).click();
-        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        $(byText("Все реестры")).click();
-        $(".cell-text-ellipsis.cell-check").click();
-        $(byText("Избранное")).shouldBe(visible, defaultTimeout()).click();
-        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        $$(".cell-text-ellipsis.cell-check").get(1).shouldBe(visible, defaultTimeout()).click();
-        $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
+        //$(byText("Избранное")).click();
+        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
+        //$(byText("Все реестры")).click();
+        //$(".cell-text-ellipsis.cell-check").click();
+        //$(byText("Избранное")).shouldBe(visible, defaultTimeout()).click();
+        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
+        //$$(".cell-text-ellipsis.cell-check").get(1).shouldBe(visible, defaultTimeout()).click();
+        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
         $(byText("Сбросить")).click();
         $(byText("Все реестры")).click();
         $(byText("Реестр государственных услуг")).click();

@@ -49,15 +49,21 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialNameOfTheSet = $(".ag-header-cell-text[title='Наименование набора']"),
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
-            verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
-,
+            verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
+            clickOnTheFavoritesButton = $(byText("Избранное")),
+            clickOnTheAllRegistriesButton = $(byText("Все реестры")),
+            clickOnTheStarButtonFavorites = $(".cell-text-ellipsis.cell-check"),
+            verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
+
 
 
     private final ElementsCollection
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
-            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text");
+            clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
+            clickTheSecondTimeOnTheStarButtonFavorites = $$(".cell-text-ellipsis.cell-check");
+
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -195,6 +201,36 @@ public class FormRegistersPage {
     @Step("Проверить, что отображается реестр в блоке 'Реестр для автотестов'")
     public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
         verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldHave(text("Реестр для автотестов"), defaultTimeout());
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Избранное'")
+    public FormRegistersPage clickOnTheFavoritesButton() {
+        clickOnTheFavoritesButton.shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Все реестры'")
+    public FormRegistersPage clickOnTheAllRegistriesButton() {
+        clickOnTheAllRegistriesButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку звёздочка 'Избранное'")
+    public FormRegistersPage clickOnTheStarButtonFavorites() {
+        clickOnTheStarButtonFavorites.click();
+        return this;
+    }
+
+    @Step("Проверить, что не отображается реестр в блоке 'Реестр для автотестов'")
+    public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
+        verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
+        return this;
+    }
+
+    @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
+    public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
+        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 }
