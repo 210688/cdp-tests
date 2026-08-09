@@ -50,12 +50,14 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
-
-            clickOnTheFavoritesButton = $(byText("Избранное")),
+           clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
-
             clickOnTheStarButtonFavorites = $("div.cell-text-ellipsis.cell-check"),
-            verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']");
+            verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
+            clickOnTheResetButton = $(byText("Сбросить")),
+            clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
+            checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
+            clickOnTheRegistryButtonInTheBreadcrumbsMenu = $(".bs-text-ex__link.ng-star-inserted");
 
 
     private final ElementsCollection
@@ -232,6 +234,30 @@ public class FormRegistersPage {
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
         clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Сбросить'")
+    public FormRegistersPage clickOnTheResetButton() {
+        clickOnTheResetButton.click();
+        return this;
+    }
+
+    @Step("Нажать на реестр 'Реестр государственных услуг'")
+    public FormRegistersPage clickOnTheRegistryRegisterOfPublicServices() {
+        clickOnTheRegistryRegisterOfPublicServices.click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся реестр 'Реестр государственных услуг'")
+    public FormRegistersPage checkThatTheRegisterOfStateServicesRegistryHasOpened() {
+        checkThatTheRegisterOfStateServicesRegistryHasOpened.shouldHave(text("Реестр государственных услуг"));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Реестры' в меню хлебные крошки")
+    public FormRegistersPage clickOnTheRegistryButtonInTheBreadcrumbsMenu() {
+        clickOnTheRegistryButtonInTheBreadcrumbsMenu.click();
         return this;
     }
 }

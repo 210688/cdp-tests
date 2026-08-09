@@ -2246,11 +2246,16 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheFavoritesButton()
                 .verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock()
                 .clickTheSecondTimeOnTheStarButtonFavorites()
-                .verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock();
-                //$(".formly-input-text__control").setValue("Реестр для автотестов");
+                .verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock()
+                .clickOnTheResetButton()
+                .clickOnTheAllRegistriesButton()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfStateServicesRegistryHasOpened()
+                .clickOnTheRegistryButtonInTheBreadcrumbsMenu();
+        //$(".formly-input-text__control").setValue("Реестр для автотестов");
         //$(byText("Применить")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
-       // $(byText("Избранное")).click();
+        // $(byText("Избранное")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
         //$(byText("Все реестры")).click();
         //$(".cell-text-ellipsis.cell-check").click();
@@ -2258,11 +2263,11 @@ public class CdpTests extends Cdp2TestBase {
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
         //$$(".cell-text-ellipsis.cell-check").get(1).shouldBe(visible, defaultTimeout()).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        $(byText("Сбросить")).click();
-        $(byText("Все реестры")).click();
-        $(byText("Реестр государственных услуг")).click();
-        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        $(".bs-text-ex__link.ng-star-inserted").click();
+        //$(byText("Сбросить")).click();
+        //$(byText("Все реестры")).click();
+        //$(byText("Реестр государственных услуг")).click();
+        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        //$(".bs-text-ex__link.ng-star-inserted").click();
         $(byText("Реестры")).shouldHave(text(" Реестры  "));
         $(byText("filter_list")).click();
         $(".formly-input-text__control").setValue("Заявления");
