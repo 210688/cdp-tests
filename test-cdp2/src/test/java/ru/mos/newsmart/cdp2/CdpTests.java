@@ -2167,6 +2167,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Comment(issue = "Запускается только на пп")
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
