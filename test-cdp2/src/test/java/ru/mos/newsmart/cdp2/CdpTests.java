@@ -2205,23 +2205,6 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheCheckboxTheRegistryIsSystem()
                 .clickOnTheAddEditButton()
                 .checkTheDisplayOfTheAddRemoveAccessButton();
-        //$("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
-        //$("span.navigator__search_results__item__name").shouldHave(text("Добавление/изменение реестра"));
-        //$(byText("Добавление/изменение реестра")).doubleClick();
-        //$(".bs-text-ex__h3.ng-star-inserted").shouldHave(text("Добавление/изменение реестра"));
-        //$("input[placeholder='Введите наименование реестра']").setValue("Реестр для автотестов");
-        //$("input[placeholder='Введите идентификатор']").setValue("777");
-        //$(byText("Выберите обладателя информации")).click();
-        //$(byText("Главархив Москвы")).click();
-        //$(byText("Выберите ответственного")).click();
-        //$(byText("админ")).click();
-        //$(byText("Выберите статус")).click();
-        //$(byText("Активен")).click();
-        //$(byText("Выберите иконку")).click();
-        //$(byText("Дрон, персиковый фон")).click();
-        //$(".no-height.ng-valid").click();
-        //$(".btn.btn-type-main").click();
-        //$$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible);
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2273,7 +2256,12 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheApplyButton()
                 .checkWhatIsDisplayedUnderTheNameAdmin()
                 .clickOnTheResetButton()
-                .checkThatAllRegistriesAreDisplayed()
+                .checkThatAllRegistriesAreDisplayed();
+        mainPage
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
                 .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
                 .openTheDictRegistersDirectory()
                 .checkThatTheRegistersDirectoryIsOpen()
@@ -2286,62 +2274,5 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
                 .checkTheNotificationDataSaved();
-        //$(".formly-input-text__control").setValue("Реестр для автотестов");
-        //$(byText("Применить")).click();
-        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
-        // $(byText("Избранное")).click();
-        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        //$(byText("Все реестры")).click();
-        //$(".cell-text-ellipsis.cell-check").click();
-        //$(byText("Избранное")).shouldBe(visible, defaultTimeout()).click();
-        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        //$$(".cell-text-ellipsis.cell-check").get(1).shouldBe(visible, defaultTimeout()).click();
-        //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
-        //$(byText("Сбросить")).click();
-        //$(byText("Все реестры")).click();
-        //$(byText("Реестр государственных услуг")).click();
-        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        //$(".bs-text-ex__link.ng-star-inserted").click();
-        //$(byText("Реестры")).shouldHave(text(" Реестры  "));
-        //$(byText("filter_list")).click();
-        //$(".formly-input-text__control").setValue("Заявления");
-        //$(byText("Применить")).click();
-        //$(byText("Заявления на выдачу Градостроительных планов земельных участков")).shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
-        //$(".formly-input-text__control").setValue("абгд");
-        //$(byText("Применить")).click();
-        //$(".ag-center-cols-container").shouldNot(text("абгд"));
-        //$(byText("Сбросить")).click();
-        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        //$(byText("Выберите обладателя информации")).click();
-        //$(".selector-parameters__search.ng-pristine").setValue("Комитет по архитектуре и градостроительству города Москвы");
-        //$(byText("Выбрать найденные")).click();
-        //$(byText("Применить")).click();
-        //$(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        //$(byText("Сбросить")).click();
-        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        //$(byText("Выберите ответственного ДИТ")).click();
-        //$(".selector-parameters__search.ng-pristine").setValue("админ");
-        //$(byText("админ")).click();
-        //$(byText("Применить")).click();
-        //$(byText("админ")).shouldHave(text("админ"));
-        //$(byText("Сбросить")).click();
-        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        mainPage
-                .clickEditAppButton();
-        navigatorPage
-                .checkVisibleMessageOnNavigatorHomePage()
-                .openNavigatorSearch();
-        //$("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
-        //$(byText("DICT_REGISTERS")).doubleClick();
-        //$("div.editable label[title='Реестры']").shouldHave(text("Реестры"));
-        //$$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
-        //$(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
-        //$(byText("Применить найденные")).click();
-        //$(byText("Реестр для автотестов")).click();
-        //$("button.ui-iconbutton[title='Удалить элемент']").click();
-        //$(byText("Удаление элементов")).shouldHave(text("Удаление элементов"));
-        //$(byText("Да, удалить")).click();
-        //$(".ui-iconbutton__icon.trvi-save").click();
-        //$(byText("Данные сохранены")).shouldHave(text("Данные сохранены"));
     }
 }

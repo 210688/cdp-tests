@@ -257,7 +257,19 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             clickOnTheSelectIconDropDownList = $(byText("Выберите иконку")),
             selectDronePeachBackgroundFromTheDropDownList = $(byText("Дрон, персиковый фон")),
             clickTheCheckboxTheRegistryIsSystem = $(".no-height.ng-valid"),
-            clickOnTheAddEditButton = $(".btn.btn-type-main");
+            clickOnTheAddEditButton = $(".btn.btn-type-main"),
+            enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
+            openTheDictRegistersDirectory = $(byText("DICT_REGISTERS")),
+            checkThatTheRegistersDirectoryIsOpen = $("div.editable label[title='Реестры']"),
+            enterTheRegistryNameAutotestRegistryInTheFindField = $(".autofilter_search.ng-pristine"),
+            clickOnTheApplyFoundButton = $(byText("Применить найденные")),
+            clickOnTheRegistryRegistryForAutotests = $(byText("Реестр для автотестов")),
+            clickOnTheDeleteItemButton = $("button.ui-iconbutton[title='Удалить элемент']"),
+            makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
+            clickOnTheYesDeleteButton = $(byText("Да, удалить")),
+            clickOnTheYesSaveButton = $(".ui-iconbutton__icon.trvi-save"),
+            checkTheNotificationDataSaved = $(byText("Данные сохранены"));
+
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
@@ -268,7 +280,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             typeOfDataAttribute = $$("a[title='Строка']"),
             stackOfAddedElements = $$("div[title='Новый элемент']"),
             closeTabButton = $$("button.tabs__item__cross"),
-            checkTheDisplayOfTheAddRemoveAccessButton = $$(".btn.btn-type-main.medium.no-width.no-height");
+            checkTheDisplayOfTheAddRemoveAccessButton = $$(".btn.btn-type-main.medium.no-width.no-height"),
+            clickTheMenuInTheNameField = $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']");
+
 
 
 
@@ -1746,6 +1760,77 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
     public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
         checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible);
+        return this;
+    }
+    @Step("Ввести в поле 'Найти объекты' название справочника 'DICT_REGISTERS'")
+    public NavigatorPage enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField() {
+        enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField.setValue("DICT_REGISTERS");
+        return this;
+    }
+
+    @Step("Открыть справочник 'DICT_REGISTERS'")
+    public NavigatorPage openTheDictRegistersDirectory() {
+        openTheDictRegistersDirectory.doubleClick();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник 'Реестры'")
+    public NavigatorPage checkThatTheRegistersDirectoryIsOpen() {
+        checkThatTheRegistersDirectoryIsOpen.shouldHave(text("Реестры"));
+        return this;
+    }
+
+    @Step("Нажать меню в поле 'Наименование'")
+    public NavigatorPage clickTheMenuInTheNameField() {
+        clickTheMenuInTheNameField.get(2).click();
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти' название реестра 'Реестр для автотестов'")
+    public NavigatorPage enterTheRegistryNameAutotestRegistryInTheFindField() {
+        enterTheRegistryNameAutotestRegistryInTheFindField.setValue("Реестр для автотестов");
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Применить найденные'")
+    public NavigatorPage clickOnTheApplyFoundButton() {
+        clickOnTheApplyFoundButton.click();
+        return this;
+    }
+
+    @Step("Нажать на реестр 'Реестр для автотестов'")
+    public NavigatorPage clickOnTheRegistryRegistryForAutotests() {
+        clickOnTheRegistryRegistryForAutotests.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Удалить элемент'")
+    public NavigatorPage clickOnTheDeleteItemButton() {
+        clickOnTheDeleteItemButton.click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся попап 'Удаление элементов'")
+    public NavigatorPage makeSureTheDeleteElementsPopUpOpens() {
+        makeSureTheDeleteElementsPopUpOpens.shouldHave(text("Удаление элементов"));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Да, удалить'")
+    public NavigatorPage clickOnTheYesDeleteButton() {
+        clickOnTheYesDeleteButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Сохранить'")
+    public NavigatorPage clickOnTheYesSaveButton() {
+        clickOnTheYesSaveButton.click();
+        return this;
+    }
+
+    @Step("Проверить уведомление 'Данные сохранены'")
+    public NavigatorPage checkTheNotificationDataSaved() {
+        checkTheNotificationDataSaved.shouldHave(text("Данные сохранены"));
         return this;
     }
 }
