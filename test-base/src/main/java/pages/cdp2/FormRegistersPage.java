@@ -57,7 +57,9 @@ public class FormRegistersPage {
             clickOnTheResetButton = $(byText("Сбросить")),
             clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
             checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
-            clickOnTheRegistryButtonInTheBreadcrumbsMenu = $(".bs-text-ex__link.ng-star-inserted");
+            clickOnTheRegistryButtonInTheBreadcrumbsMenu = $(".bs-text-ex__link.ng-star-inserted"),
+            checkIfTheRegistryPageIsDisplayed = $(byText("Реестры")),
+            enterTheNameOfTheRegisterApplicationsInTheRegisterNameField = $(".formly-input-text__control");
 
 
     private final ElementsCollection
@@ -91,7 +93,6 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку \"Фильтр\"")
     public FormRegistersPage clickOnTheFilterButton() {
-        sleep(10);
         clickOnTheFilterButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
@@ -258,6 +259,18 @@ public class FormRegistersPage {
     @Step("Нажать на кнопку 'Реестры' в меню хлебные крошки")
     public FormRegistersPage clickOnTheRegistryButtonInTheBreadcrumbsMenu() {
         clickOnTheRegistryButtonInTheBreadcrumbsMenu.click();
+        return this;
+    }
+
+    @Step("Проверить, отображение страницы 'Реестры'")
+    public FormRegistersPage checkIfTheRegistryPageIsDisplayed() {
+        checkIfTheRegistryPageIsDisplayed.shouldHave(text(" Реестры  "));
+        return this;
+    }
+
+    @Step("Ввести в поле \"Наименование реестра\" название реестра \"Заявления\"")
+    public FormRegistersPage enterTheNameOfTheRegisterApplicationsInTheRegisterNameField() {
+        enterTheNameOfTheRegisterApplicationsInTheRegisterNameField.setValue("Заявления");
         return this;
     }
 }
