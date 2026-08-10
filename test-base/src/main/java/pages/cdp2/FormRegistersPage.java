@@ -59,7 +59,21 @@ public class FormRegistersPage {
             checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
             clickOnTheRegistryButtonInTheBreadcrumbsMenu = $(".bs-text-ex__link.ng-star-inserted"),
             checkIfTheRegistryPageIsDisplayed = $(byText("Реестры")),
-            enterTheNameOfTheRegisterApplicationsInTheRegisterNameField = $(".formly-input-text__control");
+            enterTheNameOfTheRegisterApplicationsInTheRegisterNameField = $(".formly-input-text__control"),
+            verifyThatTheApplicationsRegistryIsDisplayed = $(byText("Заявления на выдачу Градостроительных планов земельных участков")),
+            enterTheRegistryNameAbgdInTheRegistryNameField = $(".formly-input-text__control"),
+            checkThatTheRegistryNamedAbgdIsNotDisplayed = $(".ag-center-cols-container"),
+            checkThatAllRegistriesAreDisplayed = $(byText("Реестр государственных услуг")),
+            clickOnTheFieldSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
+            inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow = $(".selector-parameters__search.ng-pristine"),
+            clickOnTheCheckboxSelectFound = $(byText("Выбрать найденные")),
+            checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы"));
+
+
+
+
+
+
 
 
     private final ElementsCollection
@@ -271,6 +285,54 @@ public class FormRegistersPage {
     @Step("Ввести в поле \"Наименование реестра\" название реестра \"Заявления\"")
     public FormRegistersPage enterTheNameOfTheRegisterApplicationsInTheRegisterNameField() {
         enterTheNameOfTheRegisterApplicationsInTheRegisterNameField.setValue("Заявления");
+        return this;
+    }
+
+    @Step("Проверить, что отображается реестр \"Заявления на выдачу Градостроительных планов земельных участков\"")
+    public FormRegistersPage verifyThatTheApplicationsRegistryIsDisplayed() {
+        verifyThatTheApplicationsRegistryIsDisplayed.shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
+        return this;
+    }
+
+    @Step("Ввести в поле \"Наименование реестра\" название реестра \"абгд\"")
+    public FormRegistersPage enterTheRegistryNameAbgdInTheRegistryNameField() {
+        enterTheRegistryNameAbgdInTheRegistryNameField.setValue("абгд");
+        return this;
+    }
+
+    @Step("Проверить, что не отображается реестр с названием \"абгд\"")
+    public FormRegistersPage checkThatTheRegistryNamedAbgdIsNotDisplayed() {
+        checkThatTheRegistryNamedAbgdIsNotDisplayed.shouldNot(text("абгд"));
+        return this;
+    }
+
+    @Step("Проверить, что отображается  все реестры")
+    public FormRegistersPage checkThatAllRegistriesAreDisplayed() {
+        checkThatAllRegistriesAreDisplayed.shouldHave(text("Реестр государственных услуг"));
+        return this;
+    }
+
+    @Step("Нажать на поле 'Выберите обладателя информации'")
+    public FormRegistersPage clickOnTheFieldSelectTheOwnerOfTheInformation() {
+        clickOnTheFieldSelectTheOwnerOfTheInformation.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Выберите обладателя информации' наименование 'Комитет по архитектуре и градостроительству города Москвы'")
+    public FormRegistersPage inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow() {
+        inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow.setValue("Комитет по архитектуре и градостроительству города Москвы");
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс 'Выбрать найденные'")
+    public FormRegistersPage clickOnTheCheckboxSelectFound() {
+        clickOnTheCheckboxSelectFound.click();
+        return this;
+    }
+
+    @Step("Проверить, что отображается по названию \"Комитет по архитектуре и градостроительству города Москвы\"")
+    public FormRegistersPage checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow() {
+        checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         return this;
     }
 }

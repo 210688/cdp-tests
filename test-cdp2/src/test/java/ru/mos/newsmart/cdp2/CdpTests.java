@@ -2255,7 +2255,20 @@ public class CdpTests extends Cdp2TestBase {
                 .checkIfTheRegistryPageIsDisplayed()
                 .clickOnTheFilterButton()
                 .enterTheNameOfTheRegisterApplicationsInTheRegisterNameField()
-                .clickTheApplyButton();
+                .clickTheApplyButton()
+                .verifyThatTheApplicationsRegistryIsDisplayed()
+                .enterTheRegistryNameAbgdInTheRegistryNameField()
+                .clickTheApplyButton()
+                .checkThatTheRegistryNamedAbgdIsNotDisplayed()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheOwnerOfTheInformation()
+                .inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
+                .clickOnTheCheckboxSelectFound()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
         //$(".formly-input-text__control").setValue("Реестр для автотестов");
         //$(byText("Применить")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
@@ -2276,20 +2289,20 @@ public class CdpTests extends Cdp2TestBase {
         //$(byText("filter_list")).click();
         //$(".formly-input-text__control").setValue("Заявления");
         //$(byText("Применить")).click();
-        $(byText("Заявления на выдачу Градостроительных планов земельных участков")).shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
-        $(".formly-input-text__control").setValue("абгд");
-        $(byText("Применить")).click();
-        $(".ag-center-cols-container").shouldNot(text("абгд"));
-        $(byText("Сбросить")).click();
-        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        $(byText("Выберите обладателя информации")).click();
-        $(".selector-parameters__search.ng-pristine").setValue("Комитет по архитектуре и градостроительству города Москвы");
-        $(byText("Выбрать найденные")).click();
-        $(byText("Применить")).click();
-        $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        $(byText("Сбросить")).click();
-        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        $(byText("Выберите ответственного ДИТ")).click();
+        //$(byText("Заявления на выдачу Градостроительных планов земельных участков")).shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
+        //$(".formly-input-text__control").setValue("абгд");
+        //$(byText("Применить")).click();
+        //$(".ag-center-cols-container").shouldNot(text("абгд"));
+        //$(byText("Сбросить")).click();
+        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        //$(byText("Выберите обладателя информации")).click();
+        //$(".selector-parameters__search.ng-pristine").setValue("Комитет по архитектуре и градостроительству города Москвы");
+        //$(byText("Выбрать найденные")).click();
+        //$(byText("Применить")).click();
+        //$(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        //$(byText("Сбросить")).click();
+        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        //$(byText("Выберите ответственного ДИТ")).click();
         $(".selector-parameters__search.ng-pristine").setValue("админ");
         $(byText("админ")).click();
         $(byText("Применить")).click();
