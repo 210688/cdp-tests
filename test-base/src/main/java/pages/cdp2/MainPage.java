@@ -29,6 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static steps.ConstructorFormSteps.*;
 import static utils.PdfComparison.pdfCompare;
+import static utils.TimeoutProviderForDifferentEnvironments.longTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 @UseTestFiles

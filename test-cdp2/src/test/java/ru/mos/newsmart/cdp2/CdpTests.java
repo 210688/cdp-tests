@@ -2132,7 +2132,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка видимости столбцов реестра КСГ")
+    @DisplayName("Проверить видимость столбцов реестра КСГ")
     @Description("Проверить, что отображаются столбцы реестра КСГ")
     void checkingTheVisibilityOfTheKsgRegistryColumns() {
         loginPage
@@ -2168,6 +2168,7 @@ public class CdpTests extends Cdp2TestBase {
 
     @Test
     @Comment(description = "Запускается только на пп, происходит создание реестра")
+    @OnPreprodAndStageAndLcsOnly
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -2176,8 +2177,8 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35090")
     @Owner("Gordienko")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверка работоспособности раздела Реестры")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
+    @DisplayName("Проверить работоспособность раздела Реестры")
     @Description("Проверить, что реестр создаётся, открывется и удаляется")
     void checkingTheFunctionalityOfTheRegistrySection() {
         loginPage
