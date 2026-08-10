@@ -2167,7 +2167,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
-    @Comment(issue = "Запускается только на пп")
+    @Comment(issue = "Запускается только на пп, происходит создание реестра")
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
