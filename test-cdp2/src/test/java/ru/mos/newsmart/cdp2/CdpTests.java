@@ -11,9 +11,7 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2280,6 +2278,14 @@ public class CdpTests extends Cdp2TestBase {
                 .openTheDictRegistersDirectory()
                 .checkThatTheRegistersDirectoryIsOpen()
                 .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton()
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved();
         //$(".formly-input-text__control").setValue("Реестр для автотестов");
         //$(byText("Применить")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
@@ -2329,13 +2335,13 @@ public class CdpTests extends Cdp2TestBase {
         //$(byText("DICT_REGISTERS")).doubleClick();
         //$("div.editable label[title='Реестры']").shouldHave(text("Реестры"));
         //$$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
-        $(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
-        $(byText("Применить найденные")).click();
-        $(byText("Реестр для автотестов")).click();
-        $("button.ui-iconbutton[title='Удалить элемент']").click();
-        $(byText("Удаление элементов")).shouldHave(text("Удаление элементов"));
-        $(byText("Да, удалить")).click();
-        $(".ui-iconbutton__icon.trvi-save").click();
-        $(byText("Данные сохранены")).shouldHave(text("Данные сохранены"));
+        //$(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
+        //$(byText("Применить найденные")).click();
+        //$(byText("Реестр для автотестов")).click();
+        //$("button.ui-iconbutton[title='Удалить элемент']").click();
+        //$(byText("Удаление элементов")).shouldHave(text("Удаление элементов"));
+        //$(byText("Да, удалить")).click();
+        //$(".ui-iconbutton__icon.trvi-save").click();
+        //$(byText("Данные сохранены")).shouldHave(text("Данные сохранены"));
     }
 }

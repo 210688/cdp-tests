@@ -75,17 +75,14 @@ public class FormRegistersPage {
             enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
             openTheDictRegistersDirectory = $(byText("DICT_REGISTERS")),
             checkThatTheRegistersDirectoryIsOpen = $("div.editable label[title='Реестры']"),
-
-
-
-
-
-
-
-
-
-
-
+            enterTheRegistryNameAutotestRegistryInTheFindField = $(".autofilter_search.ng-pristine"),
+            clickOnTheApplyFoundButton = $(byText("Применить найденные")),
+            clickOnTheRegistryRegistryForAutotests = $(byText("Реестр для автотестов")),
+            clickOnTheDeleteItemButton = $("button.ui-iconbutton[title='Удалить элемент']"),
+            makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
+            clickOnTheYesDeleteButton = $(byText("Да, удалить")),
+            clickOnTheYesSaveButton = $(".ui-iconbutton__icon.trvi-save"),
+            checkTheNotificationDataSaved = $(byText("Данные сохранены"));
 
     private final ElementsCollection
 
@@ -394,6 +391,54 @@ public class FormRegistersPage {
     @Step("Нажать меню в поле 'Наименование'")
     public FormRegistersPage clickTheMenuInTheNameField() {
         clickTheMenuInTheNameField.get(2).click();
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти' название реестра 'Реестр для автотестов'")
+    public FormRegistersPage enterTheRegistryNameAutotestRegistryInTheFindField() {
+        enterTheRegistryNameAutotestRegistryInTheFindField.setValue("Реестр для автотестов");
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Применить найденные'")
+    public FormRegistersPage clickOnTheApplyFoundButton() {
+        clickOnTheApplyFoundButton.click();
+        return this;
+    }
+
+    @Step("Нажать на реестр 'Реестр для автотестов'")
+    public FormRegistersPage clickOnTheRegistryRegistryForAutotests() {
+        clickOnTheRegistryRegistryForAutotests.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Удалить элемент'")
+    public FormRegistersPage clickOnTheDeleteItemButton() {
+        clickOnTheDeleteItemButton.click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся попап 'Удаление элементов'")
+    public FormRegistersPage makeSureTheDeleteElementsPopUpOpens() {
+        makeSureTheDeleteElementsPopUpOpens.shouldHave(text("Удаление элементов"));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Да, удалить'")
+    public FormRegistersPage clickOnTheYesDeleteButton() {
+        clickOnTheYesDeleteButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Сохранить'")
+    public FormRegistersPage clickOnTheYesSaveButton() {
+        clickOnTheYesSaveButton.click();
+        return this;
+    }
+
+    @Step("Проверить уведомление 'Данные сохранены'")
+    public FormRegistersPage checkTheNotificationDataSaved() {
+        checkTheNotificationDataSaved.shouldHave(text("Данные сохранены"));
         return this;
     }
 }
