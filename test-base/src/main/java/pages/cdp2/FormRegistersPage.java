@@ -67,7 +67,18 @@ public class FormRegistersPage {
             clickOnTheFieldSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
             inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow = $(".selector-parameters__search.ng-pristine"),
             clickOnTheCheckboxSelectFound = $(byText("Выбрать найденные")),
-            checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы"));
+            checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы")),
+            clickOnTheFieldSelectTheResponsibleDit = $(byText("Выберите ответственного ДИТ")),
+            selectTheNameAdminInTheSelectTheResponsibleDitField = $(".selector-parameters__search.ng-pristine"),
+            clickOnTheAdminCheckbox = $(byText("админ")),
+            checkWhatIsDisplayedUnderTheNameAdmin = $(byText("админ")),
+            enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
+            openTheDictRegistersDirectory = $(byText("DICT_REGISTERS")),
+            checkThatTheRegistersDirectoryIsOpen = $("div.editable label[title='Реестры']"),
+
+
+
+
 
 
 
@@ -81,7 +92,9 @@ public class FormRegistersPage {
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
-            clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cell-text-ellipsis.cell-check");
+            clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cell-text-ellipsis.cell-check"),
+            clickTheMenuInTheNameField = $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']");
+
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -333,6 +346,54 @@ public class FormRegistersPage {
     @Step("Проверить, что отображается по названию \"Комитет по архитектуре и градостроительству города Москвы\"")
     public FormRegistersPage checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow() {
         checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        return this;
+    }
+
+    @Step("Нажать на поле 'Выберите ответственного ДИТ'")
+    public FormRegistersPage clickOnTheFieldSelectTheResponsibleDit() {
+        clickOnTheFieldSelectTheResponsibleDit.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Выберите ответственного ДИТ' наименование 'админ'")
+    public FormRegistersPage selectTheNameAdminInTheSelectTheResponsibleDitField() {
+        selectTheNameAdminInTheSelectTheResponsibleDitField.setValue("админ");
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс 'админ'")
+    public FormRegistersPage clickOnTheAdminCheckbox() {
+        clickOnTheAdminCheckbox.click();
+        return this;
+    }
+
+    @Step("Проверить, что отображается по названию 'админ'")
+    public FormRegistersPage checkWhatIsDisplayedUnderTheNameAdmin() {
+        checkWhatIsDisplayedUnderTheNameAdmin.shouldHave(text("админ"));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти объекты' название справочника 'DICT_REGISTERS'")
+    public FormRegistersPage enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField() {
+        enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField.setValue("DICT_REGISTERS");
+        return this;
+    }
+
+    @Step("Открыть справочник 'DICT_REGISTERS'")
+    public FormRegistersPage openTheDictRegistersDirectory() {
+        openTheDictRegistersDirectory.doubleClick();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник 'Реестры'")
+    public FormRegistersPage checkThatTheRegistersDirectoryIsOpen() {
+        checkThatTheRegistersDirectoryIsOpen.shouldHave(text("Реестры"));
+        return this;
+    }
+
+    @Step("Нажать меню в поле 'Наименование'")
+    public FormRegistersPage clickTheMenuInTheNameField() {
+        clickTheMenuInTheNameField.get(2).click();
         return this;
     }
 }

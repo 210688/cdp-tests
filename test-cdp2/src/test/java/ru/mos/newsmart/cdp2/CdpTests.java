@@ -2269,6 +2269,17 @@ public class CdpTests extends Cdp2TestBase {
                 .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
                 .clickOnTheResetButton()
                 .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheResponsibleDit()
+                .selectTheNameAdminInTheSelectTheResponsibleDitField()
+                .clickOnTheAdminCheckbox()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedUnderTheNameAdmin()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
+                .openTheDictRegistersDirectory()
+                .checkThatTheRegistersDirectoryIsOpen()
+                .clickTheMenuInTheNameField()
         //$(".formly-input-text__control").setValue("Реестр для автотестов");
         //$(byText("Применить")).click();
         //$x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']").shouldHave(text("Реестр для автотестов"), defaultTimeout());
@@ -2303,21 +2314,21 @@ public class CdpTests extends Cdp2TestBase {
         //$(byText("Сбросить")).click();
         //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
         //$(byText("Выберите ответственного ДИТ")).click();
-        $(".selector-parameters__search.ng-pristine").setValue("админ");
-        $(byText("админ")).click();
-        $(byText("Применить")).click();
-        $(byText("админ")).shouldHave(text("админ"));
-        $(byText("Сбросить")).click();
-        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        //$(".selector-parameters__search.ng-pristine").setValue("админ");
+        //$(byText("админ")).click();
+        //$(byText("Применить")).click();
+        //$(byText("админ")).shouldHave(text("админ"));
+        //$(byText("Сбросить")).click();
+        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
         mainPage
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch();
-        $("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
-        $(byText("DICT_REGISTERS")).doubleClick();
-        $("div.editable label[title='Реестры']").shouldHave(text("Реестры"));
-        $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
+        //$("input[placeholder='Найти объекты']").setValue("DICT_REGISTERS");
+        //$(byText("DICT_REGISTERS")).doubleClick();
+        //$("div.editable label[title='Реестры']").shouldHave(text("Реестры"));
+        //$$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']").get(2).click();
         $(".autofilter_search.ng-pristine").setValue("Реестр для автотестов");
         $(byText("Применить найденные")).click();
         $(byText("Реестр для автотестов")).click();
