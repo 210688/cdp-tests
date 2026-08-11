@@ -246,7 +246,7 @@ public class FormRegistersPage {
 
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
-        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, defaultTimeout()).click();
+        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
