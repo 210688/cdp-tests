@@ -11,7 +11,9 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2144,7 +2146,9 @@ public class CdpTests extends Cdp2TestBase {
         sidebarPage
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
         formRegistersPage
-                .openFormRegistersPage()
-                .clickOnTheFilterButton();
+                .openFormRegistersPage();
+        $(byText("Реестр государственных услуг")).click();
+        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        $$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
     }
 }
