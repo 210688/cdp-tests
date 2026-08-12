@@ -17,6 +17,8 @@ public class Cdp2TestBase {
 
     public LoginPage loginPage = new LoginPage();
     public MainPage mainPage = new MainPage();
+    public FormRegistersPage formRegistersPage = new FormRegistersPage();
+
     public SidebarPage sidebarPage = new SidebarPage();
     public FormAddingGuPage formAddingGuPage = new FormAddingGuPage();
     public FormAddingGfPage formAddingGfPage = new FormAddingGfPage();
