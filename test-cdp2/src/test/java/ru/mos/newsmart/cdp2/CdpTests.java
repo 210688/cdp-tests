@@ -2135,6 +2135,16 @@ public class CdpTests extends Cdp2TestBase {
     @DisplayName("Проверить Реестр ГосУслуг")
     @Description("Проверить, что Реестр ГосУслуг открывается и работает фильтр, поиск")
     void checkTheStateServicesRegister() {
-
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheFilterButton();
     }
 }
