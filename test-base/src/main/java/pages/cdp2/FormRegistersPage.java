@@ -17,6 +17,7 @@ public class FormRegistersPage {
             sidebarButtonInformationAndAnalytics = $(byText("Информация и аналитика")),
             sidebarButtonToRegister = $(byText("Реестры")),
             titleOfRegisterPage = $("h1.bs-text-ex__h1"),
+            clickOnTheFilterButton = $(byText("filter_list")),
             fav = $("div.checked");
 
     @Step("Открыть страницу \"Реестры\"")
