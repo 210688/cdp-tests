@@ -9,7 +9,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static java.time.Duration.ofSeconds;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FormRegistersPage {
     private static final SelenideElement
@@ -38,6 +38,12 @@ public class FormRegistersPage {
 
     public int countFavouriteInBlock(SelenideElement block, String favourite) {
         return block.$$(favourite).size();
+    }
+
+    @Step("Нажать на кнопку \"Фильтр\"")
+    public FormRegistersPage clickOnTheFilterButton() {
+        clickOnTheFilterButton.shouldBe(visible, uiTimeout()).click();
+        return this;
     }
 
 }
