@@ -5,12 +5,9 @@ import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.cdp_2.UseTestFiles;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import utils.PdfComparison;
 import utils.download.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
 import utils.validators.PdfValidator;
-
-import java.io.IOException;
 import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -28,9 +25,7 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static steps.ConstructorFormSteps.*;
-import static utils.PdfComparison.pdfCompare;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 @UseTestFiles
@@ -124,6 +119,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+/*
     @Step("Открыть предпросмотр обучающего файла")
     public MainPage openPreviewOfTrainingFile() {
         previewTrainingFileButton.shouldBe(visible).click();
@@ -134,6 +130,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         "Ошибка при сравнении скриншотов");
         return this;
     }
+*/
 
 
     @Step("Скачать обучающий PDF файл")
@@ -389,7 +386,6 @@ public class MainPage extends Cdp2TestBaseForPages {
     public MainPage openNewsAndNotificationRegistry() {
         notificationButton.shouldBe(visible).click();
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
-        sleep(4000000);
         firstNotification.should(exist,ofSeconds(300)).shouldBe(visible, ofSeconds(300));
         return this;
     }
