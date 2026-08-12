@@ -1,3 +1,4 @@
+import api.steps.constructorForm2.filestorage.FileTusUploadResponseAssertions;
 import api.steps.constructorForm2.filestorage.FileUploadStatusAssertions;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.Modules;
@@ -118,6 +119,62 @@ public class FileStorageTusTests {
         Path downloadedFile = downloadManager.downloadAndValidate(downloadResponse, ".txt");
 
         assertTxtContent(downloadedFile, sourceFile);
+    }
+
+    @Test
+    @AllureId("34315")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Загрузить файл через TUS частями")
+    @Description("Проверить загрузку файла несколькими PATCH-запросами через TUS")
+    void shouldAddFileWithTusInChunks(@TestDir Path dir) throws IOException {
+        Path file = txt(
+                dir,
+                "tus_chunks",
+                "Тест загрузки файла через TUS несколькими частями"
+        );
+
+        TusFileUploadResult tusUploadResult = uploadFileWithTus()
+                .withFile(file)
+                .withChunkSizeBytes(10)
+                .expectCreateStatus(201)
+                .expectPatchStatus(204)
+                .expectFinalizeStatus(200)
+                .execute();
+
+        FileUploadResult uploadResult = tusUploadResult.fileUploadResult();
+        fileIdForCleanup = uploadResult.getFileId();
+
+        assertThat(uploadResult)
+                .hasValidStructure()
+                .assertAll();
+
+    }
+
+    @Test
+    @AllureId("34314")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не финализировать неполную TUS-загрузку")
+    @Description("Проверить ответ сервиса при финализации файла, переданного через TUS не полностью")
+    void shouldNotFinalizeIncompleteTusUpload(@TestDir Path dir) throws IOException {
+        Path file = txt(
+                dir,
+                "incomplete_tus_upload",
+                "Файл для проверки неполной TUS-загрузки"
+        );
+
+        Response finalizeResponse = uploadFileWithTus()
+                .withFile(file)
+                .expectCreateStatus(201)
+                .expectPatchStatus(204)
+                .executeWithIncompleteUpload(10);
+
+        FileTusUploadResponseAssertions.assertThat(finalizeResponse)
+                .incompleteUploadError()
+                .assertAll();
     }
 }
 

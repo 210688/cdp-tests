@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.UUID;
 
@@ -18,6 +19,7 @@ import static data.endpoints.ConstructorFormEndpoint.ADD_FILE_WITH_TUS_WITH_DEFA
 import static data.endpoints.ConstructorFormEndpoint.CREATE_TUS_UPLOAD;
 import static io.restassured.RestAssured.config;
 import static io.restassured.config.EncoderConfig.encoderConfig;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /** DSL полного TUS-потока: создать upload, передать данные PATCH и финализировать файл. */
 public class FileTusUploadDsl {
@@ -28,6 +30,7 @@ public class FileTusUploadDsl {
     private int expectedCreateStatus = 201;
     private int expectedPatchStatus = 204;
     private int expectedFinalizeStatus = 200;
+    private Integer chunkSizeBytes;
 
     public static FileTusUploadDsl uploadFileWithTus() {
         return new FileTusUploadDsl();
@@ -64,11 +67,66 @@ public class FileTusUploadDsl {
         Response createResponse = createTusUpload(content.length, fileName, tusFileGuid);
         String uploadUrl = requireLocation(createResponse);
 
-        uploadContent(uploadUrl, content);
+        if (chunkSizeBytes == null) {
+            uploadContent(uploadUrl, content);
+        } else {
+            uploadContentInChunks(uploadUrl, content);
+        }
+
         FileUploadResult fileUploadResult = finalizeUpload(fileName, tusFileGuid);
 
         return new TusFileUploadResult(tusFileGuid, fileUploadResult);
     }
+
+    /**
+     * Передать начало файла через TUS и попытаться финишировать загрузку.
+     * Метод предназначен для негативных сценариев возвращается
+     * без проверки статуса, так как ожидаемый статус определяем контрактом API.
+     */
+    @Step("Попытаться финишировать неполную TUS-загрузку")
+    public Response executeWithIncompleteUpload(int uploadedBytes) throws IOException {
+        validateFile();
+
+        byte[] content = Files.readAllBytes(file);
+        validateIncompleteUploadSize(uploadedBytes, content.length);
+
+        String fileName = file.getFileName().toString();
+        String tusFileGuid = UUID.randomUUID().toString();
+
+        Response createResponse = createTusUpload(content.length, fileName, tusFileGuid);
+        String uploadUrl = requireLocation(createResponse);
+
+        byte[] firstChunk = Arrays.copyOfRange(content, 0, uploadedBytes);
+        uploadChunk(uploadUrl, firstChunk, 0);
+
+        return finalizeUploadRaw(fileName, tusFileGuid);
+    }
+
+    private void validateIncompleteUploadSize(int uploadedBytes, int contentLength) {
+        if (contentLength < 2) {
+            throw new IllegalArgumentException(
+                    "Для проверки неполной TUS-загрузки файл должен содержать минимум 2 байта"
+            );
+        }
+
+        if (uploadedBytes <= 0 || uploadedBytes >= contentLength) {
+            throw new IllegalArgumentException(
+                    "Для неполной TUS-загрузки нужно передать от 1 байта "
+                            + "до размера файла - 1"
+            );
+        }
+    }
+
+    private Response finalizeUploadRaw(String fileName, String tusFileGuid) {
+        return givenAs()
+                .queryParam("fileName", fileName)
+                .queryParam("tusFileGuid", tusFileGuid)
+                .post(ADD_FILE_WITH_TUS_WITH_DEFAULT_STORAGE_TYPE.getUrl())
+                .then()
+                .extract()
+                .response();
+    }
+
 
     private Response createTusUpload(long contentLength, String fileName, String tusFileGuid) {
         Response response = givenAs()
@@ -137,4 +195,49 @@ public class FileTusUploadDsl {
         return Base64.getEncoder()
                 .encodeToString(value.getBytes(StandardCharsets.UTF_8));
     }
+
+    public FileTusUploadDsl withChunkSizeBytes(int chunkSizeBytes) {
+        if (chunkSizeBytes <= 0) {
+            throw new IllegalArgumentException("Размер части TUS-файла должен быть больше 0 байт");
+        }
+
+        this.chunkSizeBytes = chunkSizeBytes;
+        return this;
+    }
+
+    private void uploadContentInChunks(String uploadUrl, byte[] content) {
+        for (int offset = 0; offset < content.length; offset += chunkSizeBytes) {
+            int endIndex = Math.min(offset + chunkSizeBytes, content.length);
+            byte[] chunk = Arrays.copyOfRange(content, offset, endIndex);
+
+            uploadChunk(uploadUrl, chunk, offset);
+        }
+    }
+
+    private void uploadChunk(String uploadUrl, byte[] chunk, int offset) {
+        Response response = givenAs()
+                .config(config().encoderConfig(
+                        encoderConfig().appendDefaultContentCharsetToContentTypeIfUndefined(false)
+                ))
+                .header("Tus-Resumable", TUS_VERSION)
+                .header("Upload-Offset", offset)
+                .contentType("application/offset+octet-stream")
+                .body(chunk)
+                .patch(uploadUrl)
+                .then()
+                .extract()
+                .response();
+
+        BaseApiSteps.checkStatusCode(response.statusCode(), expectedPatchStatus);
+
+        assertThat(response.header("Tus-Resumable"))
+                .as("Версия протокола TUS в ответе PATCH")
+                .isEqualTo(TUS_VERSION);
+
+        assertThat(response.header("Upload-Offset"))
+                .as("Offset после передачи части файла")
+                .isEqualTo(String.valueOf(offset + chunk.length));
+    }
+
+
 }
