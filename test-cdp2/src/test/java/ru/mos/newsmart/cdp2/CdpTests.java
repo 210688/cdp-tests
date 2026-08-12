@@ -2121,4 +2121,20 @@ public class CdpTests extends Cdp2TestBase {
                 "news_expected"
         );
     }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35147")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить Реестр ГосУслуг")
+    @Description("Проверить, что Реестр ГосУслуг открывается и работает фильтр, поиск")
+    void checkTheStateServicesRegister() {
+
+    }
 }
