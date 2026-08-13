@@ -2178,8 +2178,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
-    @DisplayName("Проверить работоспособность раздела Реестры")
-    @Description("Проверить, что реестр создаётся, открывется и удаляется")
+    @DisplayName("Проверить создание раздела \"Реестры\"")
+    @Description("Проверить, что реестр создаётся и удаляется")
     void checkingTheFunctionalityOfTheRegistrySection() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
