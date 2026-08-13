@@ -1669,7 +1669,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка отображения справочника 'FORM_ADDIDNG_REGISTER'")
     public NavigatorPage checkingTheDisplayOfTheFormAddingRegisterDirectory() {
-        checkingTheDisplayOfTheFormAddingRegisterDirectory.shouldHave(text("Добавление/изменение реестра"));
+        checkingTheDisplayOfTheFormAddingRegisterDirectory.shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
         return this;
     }
 
@@ -1681,13 +1681,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить, что открылся справочник 'Добавление/изменение реестра'")
     public NavigatorPage makeSureThatTheAddModifyRegistryDirectoryIsOpen() {
-        makeSureThatTheAddModifyRegistryDirectoryIsOpen.shouldHave(text("Добавление/изменение реестра"));
+        makeSureThatTheAddModifyRegistryDirectoryIsOpen.shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
         return this;
     }
 
     @Step("Ввести в поле 'Введите наименование реестра' наименование реестра 'Реестр для автотестов'")
     public NavigatorPage enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField() {
-        enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField.setValue("Реестр для автотестов");
+        enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField.setValue(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS));
         return this;
     }
 
@@ -1776,7 +1776,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить, что открылся справочник 'Реестры'")
     public NavigatorPage checkThatTheRegistersDirectoryIsOpen() {
-        checkThatTheRegistersDirectoryIsOpen.shouldHave(text("Реестры"));
+        checkThatTheRegistersDirectoryIsOpen.shouldHave(text(String.valueOf(REGISTRIES)));
         return this;
     }
 
@@ -1788,7 +1788,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Ввести в поле 'Найти' название реестра 'Реестр для автотестов'")
     public NavigatorPage enterTheRegistryNameAutotestRegistryInTheFindField() {
-        enterTheRegistryNameAutotestRegistryInTheFindField.setValue("Реестр для автотестов");
+        enterTheRegistryNameAutotestRegistryInTheFindField.setValue(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS));
         return this;
     }
 
@@ -1812,7 +1812,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить, что открылся попап 'Удаление элементов'")
     public NavigatorPage makeSureTheDeleteElementsPopUpOpens() {
-        makeSureTheDeleteElementsPopUpOpens.shouldHave(text("Удаление элементов"));
+        makeSureTheDeleteElementsPopUpOpens.shouldHave(text(String.valueOf(REMOVING_ELEMENTS)));
         return this;
     }
 
@@ -1830,7 +1830,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить уведомление 'Данные сохранены'")
     public NavigatorPage checkTheNotificationDataSaved() {
-        checkTheNotificationDataSaved.shouldHave(text("Данные сохранены"));
+        checkTheNotificationDataSaved.shouldHave(text(String.valueOf(DATA_SAVED)));
         return this;
     }
 }

@@ -1,8 +1,6 @@
 package data.enums;
 
 public enum NavigatorPageCdp2 {
-
-
     DICTIONARY_OF_GOVERNMENT_SERVICE("DICT_GU"),
     DICTIONARY_OF_GOVERNMENT_FUNCTION("DICT_GF"),
     EXT_DICTIONARY_DEFINITIONS("EXTDICT_Definitions"),
@@ -31,10 +29,14 @@ public enum NavigatorPageCdp2 {
     DICTIONARY_CONSTRUCTOR("Конструктор справочника"),
     REPORT_CONSTRUCTOR("Строки"),
     NAME_OF_DICT("Справочник для авто теста"),
+
     NEW_USER_NAME("Сорокпять"),
     HEADER_OF_SELECTED_USER_MODAL_WINDOW("Редактирование пользователя"),
+
     NEW_USER_ROLE("NEW_USER"),
+
     ADMINISTRATOR_USER_ROLE("Administrator"),
+
     OPERATING_ORGANIZATION_USER_ROLE("Эксплуатирующая организация (ЭО)"),
     BUSINESS_PROCESS_MANAGER_USER_ROLE("Ответственный за БП"),
     OIV_EMPLOYEE_USER_ROLE("Сотрудник ОИВ"),
@@ -53,6 +55,11 @@ public enum NavigatorPageCdp2 {
     THIRD_ELEMENT_ID("3"),
     NAME_OF_PARAMETER("Идентификатор"),
     TYPE_OF_PARAMETER("Строка"),
+    ADDING_MODIFYING_REGISTRY("Добавление/изменение реестра"),
+    REGISTRY_FOR_AUTOMATED_TESTS("Реестр для автотестов"),
+    REGISTRIES("Реестры"),
+    REMOVING_ELEMENTS("Удаление элементов"),
+    DATA_SAVED("Данные сохранены"),
     NAME_OF_REPORT("Отчет для авто теста");
 
     private final String value;

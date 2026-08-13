@@ -10,6 +10,8 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.REGISTERS;
+import static data.enums.NavigatorPageCdp2.REGISTRY_FOR_AUTOMATED_TESTS;
+import static data.enums.RegistriesCdp2.*;
 import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
@@ -111,7 +113,7 @@ public class FormRegistersPage {
 
     @Step("Ввести в поле \"Наименование реестра\" название реестра \"Реестр календарно-сетевых графиков\"")
     public FormRegistersPage enterTheRegistryNameRegisterOfCalendar() {
-        enterTheRegistryNameRegisterOfCalendar.setValue("Реестр календарно-сетевых графиков");
+        enterTheRegistryNameRegisterOfCalendar.setValue(String.valueOf(REGISTER_OF_CALENDAR_AND_NETWORK_SCHEDULES));
         return this;
     }
 
@@ -123,7 +125,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается реестр \"Реестр календарно-сетевых графиков\"")
     public FormRegistersPage checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsDisplayed() {
-        registryRegisterOfCalendarAndNetworkSchedulesIsDisplayed.shouldHave(text("Реестр календарно-сетевых графиков"));
+        registryRegisterOfCalendarAndNetworkSchedulesIsDisplayed.shouldHave(text(String.valueOf(REGISTER_OF_CALENDAR_AND_NETWORK_SCHEDULES)));
         return this;
     }
 
@@ -135,7 +137,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что открылся реестр \"Реестр календарно-сетевых графиков\"")
     public FormRegistersPage checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen() {
-        checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen.shouldHave(text("Реестр календарно-сетевых графиков"));
+        checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen.shouldHave(text(String.valueOf(REGISTER_OF_CALENDAR_AND_NETWORK_SCHEDULES)));
         return this;
     }
 
@@ -147,7 +149,7 @@ public class FormRegistersPage {
 
     @Step("Проверить что открылся попап \"Видимость столбцов\"")
     public FormRegistersPage checkThatTheColumnVisibilityPopUpHasOpened() {
-        checkThatTheColumnVisibilityPopUpHasOpened.shouldHave(text("Видимость столбцов"));
+        checkThatTheColumnVisibilityPopUpHasOpened.shouldHave(text(String.valueOf(COLUMN_VISIBILITY)));
         return this;
     }
 
@@ -159,19 +161,19 @@ public class FormRegistersPage {
 
     @Step("Нажать на чек-бокс \"№\"")
     public FormRegistersPage clickOnTheCheckboxNumber() {
-        clickOnTheCheckboxNumber.filter(Condition.text("№")).first().click();
+        clickOnTheCheckboxNumber.filter(Condition.text(String.valueOf(NUMBER))).first().click();
         return this;
     }
 
     @Step("Нажать на чек-бокс \"Наименование\"")
     public FormRegistersPage clickOnTheCheckboxName() {
-        clickOnTheCheckboxName.filter(Condition.text("Наименование")).first().click();
+        clickOnTheCheckboxName.filter(Condition.text(String.valueOf(NAME))).first().click();
         return this;
     }
 
     @Step("Нажать на чек-бокс \"Порядковый номер КСГ\"")
     public FormRegistersPage clickOnTheCheckboxKsgSerialNumber() {
-        clickOnTheCheckboxKsgSerialNumber.filter(Condition.text("Порядковый номер КСГ")).first().click();
+        clickOnTheCheckboxKsgSerialNumber.filter(Condition.text(String.valueOf(KSG_SERIAL_NUMBER))).first().click();
         return this;
     }
 
@@ -210,13 +212,13 @@ public class FormRegistersPage {
 
     @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр для автотестов'")
     public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField() {
-        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue("Реестр для автотестов");
+        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS));
         return this;
     }
 
     @Step("Проверить, что отображается реестр в блоке 'Реестр для автотестов'")
     public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
-        verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldHave(text("Реестр для автотестов"), defaultTimeout());
+        verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldHave(text(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS)), defaultTimeout());
         return this;
     }
 
@@ -240,7 +242,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что не отображается реестр в блоке 'Реестр для автотестов'")
     public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
-        verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldNotHave(text("Реестр для автотестов"), defaultTimeout());
+        verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldNotHave(text(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS)), defaultTimeout());
         return this;
     }
 
@@ -264,7 +266,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что открылся реестр 'Реестр государственных услуг'")
     public FormRegistersPage checkThatTheRegisterOfStateServicesRegistryHasOpened() {
-        checkThatTheRegisterOfStateServicesRegistryHasOpened.shouldHave(text("Реестр государственных услуг"));
+        checkThatTheRegisterOfStateServicesRegistryHasOpened.shouldHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)));
         return this;
     }
 
@@ -282,13 +284,13 @@ public class FormRegistersPage {
 
     @Step("Ввести в поле \"Наименование реестра\" название реестра \"Заявления\"")
     public FormRegistersPage enterTheNameOfTheRegisterApplicationsInTheRegisterNameField() {
-        enterTheNameOfTheRegisterApplicationsInTheRegisterNameField.setValue("Заявления");
+        enterTheNameOfTheRegisterApplicationsInTheRegisterNameField.setValue(String.valueOf(STATEMENTS));
         return this;
     }
 
     @Step("Проверить, что отображается реестр \"Заявления на выдачу Градостроительных планов земельных участков\"")
     public FormRegistersPage verifyThatTheApplicationsRegistryIsDisplayed() {
-        verifyThatTheApplicationsRegistryIsDisplayed.shouldHave(text("Заявления на выдачу Градостроительных планов земельных участков"));
+        verifyThatTheApplicationsRegistryIsDisplayed.shouldHave(text(String.valueOf(APPLICATIONS_FOR_THE_ISSUANCE_OF_URBAN_DEVELOPMENT_PLANS_FOR_LAND_PLOTS)));
         return this;
     }
 
@@ -306,7 +308,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается  все реестры")
     public FormRegistersPage checkThatAllRegistriesAreDisplayed() {
-        checkThatAllRegistriesAreDisplayed.shouldHave(text("Реестр государственных услуг"));
+        checkThatAllRegistriesAreDisplayed.shouldHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)));
         return this;
     }
 
@@ -318,7 +320,7 @@ public class FormRegistersPage {
 
     @Step("Выбрать в поле 'Выберите обладателя информации' наименование 'Комитет по архитектуре и градостроительству города Москвы'")
     public FormRegistersPage inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow() {
-        inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow.setValue("Комитет по архитектуре и градостроительству города Москвы");
+        inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow.setValue(String.valueOf(COMMITTEE_FOR_ARCHITECTURE_AND_URBAN_DEVELOPMENT_OF_THE_CITY_OF_MOSCOW));
         return this;
     }
 
@@ -330,7 +332,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается по названию \"Комитет по архитектуре и градостроительству города Москвы\"")
     public FormRegistersPage checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow() {
-        checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text(String.valueOf(COMMITTEE_FOR_ARCHITECTURE_AND_URBAN_DEVELOPMENT_OF_THE_CITY_OF_MOSCOW)));
         return this;
     }
 
@@ -342,7 +344,7 @@ public class FormRegistersPage {
 
     @Step("Выбрать в поле 'Выберите ответственного ДИТ' наименование 'админ'")
     public FormRegistersPage selectTheNameAdminInTheSelectTheResponsibleDitField() {
-        selectTheNameAdminInTheSelectTheResponsibleDitField.setValue("админ");
+        selectTheNameAdminInTheSelectTheResponsibleDitField.setValue(String.valueOf(ADMIN));
         return this;
     }
 
@@ -354,7 +356,7 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается по названию 'админ'")
     public FormRegistersPage checkWhatIsDisplayedUnderTheNameAdmin() {
-        checkWhatIsDisplayedUnderTheNameAdmin.shouldHave(text("админ"));
+        checkWhatIsDisplayedUnderTheNameAdmin.shouldHave(text(String.valueOf(ADMIN)));
         return this;
     }
 }
