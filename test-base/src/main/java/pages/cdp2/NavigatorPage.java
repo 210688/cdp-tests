@@ -263,7 +263,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             checkThatTheRegistersDirectoryIsOpen = $("div.editable label[title='Реестры']"),
             enterTheRegistryNameAutotestRegistryInTheFindField = $(".autofilter_search.ng-pristine"),
             clickOnTheApplyFoundButton = $(byText("Применить найденные")),
-            clickOnTheRegistryRegistryForAutotests = $(byText("Реестр для автотестов")),
+            clickOnTheRegistryRegistryForAutotests = $("div[title='Реестр для автотестов']"),
             clickOnTheDeleteItemButton = $("button.ui-iconbutton[title='Удалить элемент']"),
             makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
             clickOnTheYesDeleteButton = $(byText("Да, удалить")),
