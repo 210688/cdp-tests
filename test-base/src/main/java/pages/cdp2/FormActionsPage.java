@@ -61,10 +61,34 @@ public class FormActionsPage {
     @Step("Проверка наличия элементов на странице \"Возможности\"")
     public FormActionsPage checkExistElements() {
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
+        checkExistFilterElementsOnActionPage();
+        checkExistFavoritesElementsOnActionPage();
+        checkingCompletenessOfTheActionRegisterOnActionPage();
+        checkExistPaginationElementsOnActionPage();
+        return this;
+    }
+
+    @Step("Проверка наличия элементов фильтрации на странице \"Возможности\"")
+    public FormActionsPage checkExistFilterElementsOnActionPage() {
         filterButton.shouldBe(visible).click();
         filterFieldInput.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия элементов избранного на странице \"Возможности\"")
+    public FormActionsPage checkExistFavoritesElementsOnActionPage() {
         favoritesButton.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наполнения реестра возможностей на странице \"Возможности\"")
+    public FormActionsPage checkingCompletenessOfTheActionRegisterOnActionPage() {
         anyActionInRegister.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия элементов пагинации на странице \"Возможности\"")
+    public FormActionsPage checkExistPaginationElementsOnActionPage() {
         paginationButtons.shouldBe(visible);
         return this;
     }
@@ -79,7 +103,6 @@ public class FormActionsPage {
 
     @Step("Проверка фильтрации по полю 'Наименование возможности'")
     public FormActionsPage checkFiltrationByActionNameField() {
-        openFormActionsPage();
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
         filterButton.shouldBe(visible).click();
         filterFieldInput.shouldBe(visible).setValue(String.valueOf(FILTER_VALUE));

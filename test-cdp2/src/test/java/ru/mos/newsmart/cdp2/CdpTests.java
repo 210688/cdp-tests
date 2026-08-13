@@ -466,6 +466,122 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить открытие реестра возможностей")
+    @Description("Проверка открытия реестра возможностей после нажатия на кнопку бокового сайдбара 'Возможности'")
+    void checkTheOpeningOfTheRegistryOfActions() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие элементов на странице возможностей")
+    @Description("Проверка наличия функциональных элементов интерфейса на странице 'Возможности'")
+    void checkForElementsOnActionsPage() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkExistElements();
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить фильтрацию в разделе Возможности")
+    @Description("Проверка функционала фильтрации в реестре на странице 'Возможности'")
+    void checkFiltrationOfActionSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkFiltrationByActionNameField();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Открыть карточку возможности")
+    @Description("Проверка перехода в карточку возможности при нажатии на наименование возможности из реестра на странице 'Возможности'")
+    void openActionCard() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkTheRedirectOfActionHyperlink();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить добавление возможности в избранное")
+    @Description("Проверка добавления возможности из реестра в раздел 'Избранное 'на странице 'Возможности'")
+    void checkAddingActionInFavorites() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkAddingActionInFavourites();
+        mainPage
+                .backToMainPage()
+                .compareActualCounterOfFavouriteActionsBlock()
+                .backToMainPage()
+                .removeFavouriteActionFromBlock();
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @AllureId("28747")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
@@ -481,17 +597,6 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
-        formActionsPage
-                .openFormActionsPage()
-                .checkExistElements()
-                .checkTheRedirectOfActionHyperlink()
-                .checkFiltrationByActionNameField()
-                .checkAddingActionInFavourites();
-        mainPage
-                .backToMainPage()
-                .compareActualCounterOfFavouriteActionsBlock()
-                .backToMainPage()
-                .removeFavouriteActionFromBlock();
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
