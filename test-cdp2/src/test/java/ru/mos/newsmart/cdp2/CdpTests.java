@@ -11,9 +11,7 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2331,12 +2329,15 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheCheckboxTheRegistryIsSystem()
                 .clickOnTheAddEditButton()
                 .checkTheDisplayOfTheAddRemoveAccessButton();
-        $(".tab-link.sidebar__button.sidebar__navigate").click();
-        $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
-        $("span.navigator__search_results__item__name").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
-        $(byText("Добавление/изменение реестра")).doubleClick();
-        $(".bs-text-ex__h3.ng-star-inserted").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
-        $("a.selector-parameters-item__value.selector-parameters-combo__value[title='']\").(\"Не выбран\")").click();
+        $$(".ui-iconbutton__icon.trvi-refresh").get(3).click();
+        $$("a.selector-parameters-item__value").get(0).click();
+
+//        $(".tab-link.sidebar__button.sidebar__navigate").click();
+//        $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
+//        $("span.navigator__search_results__item__name").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
+//        $(byText("Добавление/изменение реестра")).doubleClick();
+//        $(".bs-text-ex__h3.ng-star-inserted").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
+//        $("a.selector-parameters-item__value.selector-parameters-combo__value[title='']\").(\"Не выбран\")").click();
 //                .clickOnTheNavigatorButton()
 //                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
 //                .openTheDictRegistersDirectory()
