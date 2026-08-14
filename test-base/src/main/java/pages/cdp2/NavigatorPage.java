@@ -23,6 +23,7 @@ import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static pages.cdp2.ModellerPage.deployId;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 
@@ -1760,7 +1761,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
     public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
-        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible);
+        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, defaultTimeout());
         return this;
     }
     @Step("Ввести в поле 'Найти объекты' название справочника 'DICT_REGISTERS'")
