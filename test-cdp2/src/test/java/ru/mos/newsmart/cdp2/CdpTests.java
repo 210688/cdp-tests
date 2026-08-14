@@ -2287,4 +2287,22 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheResetButton()
                 .checkThatAllRegistriesAreDisplayed();
     }
+
+    @Test
+    @Comment(description = "Запускается только на пп, происходит создание, редактирование и удаление реестра")
+    @OnPreprodAndStageAndLcsOnly
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35156")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
+    @DisplayName("Проверить редактирование раздела \"Реестры\"")
+    @Description("Проверить, что реестр создаётся, редактируется и удаляется")
+    void checkEditingOfTheRegistrySection() {
+
+    }
 }
