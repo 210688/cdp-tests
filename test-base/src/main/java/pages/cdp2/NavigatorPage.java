@@ -251,7 +251,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             clickOnTheDropDownListSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
             selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы")),
             clickOnTheDropDownListSelectResponsiblePerson = $(byText("Выберите ответственного")),
-            selectAdminFromTheDropDownList = $(byText("админ")),
+            selectAdminFromTheDropDownList = $(byText("admin admin")),
             clickOnTheDropDownListSelectStatus = $(byText("Выберите статус")),
             selectActiveFromTheDropDownList = $(byText("Активен")),
             clickOnTheSelectIconDropDownList = $(byText("Выберите иконку")),
