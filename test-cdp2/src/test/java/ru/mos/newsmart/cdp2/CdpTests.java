@@ -2331,6 +2331,7 @@ public class CdpTests extends Cdp2TestBase {
                 .checkTheDisplayOfTheAddRemoveAccessButton();
         $$(".ui-iconbutton__icon.trvi-refresh").get(3).click();
         $$("a.selector-parameters-item__value").get(0).click();
+        $(".selector-parameters__search.ng-valid").setValue("Реестр для автотестов").click();
 
 //        $(".tab-link.sidebar__button.sidebar__navigate").click();
 //        $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
