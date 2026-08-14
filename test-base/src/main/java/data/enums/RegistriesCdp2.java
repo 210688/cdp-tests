@@ -10,7 +10,7 @@ public enum RegistriesCdp2 {
     REGISTER_OF_PUBLIC_SERVICES("Реестр государственных услуг"),
     STATEMENTS("Заявления"),
 
-    ADMIN("админ"),
+    ADMIN("Захарова Полина Андреевна"),
     COMMITTEE_FOR_ARCHITECTURE_AND_URBAN_DEVELOPMENT_OF_THE_CITY_OF_MOSCOW("Комитет по архитектуре и градостроительству города Москвы"),
     APPLICATIONS_FOR_THE_ISSUANCE_OF_URBAN_DEVELOPMENT_PLANS_FOR_LAND_PLOTS("Заявления на выдачу Градостроительных планов земельных участков");
 

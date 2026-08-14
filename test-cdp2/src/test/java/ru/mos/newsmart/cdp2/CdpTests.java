@@ -2206,7 +2206,7 @@ public class CdpTests extends Cdp2TestBase {
                 .selectDronePeachBackgroundFromTheDropDownList()
                 .clickTheCheckboxTheRegistryIsSystem()
                 .clickOnTheAddEditButton()
-                .checkTheDisplayOfTheAddRemoveAccessButton();
+                .checkTheDisplayOfTheAddRemoveAccessButton()
 //        loginPage
 //                .closeBrowser()
 //                .openAutorizationPageWithGosSudirCdp2()
@@ -2263,8 +2263,7 @@ public class CdpTests extends Cdp2TestBase {
 //                .clickEditAppButton();
 //                .checkVisibleMessageOnNavigatorHomePage()
 //                               .openNavigatorSearch()
-                $(".tab-link.sidebar__button.sidebar__navigate").click();
-        navigatorPage
+        .clickOnTheNavigatorButton()
                 .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
                 .openTheDictRegistersDirectory()
                 .checkThatTheRegistersDirectoryIsOpen()
@@ -2277,5 +2276,71 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
                 .checkTheNotificationDataSaved();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35155")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("prodCdpV2")})
+    @DisplayName("Проверить работу фильтра раздела \"Реестры\"")
+    @Description("Проверить, что фильтр работает в разделе \"Реестры\"")
+    void checkTheOperationOfTheFilterInTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheFilterButton()
+                .enterTheRegistryNameRegistryForAutotestsInTheRegisterOfPublicServices()
+                .clickTheApplyButton()
+                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheAllRegistriesButton()
+                .clickOnTheStarButtonFavorites()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickTheSecondTimeOnTheStarButtonFavorites()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheResetButton()
+                .clickOnTheAllRegistriesButton()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfStateServicesRegistryHasOpened()
+                .clickOnTheRegistryButtonInTheBreadcrumbsMenu()
+                .checkIfTheRegistryPageIsDisplayed()
+                .clickOnTheFilterButton()
+                .enterTheNameOfTheRegisterApplicationsInTheRegisterNameField()
+                .clickTheApplyButton()
+                .verifyThatTheApplicationsRegistryIsDisplayed()
+                .enterTheRegistryNameAbgdInTheRegistryNameField()
+                .clickTheApplyButton()
+                .checkThatTheRegistryNamedAbgdIsNotDisplayed()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheOwnerOfTheInformation()
+                .inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
+                .clickOnTheCheckboxSelectFound()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheResponsibleDit()
+                .selectTheNameAdminInTheSelectTheResponsibleDitField()
+                .clickOnTheAdminCheckbox()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedUnderTheNameAdmin()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed();
     }
 }

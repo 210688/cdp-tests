@@ -52,10 +52,12 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
+            verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр государственных услуг']"),
            clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $("div.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
+            verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр государственных услуг']"),
             clickOnTheResetButton = $(byText("Сбросить")),
             clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
             checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
@@ -72,8 +74,8 @@ public class FormRegistersPage {
             checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы")),
             clickOnTheFieldSelectTheResponsibleDit = $(byText("Выберите ответственного ДИТ")),
             selectTheNameAdminInTheSelectTheResponsibleDitField = $(".selector-parameters__search.ng-pristine"),
-            clickOnTheAdminCheckbox = $(byText("админ")),
-            checkWhatIsDisplayedUnderTheNameAdmin = $(byText("админ"));
+            clickOnTheAdminCheckbox = $(byText("Захарова Полина Андреевна")),
+            checkWhatIsDisplayedUnderTheNameAdmin = $(byText("Захарова Полина Андреевна"));
 
     private final ElementsCollection
 
@@ -342,7 +344,7 @@ public class FormRegistersPage {
         return this;
     }
 
-    @Step("Выбрать в поле 'Выберите ответственного ДИТ' наименование 'админ'")
+    @Step("Выбрать в поле 'Выберите ответственного ДИТ' наименование 'Захарова Полина Андреевна'")
     public FormRegistersPage selectTheNameAdminInTheSelectTheResponsibleDitField() {
         selectTheNameAdminInTheSelectTheResponsibleDitField.setValue(String.valueOf(ADMIN));
         return this;
@@ -354,9 +356,27 @@ public class FormRegistersPage {
         return this;
     }
 
-    @Step("Проверить, что отображается по названию 'админ'")
+    @Step("Проверить, что отображается по названию 'Захарова Полина Андреевна'")
     public FormRegistersPage checkWhatIsDisplayedUnderTheNameAdmin() {
         checkWhatIsDisplayedUnderTheNameAdmin.shouldHave(text(String.valueOf(ADMIN)));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр государственных услуг'")
+    public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegisterOfPublicServices() {
+        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue(String.valueOf(REGISTER_OF_PUBLIC_SERVICES));
+        return this;
+    }
+
+    @Step("Проверить, что отображается реестр в блоке 'Реестр государственных услуг'")
+    public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
+        verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)), defaultTimeout());
+        return this;
+    }
+
+    @Step("Проверить, что не отображается реестр в блоке 'Реестр государственных услуг'")
+    public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
+        verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldNotHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)), defaultTimeout());
         return this;
     }
 }

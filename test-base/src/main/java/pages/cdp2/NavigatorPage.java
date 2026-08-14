@@ -268,6 +268,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
             clickOnTheYesDeleteButton = $(byText("Да, удалить")),
             clickOnTheYesSaveButton = $(".ui-iconbutton__icon.trvi-save"),
+            clickOnTheNavigatorButton = $(".tab-link.sidebar__button.sidebar__navigate"),
             checkTheNotificationDataSaved = $(byText("Данные сохранены"));
 
     private static final ElementsCollection
@@ -1831,6 +1832,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     @Step("Проверить уведомление 'Данные сохранены'")
     public NavigatorPage checkTheNotificationDataSaved() {
         checkTheNotificationDataSaved.shouldHave(text(String.valueOf(DATA_SAVED)));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Навигатор'")
+    public NavigatorPage clickOnTheNavigatorButton() {
+        clickOnTheNavigatorButton.click();
         return this;
     }
 }
