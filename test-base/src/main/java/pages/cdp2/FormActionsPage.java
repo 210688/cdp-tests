@@ -29,13 +29,13 @@ public class FormActionsPage {
             favoritesButton = $(byText("Избранное")),
             anyActionInRegister = $("div.hyperlinkCell"),
             paginationButtons = $("bsc-ui-pager.grid-pager"),
-            titleOfPublicateNewsActionCard = $("h4.bs-text-ex__h4"),
-            navigationChainInActionCard = $(byText("Карточка возможности")),
-            publicateNewsAction = $("div[title=' Опубликовать новость']"),
-            changeNewsAction = $("div[title=' Изменить новость']"),
-            createdAction = $("div[title=' Процесс для автотестов']"),
+            titleOfPublicateNewsActionCard = $("h1.bs-text-ex__h1"),
+            navigationChainInActionCard = $(byText("Опубликовать новость")),
+            publicateNewsAction = $("div[title=' Публикация новости']"),
+            changeNewsAction = $("div[title=' Изменение новости']"),
+            createdAction = $("div[title=' Задача для автотестов №1']"),
             editAppButton = $("button[title='Редактировать приложение']"),
-            filterButton = $("button.btn-type-text"),
+            filterButton = $("button.btn-type-custom"),
             resetButton = $(byText("Сбросить")),
             titleOfCreatedAction = $("h4.bs-text-ex__h4"),
             titleOfRunningActionRegister = $("h4.bs-text-ex__h4"),
@@ -152,20 +152,20 @@ public class FormActionsPage {
         return block.get(1).$$(favourite).size();
     }
 
-    @Step("Открыть созданную возможность в реестре 'Возможности'")
-    public FormActionsPage openCreatedActionInActionsPage() {
+    @Step("Найти созданную возможность в реестре 'Возможности'")
+    public FormActionsPage findCreatedActionInActionsPage() {
         openFormActionsPage();
         titleOfActionsPage.shouldHave(text(ACTIONS.toString()), ofSeconds(5));
         filterButton.shouldBe(visible).click();
-        filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfProcess());
+        filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
         confirmFiltrationButton.click();
-        createdAction.shouldBe(visible, ofSeconds(5)).click();
+        createdAction.shouldBe(visible, ofSeconds(5));
         return this;
     }
 
-    @Step("Проверить название заголовка карточки созданной возможности 'Процесс для автотестов'")
+    @Step("Проверить название заголовка карточки созданной возможности 'Задача для автотестов №1'")
     public FormActionsPage shouldVisibleTitleOfCreatedAction() {
-        titleOfCreatedAction.shouldHave(text(valuesOfProcess.getNameOfProcess()));
+        titleOfCreatedAction.shouldHave(text(valuesOfProcess.getNameOfTask1()));
         return this;
     }
 
@@ -218,11 +218,9 @@ public class FormActionsPage {
     public FormActionsPage checkOfCreatedActionFields() {
         filledActionCard.shouldHave(text(valuesOfProcess.getResponsibleOrganization()));
         filledActionCard.shouldHave(text(valuesOfProcess.getOperatingOrganizationRoleOwner()));
-        filledActionCard.shouldHave(text(valuesOfProcess.getBPResponsibleRoleOwner()));
-        filledActionCard.shouldHave(text(valuesOfProcess.getDITSystemOperatorRoleOwner()));
+        filledActionCard.shouldHave(text(valuesOfProcess.getEmployeeOfExecutiveAuthorityOwner()));
         filledActionCard.shouldHave(text(valueOfDescriptionOfProcess));
         filledActionCard.shouldHave(text(valueOfDescriptionOfResult));
-        filledActionCard.shouldHave(text(valueOfListOfRegulatoryLegalActs));
         filledActionCard.shouldHave(text(valuesOfProcess.getProcessExecutionTime()));
         filledActionCard.shouldHave(text(valuesOfProcess.getNameOfTask1()));
         filledActionCard.shouldHave(text(valuesOfProcess.getNameOfTask2()));

@@ -466,12 +466,13 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35186")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить открытие реестра возможностей")
+    @DisplayName("Открыть реестр возможностей")
     @Description("Проверка открытия реестра возможностей после нажатия на кнопку бокового сайдбара 'Возможности'")
-    void checkTheOpeningOfTheRegistryOfActions() {
+    void openRegistryOfActions() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -487,6 +488,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35185")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -510,6 +512,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35187")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -532,6 +535,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35184")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -554,6 +558,7 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35183")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -575,6 +580,102 @@ public class CdpTests extends Cdp2TestBase {
                 .removeFavouriteActionFromBlock();
     }
 
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35189")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить загрузку диаграммы возможности в моделлер")
+    @Description("Проверка загрузки диаграммы возможности в моделлере диаграмм")
+    void checkLoadingOfActionDiagramIntoTheModeller() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35188")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить деплой диаграммы возможности в моделлер")
+    @Description("Проверка загрузки и деплоя диаграммы возможности в моделлере")
+    void checkDeploymentOfActionDiagramIntoTheModeller() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId()
+                .closeNotificationWindowAboutSuccessDeploy()
+                .checkAndDeleteOfUploadedDeploy();
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35190")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие id диаграммы возможности в справочнике 'EXTDICT_DEFINITIONS'")
+    @Description("Проверка появления id диаграммы возможности после успешного деплоя в справочнике 'EXTDICT_DEFINITIONS'")
+    void checkForPresenceOfActionDiagramIdInExtDictDefinitionsDirectory() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
+                .checkExistCreatedDeployById();
+        modellerPage
+                .openModellerPage()
+                .checkAndDeleteOfUploadedDeploy();
+    }
 
     @Test
     @Epic("ОАСИ")
@@ -583,6 +684,58 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
     @AllureId("28747")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить создание возможности")
+    @Description("Проверка создания бизнес процесса возможности через форму добавления процесса")
+    void checkTheCreationOfAction() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .openDictBP()
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
+                .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
+                .shouldVisibleFormAddingOpp()
+                .createTestProcess()
+                .checkOfCreateAction()
+                .createFirstTask()
+                .checkOfCreateFirstTask()
+                .createSecondTask()
+                .checkOfCreateSecondTask()
+                .checkExistButtonOfCompleteThePublicationProcess()
+                .clickOpenAppButton();
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .findCreatedActionInActionsPage()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .openDictBP()
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
+    }
+
+
+    //@Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
@@ -617,7 +770,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openDictInSearchResult(String.valueOf(DICT_BP))
                 .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
                 .closeCurrentDictTabInNavigator();
-        modellerPage
+        /*modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
                 .checkUploadingDiagrammInModeller()
@@ -626,8 +779,8 @@ public class CdpTests extends Cdp2TestBase {
                 .clickDeployDiagramButton()
                 .enterDeployName()
                 .clickDeployButton()
-                .getDeployId();
-        navigatorPage
+                .getDeployId();*/
+        /*navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
@@ -647,15 +800,15 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldExistCreatedGf(String.valueOf(NEW_CREATED_GF))
                 .openCreatedGf(String.valueOf(NEW_CREATED_GF))
                 .shouldVisibleTitleOfCreatedGf()
-                .checkOfCreatedGfFields();
+                .checkOfCreatedGfFields();*/
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                /*.searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
                 .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
                 .checkExistCreatedDeployById()
-                .backOnNavigatorSearchPage()
+                .backOnNavigatorSearchPage()*/
                 .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
                 .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
                 .shouldVisibleFormAddingOpp()
@@ -670,15 +823,15 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForTestUser();
         formActionsPage
-                .openCreatedActionInActionsPage()
+                .findCreatedActionInActionsPage()
                 .shouldVisibleTitleOfCreatedAction()
-                .checkOfCreatedActionFields()
-                .clickLaunchButton()
+                .checkOfCreatedActionFields();
+                /*.clickLaunchButton()
                 .openCreatedActionInActionsPage()
                 .clickLaunchHistoryButton()
                 .clickRegistryOfRunningActionsButton()
                 .checkTableHasRecordOfRunningAction()
-                .clickEditAppButton();
+                .clickEditAppButton();*/
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()

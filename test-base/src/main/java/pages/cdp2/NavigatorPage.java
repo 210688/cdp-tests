@@ -1,6 +1,7 @@
 package pages.cdp2;
 
 import com.codeborne.selenide.*;
+import data.enums.ModellerPageCdp2;
 import data.enums.NavigatorPageCdp2;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
@@ -56,6 +57,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             searchInUsersListField = $("div.edit__top__right input.ui-input"),
             tableOfUsers = $("div.users-table cdk-virtual-scroll-viewport"),
             resultSearchDict = $(".navigator__search_results__item__name"),
+            dictBpInNavigatorSearch = $("a[title='01. Реестр возможностей']"),
             nameOfCreatedGuInDict = $("div[title='Госуслуга для автотестов']"),
             nameOfCreatedGfInDict = $("div[title='Госфункция для автотестов']"),
             buttonDeleteElement = $("button[title='Удалить элемент']"),
@@ -112,7 +114,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     "/ancestor::div[contains(@class, 'justify-content-between')]//textarea[@placeholder='Введите значение']"),
             processExecutionTimeField = $x("//p[contains(text(), 'Cроки исполнения процесса')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
-            idVersionOfProcessField = $x("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)*')]" +
+            idVersionOfProcessField = $x("//p[contains(text(), 'Идентификатор версии процесса (схемы из Camunda)')]" +
                     "/ancestor::div[contains(@class, 'justify-content-between')]//input[@placeholder='Введите значение']"),
             associatedGuGfField = $$("div").filterBy(Condition.text("Связанная ГУ/ГФ"))
                     .first()
@@ -123,25 +125,41 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .first()
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
-            chooseCreatedGf = $(byText("Госфункция для автотестов")),
+            chooseCreatedGf = $("div.cdk-overlay-pane").$(byText("Автогосфункция")),
+            searchFieldOfExistedGf = $("div.cdk-overlay-pane input[placeholder = 'Найти']"),
             responsibleOrganizationsField = $$("div").filterBy(Condition.text("Ответственные организации*"))
                     .first()
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
             chooseResponsibleOrganization = $(byText("Главархив Москвы")),
+            chooseLaunchOrganization = $("div[title = 'Правительство Москвы']"),
             processOwnerField = $$("div").filterBy(Condition.text("Владелец процесса*"))
                     .first()
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
             searchFieldInOwnerList = $("input[placeholder='Найти']"),
-            chooseOperatingOrganizationRoleOwner = $(byTitle("Сороквосемь Сороквосемь ")),
-            chooseBPResponsibleRoleOwner = $(byTitle("Сороксемь Сороксемь ")),
-            chooseDITSystemOperatorRoleOwner = $(byTitle("Сорокшесть Сорокшесть ")),
+            launchOrganizationField = $$("div").filterBy(Condition.text("Организации запуска"))
+            .first()
+            .$$("a")
+            .findBy(Condition.text("Выберите значение")),
+            chooseOperatingOrganizationRoleOwner = $(byTitle("Сороквосемь Сороквосемь Отчество")),
+            chooseEmployeeOfExecutiveAuthorityRoleOwner = $(byTitle("Сороксемь Сороксемь ")),
             informationSystemField = $$("div").filterBy(Condition.text("Информационная система"))
                     .first()
                     .$$("a")
                     .findBy(Condition.text("Выберите значение")),
             chooseInformationSystem = $(byText("ОАСИ Москомархитектуры")),
+            objectGroupField = $$("div").filterBy(Condition.text("Группа объектов*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
+            objectGroupSearchField = $("div.cdk-overlay-pane input[placeholder = 'Найти']"),
+            chooseAccessType = $(byText("Доступен всем пользователям платформы")),
+            chooseObjectGroup = $("div.cdk-overlay-pane").$(byText("Тестовые БП")),
+            accessTypeField = $$("div").filterBy(Condition.text("Тип доступа*"))
+                    .first()
+                    .$$("a")
+                    .findBy(Condition.text("Выберите значение")),
             iconField = $$("div").filterBy(Condition.text("Иконка*"))
                     .first()
                     .$$("a")
@@ -158,10 +176,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
                     .findBy(Condition.text("Выберите значение")),
             selectFromListTypeOfAssignOfPerformer = $(byText("Выбор из списка")),
             launchInitiatorTypeOfAssignOfPerformer = $(byText("Инициатор запуска")),
-            manualLaunchOfActionCheckbox = $("input.formly-checkbox__control"),
-            useGeneralRuleForCalculatingDeadlinesCheckbox = $("input.formly-checkbox__control", 1),
+            manualLaunchOfActionCheckbox = $$("input.formly-checkbox__control").last(),
+            useGeneralRuleForCalculatingDeadlinesCheckbox = $(byText("Используется общее правило расчета дедлайнов")),
+            stepIsAFormOfOpportunityLaunchCheckbox = $(byText("Шаг является формой запуска возможности")),
             addOrChangeProcessButton = $("button.btn-type-main"),
-            addOrChangeTaskButton = $("button.btn-type-basic"),
+            addOrChangeFirstTaskButton = $("button.btn-type-basic",1),
+            addOrChangeSecondTaskButton = $("button.btn-type-basic",0),
             selectorOfActions = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             versionOfProcess = $("label.bs-text-ex__descr"),
             creatingDateOfProcess = $("label.bs-text-ex__descr", 1),
@@ -732,7 +752,15 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         resultSearchDict
                 .shouldHave(text(dictName))
                 .shouldBe(visible)
+                .should(exist)
                 .doubleClick();
+        return this;
+    }
+
+    @Step("Открыть найденный в результатах поиска справочник '{dictName}'")
+    public NavigatorPage openDictBP() {
+        dictBpInNavigatorSearch.shouldBe(visible).click();
+        dictBpInNavigatorSearch.doubleClick();
         return this;
     }
 
@@ -981,7 +1009,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле 'Cроки исполнения процесса (количество дней)' значение '7'")
+    @Step("Ввести в поле 'Cроки исполнения процесса (количество дней)' значение '10'")
     public NavigatorPage enterProcessExecutionTime() {
         processExecutionTimeField.setValue(valuesOfProcess.getProcessExecutionTime());
         return this;
@@ -993,9 +1021,9 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Ввести в поле 'Идентификатор версии процесса (схемы из Camunda)*' значение из справочника 'Definitions'")
+    @Step("Ввести в поле 'Идентификатор версии процесса (схемы из Camunda)*' id деплоя")
     public NavigatorPage enterIdVersionOfProcess() {
-        idVersionOfProcessField.setValue(deployId);
+        idVersionOfProcessField.setValue(String.valueOf(ModellerPageCdp2.DEPLOY_ID));
         return this;
     }
 
@@ -1018,13 +1046,6 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Выбор из списка'")
-    public NavigatorPage enterSelectFromListTypeOfAssignOfPerformer() {
-        typeOfAssignOfPerformerField.click();
-        selectFromListTypeOfAssignOfPerformer.click();
-        return this;
-    }
-
     @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Инициатор запуска'")
     public NavigatorPage enterLaunchInitiatorTypeOfAssignOfPerformer() {
         typeOfAssignOfPerformerField.click();
@@ -1032,9 +1053,17 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Госфункция для автотестов'")
+    @Step("Выбрать в поле 'Тип назначения исполнителя' значение 'Выбор из списка'")
+    public NavigatorPage enterSelectFromListTypeOfAssignOfPerformer() {
+        typeOfAssignOfPerformerField.click();
+        selectFromListTypeOfAssignOfPerformer.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Связанная госфункция' созданную госфункцию 'Автогосфункция'")
     public NavigatorPage enterAssociatedGfField() {
         associatedGfField.shouldBe(visible).click();
+        searchFieldOfExistedGf.setValue(String.valueOf(NavigatorPageCdp2.EXISTED_GF));
         chooseCreatedGf.click();
         associatedGfField.click();
         return this;
@@ -1048,15 +1077,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Выбрать в поле 'Владелец процесса*' 3 тестовые учетные записи с ролями 'Ответственный за БП', 'Оператор системы ДИТ', 'Эксплуатирующая организация (ЭО)'")
+    @Step("Выбрать в поле 'Организации запуска' значение 'Главархив Москвы'")
+    public NavigatorPage enterLaunchOrganizationField() {
+        launchOrganizationField.click();
+        chooseLaunchOrganization.click();
+        launchOrganizationField.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Владелец процесса*' тестовые учетные записи с ролями 'Сотрудник ОИВ' и 'Эксплуатирующая организация (ЭО)'")
     public NavigatorPage enterProcessOwnerField() {
         processOwnerField.click();
         searchFieldInOwnerList.setValue(valuesOfProcess.getOperatingOrganizationRoleOwner());
         chooseOperatingOrganizationRoleOwner.click();
-        searchFieldInOwnerList.setValue(valuesOfProcess.getBPResponsibleRoleOwner());
-        chooseBPResponsibleRoleOwner.click();
-        searchFieldInOwnerList.setValue(valuesOfProcess.getDITSystemOperatorRoleOwner());
-        chooseDITSystemOperatorRoleOwner.click();
+        searchFieldInOwnerList.setValue(valuesOfProcess.getEmployeeOfExecutiveAuthorityOwner());
+        chooseEmployeeOfExecutiveAuthorityRoleOwner.click();
         processOwnerField.click();
         return this;
     }
@@ -1065,6 +1100,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage enterInformationSystemField() {
         informationSystemField.click();
         chooseInformationSystem.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Группа объектов*' значение 'Тестовые БП'")
+    public NavigatorPage enterObjectGroupField() {
+        objectGroupField.click();
+        objectGroupSearchField.setValue(String.valueOf(NavigatorPageCdp2.TEST_GROUP_OF_PROCESS));
+        chooseObjectGroup.click();
+        return this;
+    }
+
+    @Step("Выбрать в поле 'Тип доступа' значение 'Доступен всем пользователям платформы'")
+    public NavigatorPage enterAccessTypeField() {
+        accessTypeField.click();
+        chooseAccessType.click();
         return this;
     }
 
@@ -1094,16 +1144,29 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Активировать чекбокс 'Шаг является формой запуска возможности'")
+    public NavigatorPage activateCheckboxOfStepIsAFormOfOpportunityLaunch() {
+        stepIsAFormOfOpportunityLaunchCheckbox.click();
+        return this;
+    }
+
     @Step("Нажать на кнопку 'Добавить/изменить процесс' для создания возможности")
     public NavigatorPage clickAddingChangeProcessButton() {
         addOrChangeProcessButton.shouldNotBe(disabled, ofSeconds(10)).click();
         return this;
     }
 
-    @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания задачи")
-    public NavigatorPage clickAddOrChangeTaskButton() {
-        addOrChangeTaskButton.shouldNotBe(disabled, ofSeconds(10));
-        addOrChangeTaskButton.click();
+    @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания первой задачи")
+    public NavigatorPage clickAddOrChangeFirstTaskButton() {
+        addOrChangeFirstTaskButton.shouldNotBe(disabled, ofSeconds(10));
+        addOrChangeFirstTaskButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить задачу' для создания второй задачи")
+    public NavigatorPage clickAddOrChangeSecondTaskButton() {
+        addOrChangeSecondTaskButton.shouldNotBe(disabled, ofSeconds(10));
+        addOrChangeSecondTaskButton.click();
         return this;
     }
 
@@ -1145,7 +1208,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить появление кнопки 'Завершить публикацию процесса'")
     public NavigatorPage checkExistButtonOfCompleteThePublicationProcess() {
-        completeThePublicationProcessButton.should(exist);
+        completeThePublicationProcessButton.should(exist).click();
         return this;
     }
 
@@ -1208,19 +1271,21 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Заполнение полей и создание процесса \"Процесс для автотестов\" на форме \"Добавление/изменение процесса\"")
+    @Step("Заполнение обязательных полей и создание процесса \"Процесс для автотестов\" на форме \"Добавление/изменение процесса\"")
     public NavigatorPage createTestProcess() {
         enterNameOfProcess()
                 .enterDescriptionOfProcess()
                 .enterDescriptionOfResult()
-                .enterListOfRegulatoryLegalActs()
                 .enterProcessExecutionTime()
                 .enterAssociatedGuGfField()
                 .enterAssociatedGfField()
                 .enterResponsibleOrganizationsField()
+                .enterLaunchOrganizationField()
                 .enterProcessOwnerField()
                 .enterIdVersionOfProcess()
                 .enterInformationSystemField()
+                .enterObjectGroupField()
+                .enterAccessTypeField()
                 .enterIconField()
                 .setStatusOfProcess()
                 .activateCheckboxOfManualLaunch()
@@ -1232,13 +1297,10 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
     public NavigatorPage createFirstTask() {
         enterNameOfTask(valuesOfProcess.getNameOfTask1())
                 .enterDescriptionOfTask()
-                .enterNumberOfPerformance()
-                .enterSelectFromListTypeOfAssignOfPerformer()
-                .enterPlannedDuration()
-                .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
-                .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask1())
+                .enterLaunchInitiatorTypeOfAssignOfPerformer()
+                .activateCheckboxOfStepIsAFormOfOpportunityLaunch()
                 .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask1())
-                .clickAddOrChangeTaskButton();
+                .clickAddOrChangeFirstTaskButton();
         return this;
     }
 
@@ -1247,12 +1309,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         enterNameOfTask(valuesOfProcess.getNameOfTask2())
                 .enterDescriptionOfTask()
                 .enterNumberOfPerformance()
-                .enterLaunchInitiatorTypeOfAssignOfPerformer()
+                .enterSelectFromListTypeOfAssignOfPerformer()
                 .enterPlannedDuration()
                 .activateCheckboxOfGeneralRuleForCalculatingDeadlines()
                 .enterTaskIdInProcessDiagram(valuesOfProcess.getIdInProcessDiagramForTask2())
                 .enterTaskFormCode(valuesOfProcess.getTaskFormCodeForTask2())
-                .clickAddOrChangeTaskButton();
+                .clickAddOrChangeSecondTaskButton();
         return this;
     }
 
