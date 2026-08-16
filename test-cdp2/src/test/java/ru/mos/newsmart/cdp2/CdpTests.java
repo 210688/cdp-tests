@@ -571,7 +571,6 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForTestUser();
         formActionsPage
-                .openFormActionsPage()
                 .checkAddingActionInFavourites();
         mainPage
                 .backToMainPage()
