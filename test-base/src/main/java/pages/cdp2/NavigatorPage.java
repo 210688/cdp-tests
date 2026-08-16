@@ -1807,6 +1807,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+
     @Step("Нажать на кнопку 'Удалить элемент'")
     public NavigatorPage clickOnTheDeleteItemButton() {
         clickOnTheDeleteItemButton.click();
