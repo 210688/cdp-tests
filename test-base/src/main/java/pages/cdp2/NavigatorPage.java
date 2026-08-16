@@ -268,7 +268,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             clickOnTheDeleteItemButton = $("button.ui-iconbutton[title='Удалить элемент']"),
             makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
             clickOnTheYesDeleteButton = $(byText("Да, удалить")),
-            clickOnTheYesSaveButton = $(".ui-iconbutton__icon.trvi-save"),
+            clickOnTheYesSaveButton = $("button[title='Сохранить']"),
             clickOnTheNavigatorButton = $(".tab-link.sidebar__button.sidebar__navigate"),
             checkTheNotificationDataSaved = $(byText("Данные сохранены"));
 
@@ -1802,14 +1802,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на реестр 'Реестр для автотестов'")
     public NavigatorPage clickOnTheRegistryRegistryForAutotests() {
-        sleep(3);
-        clickOnTheRegistryRegistryForAutotests.shouldHave(visible).click();
+        clickOnTheRegistryRegistryForAutotests.shouldHave(visible).doubleClick();
         return this;
     }
 
     @Step("Нажать на кнопку 'Удалить элемент'")
     public NavigatorPage clickOnTheDeleteItemButton() {
-        sleep(3);
         clickOnTheDeleteItemButton.click();
         return this;
     }
