@@ -2351,8 +2351,14 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheMenuInTheNameField()
                 .enterTheRegistryNameAutotestRegistryInTheFindField()
                 .clickOnTheApplyFoundButton();
-        $(byText("777")).shouldHave(text("777"));
+        $(byText("888")).shouldHave(text("888"));
         navigatorPage
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved()
                 .clickOnTheRegistryRegistryForAutotests()
                 .clickOnTheDeleteItemButton()
                 .makeSureTheDeleteElementsPopUpOpens()
