@@ -23,8 +23,8 @@ public class ValuesOfCreatedProcessFields {
     private final String descriptionOfTask;
     private final String descriptionOfResult;
     private final String listOfRegulatoryLegalActs;
-    private final String processExecutionTime = "7";
-    private final String bPResponsibleRoleOwner = "Сороксемь";
+    private final String processExecutionTime = "10";
+    private final String employeeOfExecutiveAuthorityOwner = "Сороксемь";
     private final String dITSystemOperatorRoleOwner = "Сорокшесть";
     private final String operatingOrganizationRoleOwner = "Сороквосемь";
     private final String operatingOrganizationRoleOwnerLogin = "sudir-test48";
