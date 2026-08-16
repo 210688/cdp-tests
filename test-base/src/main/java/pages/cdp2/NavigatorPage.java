@@ -1755,7 +1755,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить'")
     public NavigatorPage clickOnTheAddEditButton() {
-        clickOnTheAddEditButton.click();
+        clickOnTheAddEditButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 

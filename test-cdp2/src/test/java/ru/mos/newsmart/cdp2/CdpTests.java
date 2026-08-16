@@ -21,6 +21,7 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2336,25 +2337,27 @@ public class CdpTests extends Cdp2TestBase {
         $(".selector-parameters__search.ng-valid").setValue("Реестр для автотестов");
         $(byText("Реестр для автотестов")).click();
         $(byText("Реестр для автотестов")).shouldHave(text("Реестр для автотестов"));
-//        $(".tab-link.sidebar__button.sidebar__navigate").click();
-//        $("input[placeholder='Найти объекты']").setValue("FORM_ADDIDNG_REGISTER");
-//        $("span.navigator__search_results__item__name").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
-//        $(byText("Добавление/изменение реестра")).doubleClick();
-//        $(".bs-text-ex__h3.ng-star-inserted").shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
-//        $("a.selector-parameters-item__value.selector-parameters-combo__value[title='']\").(\"Не выбран\")").click();
-//                .clickOnTheNavigatorButton()
-//                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
-//                .openTheDictRegistersDirectory()
-//                .checkThatTheRegistersDirectoryIsOpen()
-//                .clickTheMenuInTheNameField()
-//                .enterTheRegistryNameAutotestRegistryInTheFindField()
-//                .clickOnTheApplyFoundButton()
-//                .clickOnTheRegistryRegistryForAutotests()
-//                .clickOnTheDeleteItemButton()
-//                .makeSureTheDeleteElementsPopUpOpens()
-//                .clickOnTheYesDeleteButton()
-//                .clickOnTheYesSaveButton()
-//                .checkTheNotificationDataSaved();
-//    }
+        $("input[placeholder='Введите идентификатор']").clear();
+        $("input[placeholder='Введите идентификатор']").setValue("888");
+        $$(".selector-parameters-item__value.selector-parameters-combo__value.ng-star-inserted").get(1).click();
+        $(byText("Московский фонд реновации жилой застройки")).click();
+        $(".btn.btn-type-main").click();
+        $$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible, defaultTimeout());
+        navigatorPage
+                .clickOnTheNavigatorButton()
+                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
+                .openTheDictRegistersDirectory()
+                .checkThatTheRegistersDirectoryIsOpen()
+                .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton();
+        $(byText("777")).shouldHave(text("777"));
+        navigatorPage
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved();
     }
 }
