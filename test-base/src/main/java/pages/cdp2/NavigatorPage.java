@@ -1802,7 +1802,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на реестр 'Реестр для автотестов'")
     public NavigatorPage clickOnTheRegistryRegistryForAutotests() {
-        clickOnTheRegistryRegistryForAutotests.shouldHave(visible).doubleClick();
+        sleep(3000);
+        clickOnTheRegistryRegistryForAutotests.click();
         return this;
     }
 
