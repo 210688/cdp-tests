@@ -2358,12 +2358,15 @@ public class CdpTests extends Cdp2TestBase {
                 .makeSureTheDeleteElementsPopUpOpens()
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
-                .checkTheNotificationDataSaved()
+                .checkTheNotificationDataSaved();
+        $(byText("777")).shouldHave(text("777"), defaultTimeout());
+        navigatorPage
                 .clickOnTheRegistryRegistryForAutotests()
                 .clickOnTheDeleteItemButton()
                 .makeSureTheDeleteElementsPopUpOpens()
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
                 .checkTheNotificationDataSaved();
+        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
     }
 }
