@@ -1749,7 +1749,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на чек-бокс 'Реестр является системным'")
     public NavigatorPage clickTheCheckboxTheRegistryIsSystem() {
-        clickTheCheckboxTheRegistryIsSystem.click();
+        clickTheCheckboxTheRegistryIsSystem.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -1796,18 +1796,20 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Применить найденные'")
     public NavigatorPage clickOnTheApplyFoundButton() {
-        clickOnTheApplyFoundButton.click();
+        clickOnTheApplyFoundButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Нажать на реестр 'Реестр для автотестов'")
     public NavigatorPage clickOnTheRegistryRegistryForAutotests() {
-        clickOnTheRegistryRegistryForAutotests.shouldHave(visible, defaultTimeout()).doubleClick();
+        sleep(3);
+        clickOnTheRegistryRegistryForAutotests.shouldHave(visible).click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Удалить элемент'")
     public NavigatorPage clickOnTheDeleteItemButton() {
+        sleep(3);
         clickOnTheDeleteItemButton.click();
         return this;
     }

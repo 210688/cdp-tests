@@ -2359,7 +2359,12 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
                 .checkTheNotificationDataSaved();
-        $(byText("777")).shouldHave(text("777"), defaultTimeout());
+        $(byText("777")).shouldHave(text("777"));
+        $$(".ui-iconbutton__icon.trvi-refresh").get(4).click();
+        navigatorPage
+                .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton();
         navigatorPage
                 .clickOnTheRegistryRegistryForAutotests()
                 .clickOnTheDeleteItemButton()
@@ -2368,5 +2373,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheYesSaveButton()
                 .checkTheNotificationDataSaved();
         $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
+
+
     }
 }
