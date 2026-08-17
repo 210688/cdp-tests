@@ -2190,7 +2190,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField()
+                .searchInNavigatorTree(String.valueOf(ADDING_MODIFYING_REGISTRY))
                 .checkingTheDisplayOfTheFormAddingRegisterDirectory()
                 .clickOnTheAddModifyRegistryDirectory()
                 .makeSureThatTheAddModifyRegistryDirectoryIsOpen()
@@ -2312,7 +2312,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField()
+                .searchInNavigatorTree(String.valueOf(ADDING_MODIFYING_REGISTRY))
                 .checkingTheDisplayOfTheFormAddingRegisterDirectory()
                 .clickOnTheAddModifyRegistryDirectory()
                 .makeSureThatTheAddModifyRegistryDirectoryIsOpen()
