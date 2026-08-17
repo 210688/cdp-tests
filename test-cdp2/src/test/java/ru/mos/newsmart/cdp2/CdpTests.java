@@ -2254,7 +2254,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheAllRegistriesButton()
                 .clickOnTheStarButtonFavorites()
                 .clickOnTheFavoritesButton()
-                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
                 .clickTheSecondTimeOnTheStarButtonFavorites()
                 .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
                 .clickOnTheResetButton()
