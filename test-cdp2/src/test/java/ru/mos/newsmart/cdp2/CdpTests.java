@@ -11,9 +11,7 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -21,7 +19,6 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2331,49 +2328,43 @@ public class CdpTests extends Cdp2TestBase {
                 .selectDronePeachBackgroundFromTheDropDownList()
                 .clickTheCheckboxTheRegistryIsSystem()
                 .clickOnTheAddEditButton()
-                .checkTheDisplayOfTheAddRemoveAccessButton();
-        $$(".ui-iconbutton__icon.trvi-refresh").get(3).click();
-        $$("a.selector-parameters-item__value").get(0).click();
-        $(".selector-parameters__search.ng-valid").setValue("Реестр для автотестов");
-        $(byText("Реестр для автотестов")).click();
-        $(byText("Реестр для автотестов")).shouldHave(text("Реестр для автотестов"));
-        $("input[placeholder='Введите идентификатор']").clear();
-        $("input[placeholder='Введите идентификатор']").setValue("888");
-        $$(".selector-parameters-item__value.selector-parameters-combo__value.ng-star-inserted").get(1).click();
-        $(byText("Московский фонд реновации жилой застройки")).click();
-        $(".btn.btn-type-main").click();
-        $$(".btn.btn-type-main.medium.no-width.no-height").get(1).shouldBe(visible, defaultTimeout());
-        navigatorPage
+                .checkTheDisplayOfTheAddRemoveAccessButton()
+                .clickOnTheUpdateButton()
+                .clickOnTheNotSelectedButton()
+                .enterTheNameRegistryForAutotestsInTheFindField()
+                .inTheSearchClickOnTheRegistryRegistryForAutotests()
+                .checkThatTheRegistryForAutotestsDirectoryIsOpen()
+                .clearTheEnterIdField()
+                .enterTheIdentifierNameInTheEnterIdentifierField888()
+                .clickSecondTimeOnTheDropDownListInformationOwner()
+                .selectTheNameMoscowResidentialDevelopmentRenovationFund()
+                .clickOnTheAddEditButton()
+                .checkTheDisplayOfTheAddRemoveAccessButton()
                 .clickOnTheNavigatorButton()
                 .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
                 .openTheDictRegistersDirectory()
                 .checkThatTheRegistersDirectoryIsOpen()
                 .clickTheMenuInTheNameField()
                 .enterTheRegistryNameAutotestRegistryInTheFindField()
-                .clickOnTheApplyFoundButton();
-        $(byText("888")).shouldHave(text("888"));
-        navigatorPage
+                .clickOnTheApplyFoundButton()
+                .checkTheRegistryDisplayWithId888()
                 .clickOnTheRegistryRegistryForAutotests()
                 .clickOnTheDeleteItemButton()
                 .makeSureTheDeleteElementsPopUpOpens()
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
-                .checkTheNotificationDataSaved();
-        $(byText("777")).shouldHave(text("777"));
-        $$(".ui-iconbutton__icon.trvi-refresh").get(4).click();
-        navigatorPage
+                .checkTheNotificationDataSaved()
+                .checkTheRegistryDisplayWithId777()
+                .clickTheUpdateButtonAgain()
                 .clickTheMenuInTheNameField()
                 .enterTheRegistryNameAutotestRegistryInTheFindField()
-                .clickOnTheApplyFoundButton();
-        navigatorPage
+                .clickOnTheApplyFoundButton()
                 .clickOnTheRegistryRegistryForAutotests()
                 .clickOnTheDeleteItemButton()
                 .makeSureTheDeleteElementsPopUpOpens()
                 .clickOnTheYesDeleteButton()
                 .clickOnTheYesSaveButton()
-                .checkTheNotificationDataSaved();
-        $(byText("Реестр для автотестов")).shouldNotHave(text("Реестр для автотестов"));
-
-
+                .checkTheNotificationDataSaved()
+                .verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted();
     }
 }
