@@ -1821,25 +1821,25 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Удалить элемент'")
     public NavigatorPage clickOnTheDeleteItemButton() {
-        clickOnTheDeleteItemButton.click();
+        clickOnTheDeleteItemButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Проверить, что открылся попап 'Удаление элементов'")
     public NavigatorPage makeSureTheDeleteElementsPopUpOpens() {
-        makeSureTheDeleteElementsPopUpOpens.shouldHave(text(String.valueOf(REMOVING_ELEMENTS)));
+        makeSureTheDeleteElementsPopUpOpens.shouldHave(text(String.valueOf(REMOVING_ELEMENTS)), defaultTimeout());
         return this;
     }
 
     @Step("Нажать на кнопку 'Да, удалить'")
     public NavigatorPage clickOnTheYesDeleteButton() {
-        clickOnTheYesDeleteButton.click();
+        clickOnTheYesDeleteButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Сохранить'")
     public NavigatorPage clickOnTheYesSaveButton() {
-        clickOnTheYesSaveButton.click();
+        clickOnTheYesSaveButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
@@ -1912,7 +1912,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить отображение рееестра с индетификатором '888'")
     public NavigatorPage checkTheRegistryDisplayWithId888() {
-        checkTheRegistryDisplayWithId888.shouldHave(text("888"));
+        checkTheRegistryDisplayWithId888.shouldHave(text("888"), defaultTimeout());
         return this;
     }
 
