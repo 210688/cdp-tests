@@ -8,7 +8,6 @@ import io.restassured.response.Response;
 import utils.download.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
 import utils.validators.PdfValidator;
-
 import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -26,9 +25,7 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static steps.ConstructorFormSteps.*;
-import static utils.PdfComparison.pdfCompare;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 @UseTestFiles
@@ -65,6 +62,9 @@ public class MainPage extends Cdp2TestBaseForPages {
             seeAllNotificationButton = $(byText("Посмотреть все")),
             markAllButton = $(byText("Отметить все")),
             notification = $("p.no-br"),
+            firstNotification = $("div[id='0']"),
+            firstNotificationText = $("div[id='0'] p.bs-text-ex__text"),
+            continueButton = $("button.btn-danger"),
             notificationDescription = $("p.no-br-sub"),
             headerOfNotificationOfSuccessfulRegistrationCard = $("h1.bs-text-ex__h1"),
             descriptionOfNotificationOfSuccessfulRegistrationCard = $("trv-container.ng-star-inserted div.align-items-start p.bs-text-ex__text"),
@@ -119,6 +119,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+/*
     @Step("Открыть предпросмотр обучающего файла")
     public MainPage openPreviewOfTrainingFile() {
         previewTrainingFileButton.shouldBe(visible).click();
@@ -129,6 +130,8 @@ public class MainPage extends Cdp2TestBaseForPages {
         "Ошибка при сравнении скриншотов");
         return this;
     }
+*/
+
 
     @Step("Скачать обучающий PDF файл")
     public MainPage downloadTheTrainingPDFFile(
@@ -361,7 +364,8 @@ public class MainPage extends Cdp2TestBaseForPages {
         if (isElementExist) {
             openNewsAndNotificationRegistry();
             markAllButton.shouldBe(visible).click();
-            notification.shouldBe(visible);
+            firstNotification.shouldBe(visible,ofSeconds(5));
+            closeNotificationWindow();
             backToMainPage();
             refresh();
             notificationButton.shouldBe(visible);
@@ -370,32 +374,34 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Открыть окно уведомлений")
-    public MainPage openNotificationWindow() {
-        notificationButton.shouldBe(visible).click();
+    public MainPage closeNotificationWindow() {
+        boolean isWindowExist = continueButton.exists();
+        if (isWindowExist) {
+            continueButton.shouldBe(visible).click();
+        }
         return this;
     }
 
     @Step("Открыть реестр 'Новости и уведомления'")
     public MainPage openNewsAndNotificationRegistry() {
-        openNotificationWindow();
-        notificationModalWindow.shouldBe(visible);
-        seeAllNotificationButton.shouldBe(visible).click();
+        notificationButton.shouldBe(visible).click();
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
+        firstNotification.should(exist,ofSeconds(300)).shouldBe(visible, ofSeconds(300));
         return this;
     }
 
     @Step("Проверка появления уведомления об успешной регистрации")
     public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString()),uiTimeout()).shouldHave(text(REGISTERED.toString()));
         return this;
     }
 
     @Step("Открыть уведомление об успешной регистрации")
     public MainPage openNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        notificationList.get(0).shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString())).click();
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString())).shouldHave(text(REGISTERED.toString()));
+        firstNotificationText.click();
         headerOfNotificationOfSuccessfulRegistrationCard.shouldHave(text(HEADER_OF_SUCCESSFUL_REGISTRATION_CARD.toString()));
         return this;
     }

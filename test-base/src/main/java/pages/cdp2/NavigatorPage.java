@@ -873,8 +873,8 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             searchInNavigatorTree(String.valueOf(DICTIONARY_NEW_USERS))
                     .openDictInSearchResult(String.valueOf(DICT_NEW_USERS))
                     .searchAndDeleteAccountRecordFromDictNewUsers(login)
-                    .checkAndDeleteDictNewUsersForExistedNewUser(login)
-                    .closeCurrentDictTabInNavigator();
+                    .closeCurrentDictTabInNavigator()
+                    .checkAndDeleteDictNewUsersForExistedNewUser(login);
         }
         return this;
     }
