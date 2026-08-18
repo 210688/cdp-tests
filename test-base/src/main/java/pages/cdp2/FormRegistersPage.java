@@ -57,7 +57,7 @@ public class FormRegistersPage {
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $(".ag-cell-normal-height.pivotCellStyle_4"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
-            verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Штабы']"),
+            verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
             clickOnTheResetButton = $(byText("Сбросить")),
             clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
             checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
