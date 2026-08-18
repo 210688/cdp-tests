@@ -1,0 +1,10 @@
+{
+  "code": "APURIS_APURIS",
+  "name": "АПУР ИС",
+  "appUrl": "/app/apuris/apuris",
+  "systemCode": "APURIS",
+  "systemName": "АПУР ИС",
+  "systemDeveloper": "ООО Брайт-Софт",
+  "systemUrl": "/apuris/",
+  "systemBpmUrl": "/app/apuris/bpm"
+}
