@@ -53,8 +53,8 @@ public class FormRegistersPage {
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
-            clickOnTheFavoritesButton = $(byText("Избранное")),
-            clickOnTheAllRegistriesButton = $(byText("Все реестры")),
+    // clickOnTheFavoritesButton = $(byText("Избранное")),
+    clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $(".cellDiv.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
@@ -80,10 +80,10 @@ public class FormRegistersPage {
     private final ElementsCollection
 
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
+            clickOnTheFavoritesButton = $$(".btn.btn-type-basic.medium.no-width.no-height"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
             clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cell-text-ellipsis.cell-check");
-
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -226,7 +226,7 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку 'Избранное'")
     public FormRegistersPage clickOnTheFavoritesButton() {
-        clickOnTheFavoritesButton.shouldBe(visible, uiTimeout()).click();
+        clickOnTheFavoritesButton.get(1).shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
