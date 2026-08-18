@@ -334,13 +334,13 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается по названию \"Комитет по архитектуре и градостроительству города Москвы\"")
     public FormRegistersPage checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow() {
-        checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text(String.valueOf(COMMITTEE_FOR_ARCHITECTURE_AND_URBAN_DEVELOPMENT_OF_THE_CITY_OF_MOSCOW)));
+        checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow.shouldHave(text(String.valueOf(COMMITTEE_FOR_ARCHITECTURE_AND_URBAN_DEVELOPMENT_OF_THE_CITY_OF_MOSCOW)), defaultTimeout());
         return this;
     }
 
     @Step("Нажать на поле 'Выберите ответственного ДИТ'")
     public FormRegistersPage clickOnTheFieldSelectTheResponsibleDit() {
-        clickOnTheFieldSelectTheResponsibleDit.click();
+        clickOnTheFieldSelectTheResponsibleDit.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
