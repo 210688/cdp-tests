@@ -469,7 +469,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35186")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Открыть реестр возможностей")
     @Description("Проверка открытия реестра возможностей после нажатия на кнопку бокового сайдбара 'Возможности'")
     void openRegistryOfActions() {
@@ -491,7 +491,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35185")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить наличие элементов на странице возможностей")
     @Description("Проверка наличия функциональных элементов интерфейса на странице 'Возможности'")
     void checkForElementsOnActionsPage() {
@@ -515,7 +515,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35187")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить фильтрацию в разделе Возможности")
     @Description("Проверка функционала фильтрации в реестре на странице 'Возможности'")
     void checkFiltrationOfActionSection() {
@@ -538,7 +538,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35184")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Открыть карточку возможности")
     @Description("Проверка перехода в карточку возможности при нажатии на наименование возможности из реестра на странице 'Возможности'")
     void openActionCard() {
@@ -561,7 +561,7 @@ public class CdpTests extends Cdp2TestBase {
     @AllureId("35183")
     @Owner("Kozlov")
     @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить добавление возможности в избранное")
     @Description("Проверка добавления возможности из реестра в раздел 'Избранное 'на странице 'Возможности'")
     void checkAddingActionInFavorites() {
