@@ -252,12 +252,13 @@ public class FormRegistersPage {
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
         sleep(3000);
-        clickOnTheStarButtonFavorites.shouldBe(visible, uiTimeout()).click();
+        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Сбросить'")
     public FormRegistersPage clickOnTheResetButton() {
+        sleep(3000);
         clickOnTheResetButton.click();
         return this;
     }
