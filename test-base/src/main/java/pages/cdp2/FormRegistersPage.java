@@ -54,7 +54,7 @@ public class FormRegistersPage {
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
     // clickOnTheFavoritesButton = $(byText("Избранное")),
-    clickOnTheAllRegistriesButton = $(byText("Все реестры")),
+            clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $("div[aria-colindex='7']"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
@@ -238,6 +238,7 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickOnTheStarButtonFavorites() {
+        sleep(3000);
         clickOnTheStarButtonFavorites.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
