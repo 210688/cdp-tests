@@ -2150,8 +2150,7 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Реестр государственных услуг")).click();
         $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
         $$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
-        formRegistersPage
-                .clickOnTheFilterButton();
+        $$(".material-icons-outlined.ng-star-inserted").get(2).click();
         $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted").shouldHave(text("Фильтр"));
         $("input[placeholder='Введите наименование']").setValue("Подготовка");
         $(byText("Применить")).click();
@@ -2160,6 +2159,8 @@ public class CdpTests extends Cdp2TestBase {
         $(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         $(".medium.ng-valid.ng-touched.ng-dirty").setValue("Комитет");
         $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-
+        $(byText("Сбросить")).click();
+        $(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        $$(".material-icons-outlined.ng-star-inserted").get(4).click();
     }
 }
