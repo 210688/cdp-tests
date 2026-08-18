@@ -2164,6 +2164,7 @@ public class CdpTests extends Cdp2TestBase {
         $$(".material-icons-outlined.ng-star-inserted").get(4).click();
         $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
         $$(".material-icons-outlined.ng-star-inserted").get(3).click();
+        $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
 
     }
 }
