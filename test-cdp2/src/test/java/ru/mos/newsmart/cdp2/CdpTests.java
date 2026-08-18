@@ -3,9 +3,9 @@ package ru.mos.newsmart.cdp2;
 import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
-import org.junit.jupiter.api.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
+import org.junit.jupiter.api.*;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -2157,14 +2157,23 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         $(byText("Сбросить")).click();
         $(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        $(".medium.ng-valid.ng-touched.ng-dirty").setValue("Комитет");
+        $("input[placeholder='Введите ответственного']").setValue("Комитет");
         $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         $(byText("Сбросить")).click();
         $(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         $$(".material-icons-outlined.ng-star-inserted").get(4).click();
         $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
-        $$(".material-icons-outlined.ng-star-inserted").get(3).click();
+        $$(".new-large.user-color.custom-btn").get(1).click();
         $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-
+        $(".check_container.ng-valid").click();
+        $("div[title='№']").click();
+        $(byText("Готово")).click();
+        $("span[title='№']").shouldHave(text("№"));
+        $$(".new-large.user-color.custom-btn").get(1).click();
+        $(".check_container.ng-valid").click();
+        $(byText("Готово")).click();
+        $$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
+        $("input[placeholder='Поиск по реестру']").setValue("Комитет");
+        $(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
     }
 }
