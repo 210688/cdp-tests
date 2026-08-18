@@ -52,12 +52,12 @@ public class FormRegistersPage {
             checkThatTheColumnIsKsgSerialSetCode = $(".ag-header-cell-text[title='Код набора']"),
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
-            verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр государственных услуг']"),
+            verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Штабы']"),
            clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $("div.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
-            verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр государственных услуг']"),
+            verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Штабы']"),
             clickOnTheResetButton = $(byText("Сбросить")),
             clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
             checkThatTheRegisterOfStateServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
@@ -362,21 +362,21 @@ public class FormRegistersPage {
         return this;
     }
 
-    @Step("Ввести в поле 'Наименование реестра' название реестра 'Реестр государственных услуг'")
+    @Step("Ввести в поле 'Наименование реестра' название реестра 'Штабы'")
     public FormRegistersPage enterTheRegistryNameRegistryForAutotestsInTheRegisterOfPublicServices() {
-        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue(String.valueOf(REGISTER_OF_PUBLIC_SERVICES));
+        enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField.setValue(String.valueOf(HEADQUARTERS));
         return this;
     }
 
-    @Step("Проверить, что отображается реестр в блоке 'Реестр государственных услуг'")
+    @Step("Проверить, что отображается реестр в блоке 'Штабы'")
     public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
-        verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)), defaultTimeout());
+        verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldHave(text(String.valueOf(HEADQUARTERS)), defaultTimeout());
         return this;
     }
 
-    @Step("Проверить, что не отображается реестр в блоке 'Реестр государственных услуг'")
+    @Step("Проверить, что не отображается реестр в блоке 'Штабы'")
     public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
-        verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldNotHave(text(String.valueOf(REGISTER_OF_PUBLIC_SERVICES)), defaultTimeout());
+        verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldNotHave(text(String.valueOf(HEADQUARTERS)), defaultTimeout());
         return this;
     }
 }

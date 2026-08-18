@@ -7,6 +7,7 @@ public enum RegistriesCdp2 {
 
     NAME("Наименование"),
     KSG_SERIAL_NUMBER("Порядковый номер КСГ"),
+    HEADQUARTERS("Штабы"),
     REGISTER_OF_PUBLIC_SERVICES("Реестр государственных услуг"),
     STATEMENTS("Заявления"),
 
