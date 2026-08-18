@@ -2162,5 +2162,8 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Сбросить")).click();
         $(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
         $$(".material-icons-outlined.ng-star-inserted").get(4).click();
+        $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
+        $$(".material-icons-outlined.ng-star-inserted").get(3).click();
+
     }
 }
