@@ -226,7 +226,7 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку 'Избранное'")
     public FormRegistersPage clickOnTheFavoritesButton() {
-        clickOnTheFavoritesButton.shouldBe(visible, defaultTimeout()).click();
+        clickOnTheFavoritesButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
