@@ -53,7 +53,7 @@ public class FormRegistersPage {
             enterTheRegistryNameRegistryForAutotestsInTheRegistryNameField = $(".formly-input-text__control"),
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Штабы']"),
-           clickOnTheFavoritesButton = $(byText("Избранное")),
+            clickOnTheFavoritesButton = $(byText("Избранное")),
             clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $("div.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
@@ -370,13 +370,13 @@ public class FormRegistersPage {
 
     @Step("Проверить, что отображается реестр в блоке 'Штабы'")
     public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
-        verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldHave(text(String.valueOf(HEADQUARTERS)), defaultTimeout());
+        verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldHave(text(String.valueOf(HEADQUARTERS)), uiTimeout());
         return this;
     }
 
     @Step("Проверить, что не отображается реестр в блоке 'Штабы'")
     public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock() {
-        verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldNotHave(text(String.valueOf(HEADQUARTERS)), defaultTimeout());
+        verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock.shouldNotHave(text(String.valueOf(HEADQUARTERS)), uiTimeout());
         return this;
     }
 }
