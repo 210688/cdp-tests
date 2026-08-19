@@ -2146,10 +2146,12 @@ public class CdpTests extends Cdp2TestBase {
         sidebarPage
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
         formRegistersPage
-                .openFormRegistersPage();
-        $(byText("Реестр государственных услуг")).click();
-        $(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        $$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
+                .openFormRegistersPage()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfPublicServicesRegistryHasOpened()
+        //$(byText("Реестр государственных услуг")).click();
+        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
+        //$$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
         $$(".material-icons-outlined.ng-star-inserted").get(2).click();
         $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted").shouldHave(text("Фильтр"));
         $("input[placeholder='Введите наименование']").setValue("Подготовка");
