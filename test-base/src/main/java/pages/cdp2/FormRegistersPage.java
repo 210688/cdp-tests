@@ -94,7 +94,7 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку 'Фильтр' в реестре 'Реестр государственных услуг'")
     public FormRegistersPage clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister() {
-        clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister.get(2).click();,
+        clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister.get(2).click();
         return this;
     }
 
