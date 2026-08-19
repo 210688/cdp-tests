@@ -54,7 +54,7 @@ public class FormRegistersPage {
             verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
     // clickOnTheFavoritesButton = $(byText("Избранное")),
-            clickOnTheAllRegistriesButton = $(byText("Все реестры")),
+    clickOnTheAllRegistriesButton = $(byText("Все реестры")),
             clickOnTheStarButtonFavorites = $("div.cellDiv.cell-text-ellipsis.cell-check"),
             verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock = $x("//div[@class='cellDiv cell-text-ellipsis hyperlinkCell']//span[text()='Реестр для автотестов']"),
             verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock = $("div[title='Штабы']"),
@@ -83,7 +83,7 @@ public class FormRegistersPage {
             clickOnTheFavoritesButton = $$(".btn.btn-type-basic.medium.no-width.no-height"),
             clickOnTheCheckboxName = $$("label.ng-star-inserted .text"),
             clickOnTheCheckboxKsgSerialNumber = $$("label.ng-star-inserted .text"),
-            clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cell-text-ellipsis.cell-check");
+            clickTheSecondTimeOnTheStarButtonFavorites = $$("div.cellDiv.cell-text-ellipsis.cell-check.checked");
 
 
     @Step("Открыть страницу \"Реестры\"")
@@ -254,7 +254,7 @@ public class FormRegistersPage {
     @Step("Нажать второй раз на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickTheSecondTimeOnTheStarButtonFavorites() {
         sleep(3000);
-        clickTheSecondTimeOnTheStarButtonFavorites.get(1).shouldBe(visible, uiTimeout()).click();
+        clickTheSecondTimeOnTheStarButtonFavorites.get(1).click();
         return this;
     }
 
