@@ -226,12 +226,14 @@ public class FormRegistersPage {
 
     @Step("Нажать на кнопку 'Избранное'")
     public FormRegistersPage clickOnTheFavoritesButton() {
+        sleep(3000);
         clickOnTheFavoritesButton.get(1).shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Все реестры'")
     public FormRegistersPage clickOnTheAllRegistriesButton() {
+        sleep(3000);
         clickOnTheAllRegistriesButton.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
