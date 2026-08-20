@@ -2174,4 +2174,20 @@ public class CdpTests extends Cdp2TestBase {
                 .enterTheNameCommitteeInTheSearchTheRegistryField()
                 .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow();
     }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35247")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить Реестр ГосФункций")
+    @Description("Проверить, что Реестр ГосФункций открывается и работает фильтр, поиск")
+    void checkTheRegisterOfStateFunctions() {
+
+    }
 }
