@@ -2145,7 +2145,7 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
-    @DisplayName("Проверить создание раздела \"Реестры\"")
+    @DisplayName("Добавить новый рееестр \"Реестры\"")
     @Description("Проверить, что реестр создаётся и удаляется")
     void checkingTheFunctionalityOfTheRegistrySection() {
         loginPage
