@@ -2220,8 +2220,8 @@ public class CdpTests extends Cdp2TestBase {
                 .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
                 .clickOnTheAllRegistriesButton()
                 .clickOnTheStarButtonFavorites()
-                .clickOnTheFavoritesButton();
-//                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock();
 //                .clickTheSecondTimeOnTheStarButtonFavorites()
 //                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
 //                .clickOnTheResetButton()
