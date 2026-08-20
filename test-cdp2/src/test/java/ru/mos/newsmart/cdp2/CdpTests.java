@@ -1238,7 +1238,7 @@ public class CdpTests extends Cdp2TestBase {
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить предпросмотр обучающих материалов в формате pdf-презентации")
     @Description("Проверить функцию предпросмотра обучающих материалов в формате pdf-презентации для нового пользователя")
-    void checkPreviewOfTrainingMaterialsInPDFPresentationFormat (){
+    void checkPreviewOfTrainingMaterialsInPDFPresentationFormat() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -1258,7 +1258,7 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
-                //.openPreviewOfTrainingFile(); //дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
+        //.openPreviewOfTrainingFile(); //дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2217,42 +2217,42 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheApplyButton()
                 .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
                 .clickOnTheFavoritesButton()
-                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock();
-                /*.clickOnTheAllRegistriesButton()
-                .clickOnTheStarButtonFavorites()
-                .clickOnTheFavoritesButton()
-                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
-                .clickTheSecondTimeOnTheStarButtonFavorites()
                 .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
-                .clickOnTheResetButton()
                 .clickOnTheAllRegistriesButton()
-                .clickOnTheRegistryRegisterOfPublicServices()
-                .checkThatTheRegisterOfStateServicesRegistryHasOpened()
-                .clickOnTheRegistryButtonInTheBreadcrumbsMenu()
-                .checkIfTheRegistryPageIsDisplayed()
-                .clickOnTheFilterButton()
-                .enterTheNameOfTheRegisterApplicationsInTheRegisterNameField()
-                .clickTheApplyButton()
-                .verifyThatTheApplicationsRegistryIsDisplayed()
-                .enterTheRegistryNameAbgdInTheRegistryNameField()
-                .clickTheApplyButton()
-                .checkThatTheRegistryNamedAbgdIsNotDisplayed()
-                .clickOnTheResetButton()
-                .checkThatAllRegistriesAreDisplayed()
-                .clickOnTheFieldSelectTheOwnerOfTheInformation()
-                .inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
-                .clickOnTheCheckboxSelectFound()
-                .clickTheApplyButton()
-                .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
-                .clickOnTheResetButton()
-                .checkThatAllRegistriesAreDisplayed()
-                .clickOnTheFieldSelectTheResponsibleDit()
-                .selectTheNameAdminInTheSelectTheResponsibleDitField()
-                .clickOnTheAdminCheckbox()
-                .clickTheApplyButton()
-                .checkWhatIsDisplayedUnderTheNameAdmin()
-                .clickOnTheResetButton()
-                .checkThatAllRegistriesAreDisplayed();*/
+                .clickOnTheStarButtonFavorites();
+//                .clickOnTheFavoritesButton()
+//                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+//                .clickTheSecondTimeOnTheStarButtonFavorites()
+//                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+//                .clickOnTheResetButton()
+//                .clickOnTheAllRegistriesButton()
+//                .clickOnTheRegistryRegisterOfPublicServices()
+//                .checkThatTheRegisterOfStateServicesRegistryHasOpened()
+//                .clickOnTheRegistryButtonInTheBreadcrumbsMenu()
+//                .checkIfTheRegistryPageIsDisplayed()
+//                .clickOnTheFilterButton()
+//                .enterTheNameOfTheRegisterApplicationsInTheRegisterNameField()
+//                .clickTheApplyButton()
+//                .verifyThatTheApplicationsRegistryIsDisplayed()
+//                .enterTheRegistryNameAbgdInTheRegistryNameField()
+//                .clickTheApplyButton()
+//                .checkThatTheRegistryNamedAbgdIsNotDisplayed()
+//                .clickOnTheResetButton()
+//                .checkThatAllRegistriesAreDisplayed()
+//                .clickOnTheFieldSelectTheOwnerOfTheInformation()
+//                .inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
+//                .clickOnTheCheckboxSelectFound()
+//                .clickTheApplyButton()
+//                .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
+//                .clickOnTheResetButton()
+//                .checkThatAllRegistriesAreDisplayed()
+//                .clickOnTheFieldSelectTheResponsibleDit()
+//                .selectTheNameAdminInTheSelectTheResponsibleDitField()
+//                .clickOnTheAdminCheckbox()
+//                .clickTheApplyButton()
+//                .checkWhatIsDisplayedUnderTheNameAdmin()
+//                .clickOnTheResetButton()
+//                .checkThatAllRegistriesAreDisplayed();
     }
 
     @Test
