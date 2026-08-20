@@ -2205,6 +2205,6 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
         $$(".ag-header-viewport").get(0).shouldBe(visible);
         $$(".material-icons-outlined.ng-star-inserted").get(2).click();
-        $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted").shouldHave(text("Фильтр"));
+        $(byText("Фильтр")).shouldHave(text("Фильтр"));
     }
 }
