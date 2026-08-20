@@ -2208,5 +2208,6 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Фильтр")).shouldHave(text("Фильтр"));
         $("input[placeholder='Введите наименование']").setValue("Госфункция");
         $(byText("Применить")).click();
+        $(byText("Автогосфункция")).shouldHave(text("Автогосфункция"));
     }
 }
