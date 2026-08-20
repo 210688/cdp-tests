@@ -2206,6 +2206,7 @@ public class CdpTests extends Cdp2TestBase {
         $$(".ag-header-viewport").get(0).shouldBe(visible);
         $$(".material-icons-outlined.ng-star-inserted").get(2).click();
         $(byText("Фильтр")).shouldHave(text("Фильтр"));
-        $("input[placeholder='Введите наименование']").setValue("Подготовка");
+        $("input[placeholder='Введите наименование']").setValue("Госфункция");
+        $(byText("Применить")).click();
     }
 }
