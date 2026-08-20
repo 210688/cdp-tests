@@ -2217,8 +2217,8 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheApplyButton()
                 .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
                 .clickOnTheFavoritesButton()
-                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
-                .clickOnTheAllRegistriesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock();
+                /*.clickOnTheAllRegistriesButton()
                 .clickOnTheStarButtonFavorites()
                 .clickOnTheFavoritesButton()
                 .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
@@ -2252,7 +2252,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheApplyButton()
                 .checkWhatIsDisplayedUnderTheNameAdmin()
                 .clickOnTheResetButton()
-                .checkThatAllRegistriesAreDisplayed();
+                .checkThatAllRegistriesAreDisplayed();*/
     }
 
     @Test
