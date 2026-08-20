@@ -2173,33 +2173,5 @@ public class CdpTests extends Cdp2TestBase {
                 .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry()
                 .enterTheNameCommitteeInTheSearchTheRegistryField()
                 .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow();
-        //$(byText("Реестр государственных услуг")).click();
-        //$(byText("Реестр государственных услуг")).shouldHave(text("Реестр государственных услуг"));
-        //$$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
-        //$$(".material-icons-outlined.ng-star-inserted").get(2).click();
-        //$(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted").shouldHave(text("Фильтр"));
-        //$("input[placeholder='Введите наименование']").setValue("Подготовка");
-        //$(byText("Применить")).click();
-        //$(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        //$(byText("Сбросить")).click();
-        //$(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        //$("input[placeholder='Введите ответственного']").setValue("Комитет");
-        //$(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        //$(byText("Сбросить")).click();
-        //$(".ag-layout-normal.ag-row-animation").shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
-        //$$(".material-icons-outlined.ng-star-inserted").get(4).click();
-        //$(byText("Фильтр")).shouldNotHave(text("Фильтр"));
-        //$$(".new-large.user-color.custom-btn").get(1).click();
-        //$(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-        //$(".check_container.ng-valid").click();
-        //$("div[title='№']").click();
-        //$(byText("Готово")).click();
-        //$("span[title='№']").shouldHave(text("№"));
-        //$$(".new-large.user-color.custom-btn").get(1).click();
-        //$(".check_container.ng-valid").click();
-        //$(byText("Готово")).click();
-        //$$(".ag-header-row.ag-header-row-column").get(1).shouldHave(visible);
-        //$("input[placeholder='Поиск по реестру']").setValue("Комитет");
-        //$(byText("Комитет по архитектуре и градостроительству города Москвы")).shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
     }
 }
