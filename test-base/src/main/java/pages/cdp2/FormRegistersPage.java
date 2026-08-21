@@ -216,12 +216,6 @@ public class FormRegistersPage {
         return this;
     }
 
-    @Step("Проверить, что отображается реестр в блоке 'Реестр для автотестов'")
-    public FormRegistersPage verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
-        verifyThatTheRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldHave(text(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS)), defaultTimeout());
-        return this;
-    }
-
     @Step("Нажать на кнопку 'Избранное'")
     public FormRegistersPage clickOnTheFavoritesButton() {
         clickOnTheFavoritesButton.get(1).shouldBe(visible, uiTimeout()).click();
@@ -237,12 +231,6 @@ public class FormRegistersPage {
     @Step("Нажать на кнопку звёздочка 'Избранное'")
     public FormRegistersPage clickOnTheStarButtonFavorites() {
         clickOnTheStarButtonFavorites.click();
-        return this;
-    }
-
-    @Step("Проверить, что не отображается реестр в блоке 'Реестр для автотестов'")
-    public FormRegistersPage verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock() {
-        verifyThatTheNotRegistryIsDisplayedInTheRegistryForAutotestsBlock.shouldNotHave(text(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS)), defaultTimeout());
         return this;
     }
 
