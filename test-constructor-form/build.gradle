@@ -25,7 +25,7 @@ dependencies {
 }
 
 tasks.withType(Test).configureEach {
-    def env = System.getProperty("environment") ?: "preprodCdpV2" //prodCdpV2
+    def env = System.getProperty("environment") ?: "preprodCdpV2" //prodCdpV2 //preprodCdpV2
 
     systemProperty "environment", env
     systemProperties(System.getProperties())

@@ -38,6 +38,7 @@ public class FileGetDsl {
                 .when()
                 .get(GET_FILE.getUrlWithParams(fileId))
                 .then()
+                .log().all()
                 .statusCode(expectedStatus)
                 .extract()
                 .response();

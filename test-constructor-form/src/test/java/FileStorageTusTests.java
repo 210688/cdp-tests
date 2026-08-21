@@ -1,5 +1,6 @@
 import api.steps.constructorForm2.filestorage.FileTusUploadResponseAssertions;
 import api.steps.constructorForm2.filestorage.FileUploadStatusAssertions;
+import helpers.junit.annotations.Comment;
 import helpers.junit.annotations.Component;
 import helpers.junit.annotations.Modules;
 import helpers.junit.annotations.cdp_2.AsServiceUser;
@@ -15,6 +16,8 @@ import utils.download.FileDownloadManager;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import static api.steps.constructorForm2.filestorage.FileDeleteDsl.deleteFile;
 import static api.steps.constructorForm2.filestorage.FileGetDsl.getFile;
@@ -33,16 +36,30 @@ import static utils.TestFileFactory.txt;
 @Story("FileStorage")
 public class FileStorageTusTests {
 
-    private String fileIdForCleanup;
+    private final List<String> fileIdsForCleanup = new ArrayList<>();
+
+    private void markFileForCleanup(String fileId) {
+        if (fileId != null && !fileId.isBlank()) {
+            fileIdsForCleanup.add(fileId);
+        }
+    }
+
+    private void markFileForCleanupIfCreated(Response response) {
+        if (response.statusCode() == 200) {
+            markFileForCleanup(response.jsonPath().getString("fileId"));
+        }
+    }
 
     @AfterEach
-    void removeUploadedFile() {
-        if (fileIdForCleanup != null) {
-            deleteFile()
-                    .withFileId(fileIdForCleanup)
-                    .expectStatus(200)
-                    .execute();
-        }
+    void removeUploadedFiles() {
+        fileIdsForCleanup.forEach(fileId ->
+                deleteFile()
+                        .withFileId(fileId)
+                        .expectStatus(200)
+                        .execute()
+        );
+
+        fileIdsForCleanup.clear();
     }
 
     @Test
@@ -64,7 +81,7 @@ public class FileStorageTusTests {
                 .execute();
 
         FileUploadResult uploadResult = tusUploadResult.fileUploadResult();
-        fileIdForCleanup = uploadResult.getFileId();
+        markFileForCleanup(uploadResult.getFileId());
 
         assertThat(uploadResult)
                 .hasValidStructure()
@@ -99,7 +116,7 @@ public class FileStorageTusTests {
                 .execute();
 
         FileUploadResult uploadResult = tusUploadResult.fileUploadResult();
-        fileIdForCleanup = uploadResult.getFileId();
+        markFileForCleanup(uploadResult.getFileId());
 
         Response uploadStatusResponse = getUploadStatus()
                 .withFileGuid(uploadResult.getFileId())
@@ -144,7 +161,7 @@ public class FileStorageTusTests {
                 .execute();
 
         FileUploadResult uploadResult = tusUploadResult.fileUploadResult();
-        fileIdForCleanup = uploadResult.getFileId();
+        markFileForCleanup(uploadResult.getFileId());
 
         assertThat(uploadResult)
                 .hasValidStructure()
@@ -158,7 +175,7 @@ public class FileStorageTusTests {
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Не финализировать неполную TUS-загрузку")
-    @Description("Проверить ответ сервиса при финализации файла, переданного через TUS не полностью")
+    @Description("Проверить ответ сервиса при загрузки файла, переданного через TUS не полностью")
     void shouldNotFinalizeIncompleteTusUpload(@TestDir Path dir) throws IOException {
         Path file = txt(
                 dir,
@@ -174,6 +191,122 @@ public class FileStorageTusTests {
 
         FileTusUploadResponseAssertions.assertThat(finalizeResponse)
                 .incompleteUploadError()
+                .assertAll();
+    }
+
+    @Test
+    @AllureId("34308")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не создавать TUS-сессию без имени файла")
+    @Description("Проверить, что при отсутствии fileName в metadata сервис возвращает ошибку")
+    void shouldNotCreateTusUploadWithoutFileNameMetadata(@TestDir Path dir) throws IOException {
+        Path file = txt(dir, "tus_without_filename", "Файл для проверки metadata fileName");
+
+        Response response = uploadFileWithTus()
+                .withFile(file)
+                .executeWithoutFileNameMetadata();
+
+        FileTusUploadResponseAssertions.assertThat(response)
+                .missingFileNameMetadata()
+                .assertAll();
+    }
+
+    @Test
+    @AllureId("34309")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не создавать TUS-сессию без идентификатора файла")
+    @Description("Проверить, что при отсутствии fileGuid в metadata сервис возвращает ошибку")
+    void shouldNotCreateTusUploadWithoutFileGuidMetadata(@TestDir Path dir) throws IOException {
+        Path file = txt(dir, "tus_without_fileguid", "Файл для проверки metadata fileGuid");
+
+        Response response = uploadFileWithTus()
+                .withFile(file)
+                .executeWithoutFileGuidMetadata();
+
+        FileTusUploadResponseAssertions.assertThat(response)
+                .missingFileGuidMetadata()
+                .assertAll();
+    }
+
+    @Test
+    @AllureId("34310")
+    @Comment(description = "FileStorage: повторный запрос создания файла по одному tusFileGuid создаёт дубликат",
+            issue = "https://itpm.mos.ru/browse/CDP-2840"
+    )
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не создавать второй файл при повторном запросе по одной TUS-загрузке")
+    @Description("Проверить, что повторный запрос создания файла по одному tusFileGuid возвращает ошибку и не создаёт дубликат")
+    void shouldNotCreateSecondFileForRepeatedTusUploadRequest(@TestDir Path dir) throws IOException {
+        Path file = txt(
+                dir,
+                "repeated_finalization",
+                "Файл для повторного запроса создания"
+        );
+
+        TusFileUploadResult tusUploadResult = uploadFileWithTus()
+                .withFile(file)
+                .expectCreateStatus(201)
+                .expectPatchStatus(204)
+                .expectFinalizeStatus(200)
+                .execute();
+
+        FileUploadResult firstUploadResult = tusUploadResult.fileUploadResult();
+        markFileForCleanup(firstUploadResult.getFileId());
+
+        Response repeatedFinalizeResponse = uploadFileWithTus()
+                .withFile(file)
+                .executeRepeatedFinalization(tusUploadResult.tusFileGuid());
+
+        markFileForCleanupIfCreated(repeatedFinalizeResponse);
+
+        FileTusUploadResponseAssertions.assertThat(repeatedFinalizeResponse)
+                .repeatedFinalizationConflict()
+                .assertAll();
+    }
+
+    @Test
+    @AllureId("34311")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не принимать TUS-часть без заголовка Upload-Offset")
+    @Description("Проверить, что сервис возвращает ошибку при PATCH-запросе без заголовка Upload-Offset")
+    void shouldNotAcceptTusChunkWithoutUploadOffset(@TestDir Path dir) throws IOException {
+        Path file = txt(dir, "missing_upload_offset", "Файл для проверки отсутствующей позиции TUS-части");
+
+        Response response = uploadFileWithTus()
+                .withFile(file)
+                .expectCreateStatus(201)
+                .executePatchWithoutUploadOffset();
+
+        FileTusUploadResponseAssertions.assertThat(response)
+                .missingUploadOffsetHeader()
+                .assertAll();
+    }
+
+    @Test
+    @AllureId("34313")
+    @Owner("Soldatov")
+    @Component("Загрузка файлов")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
+    @DisplayName("Не принимать TUS-часть с неверным типом содержимого")
+    @Description("Проверить, что PATCH с Content-Type application/json возвращает 415")
+    void shouldNotAcceptTusChunkWithInvalidContentType(@TestDir Path dir) throws IOException {
+        Path file = txt(dir, "invalid_content_type", "Файл для проверки типа содержимого TUS-части");
+
+        Response response = uploadFileWithTus()
+                .withFile(file)
+                .expectCreateStatus(201)
+                .executePatchWithInvalidContentType();
+
+        FileTusUploadResponseAssertions.assertThat(response)
+                .invalidPatchContentType()
                 .assertAll();
     }
 }
