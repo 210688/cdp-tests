@@ -2211,5 +2211,6 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Автогосфункция")).shouldHave(text("Автогосфункция"));
         $(byText("Сбросить")).click();
         $(".ag-layout-normal.ag-row-animation").shouldHave(text("Госфункция 08/09/25"));
+        $("input[placeholder='Введите ответственного']").setValue("Правительство");
     }
 }
