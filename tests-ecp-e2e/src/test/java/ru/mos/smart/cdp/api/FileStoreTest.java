@@ -1038,6 +1038,9 @@ public class FileStoreTest extends BaseFileStoreCleanup {
         FileStoreSteps.getInformationAboutTheRunningArchivingProcess("OASI", "1", SC_NOT_FOUND);
     }
 
+    /**
+     * Утилита для удаления тестовых файлов из папок
+     */
     @Test
     void deleteAllFilesPrefixInFolder() {
         String folderId = "998eee4c-0f81-4c8f-8784-64a004c5c6a6";
