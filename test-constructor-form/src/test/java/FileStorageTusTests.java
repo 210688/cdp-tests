@@ -199,8 +199,8 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать TUS-сессию без имени файла")
-    @Description("Проверить, что при отсутствии fileName в metadata сервис возвращает ошибку")
+    @DisplayName("Ошибка создания TUS-сессии при отсутствии имени файла в metadata")
+    @Description("Проверить, что сервис не создаёт TUS-сессию и возвращает ошибку, если в metadata отсутствует fileName")
     void shouldNotCreateTusUploadWithoutFileNameMetadata(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "tus_without_filename", "Файл для проверки metadata fileName");
 
@@ -218,8 +218,8 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать TUS-сессию без идентификатора файла")
-    @Description("Проверить, что при отсутствии fileGuid в metadata сервис возвращает ошибку")
+    @DisplayName("Ошибка создания TUS-сессии при отсутствии идентификатора файла в metadata")
+    @Description("Проверить, что сервис не создаёт TUS-сессию и возвращает ошибку, если в metadata отсутствует fileGuid")
     void shouldNotCreateTusUploadWithoutFileGuidMetadata(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "tus_without_fileguid", "Файл для проверки metadata fileGuid");
 
@@ -240,9 +240,9 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать второй файл при повторном запросе по одной TUS-загрузке")
-    @Description("Проверить, что повторный запрос создания файла по одному tusFileGuid возвращает ошибку и не создаёт дубликат")
-    void shouldNotCreateSecondFileForRepeatedTusUploadRequest(@TestDir Path dir) throws IOException {
+    @DisplayName("Ошибка повторного создания файла по одной TUS-загрузке")
+    @Description("Проверить, что повторный запрос с тем же tusFileGuid возвращает ошибку и не создаёт дубликат файла")
+    void shouldFailToCreateDuplicateFileForSameTusUpload(@TestDir Path dir) throws IOException {
         Path file = txt(
                 dir,
                 "repeated_finalization",
@@ -275,9 +275,9 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не принимать TUS-часть без заголовка Upload-Offset")
-    @Description("Проверить, что сервис возвращает ошибку при PATCH-запросе без заголовка Upload-Offset")
-    void shouldNotAcceptTusChunkWithoutUploadOffset(@TestDir Path dir) throws IOException {
+    @DisplayName("Ошибка загрузки TUS-части без заголовка Upload-Offset")
+    @Description("Проверить, что PATCH-запрос без обязательного заголовка Upload-Offset возвращает ошибку")
+    void shouldFailToUploadTusChunkWithoutUploadOffset(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "missing_upload_offset", "Файл для проверки отсутствующей позиции TUS-части");
 
         Response response = uploadFileWithTus()
@@ -295,9 +295,9 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не принимать TUS-часть с неверным типом содержимого")
-    @Description("Проверить, что PATCH с Content-Type application/json возвращает 415")
-    void shouldNotAcceptTusChunkWithInvalidContentType(@TestDir Path dir) throws IOException {
+    @DisplayName("Ошибка загрузки TUS-части с неподдерживаемым типом содержимого")
+    @Description("Проверить, что PATCH-запрос с Content-Type application/json возвращает статус 415 Unsupported Media Type")
+    void shouldFailToUploadTusChunkWithUnsupportedContentType(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "invalid_content_type", "Файл для проверки типа содержимого TUS-части");
 
         Response response = uploadFileWithTus()
