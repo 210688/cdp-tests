@@ -25,8 +25,15 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToTasks = $x("//span[text()='Задачи']"),
-            filterFieldInputByName = $("input[placeholder='Введите наименование']"),
+            filterFieldInputByProcess = $x("//a[text()='Выберите процесс']"),
+            filterFieldInputByValue = $x("//a[text()='Выберите значение']"),
             filterFieldInputByDescription = $("input[placeholder='Введите описание']"),
+            filterFieldInputByStartDate = $("input[placeholder='Введите дату']",0),
+            filterFieldInputByEndDate = $("input[placeholder='Введите дату']",1),
+            newTasksTab = $("button[data-index='1']"),
+            inWorkTasksTab = $("button[data-index='3']"),
+            completedTasksTab = $("button[data-index='7']"),
+            allTasksTab = $("button[data-index='9']"),
             anyTaskInRegister = $("div.hyperlinkCell"),
             paginationButtons = $("bsc-ui-pager.grid-pager"),
             newUserRegistrationTask = $("div[title='Регистрация пользователя']"),
@@ -59,8 +66,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             confirmRejectButton = $x("//span[text()='Подтвердить отказ']/.."),
             confirmButton = $x("//span[text()='Подтвердить']/.."),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
-            completedTasksTab = $(byText("Завершенные задачи")),
-            filterButton = $("button.btn-type-text"),
+            filterButton = $("button.btn-type-custom"),
             titleOfCurrentTask = $("h4.bs-text-ex__h4"),
             titleOfTasksSection = $("h1.bs-text-ex__h1");
 
@@ -91,13 +97,66 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка наличия элементов на странице 'Задачи'")
     public FormTasksPage checkExistElements() {
-        shouldVisibleTitleOfTasksSection();
+        checkExistFilterElementsOnTasksPage();
+        checkingCompletenessOfTheTaskRegisterOnTasksPage();
+        checkExistPaginationElementsOnOnTasksPage();
+        return this;
+    }
+
+    @Step("Проверка наличия элементов фильтрации на странице 'Задачи'")
+    public FormTasksPage checkExistFilterElementsOnTasksPage() {
         filterButton.shouldBe(visible).click();
-        filterFieldInputByName.shouldBe(visible);
+        filterFieldInputByProcess.shouldBe(visible);
+        filterFieldInputByValue.shouldBe(visible);
         filterFieldInputByDescription.shouldBe(visible);
+        filterFieldInputByStartDate.shouldBe(visible);
+        filterFieldInputByEndDate.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наполнения реестра задач на странице 'Задачи'")
+    public FormTasksPage checkingCompletenessOfTheTaskRegisterOnTasksPage() {
         anyTaskInRegister.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия элементов пагинации на странице 'Задачи'")
+    public FormTasksPage checkExistPaginationElementsOnOnTasksPage() {
         paginationButtons.shouldBe(visible);
         return this;
+    }
+
+    @Step("Проверка суммы счетчиков задач на странице 'Задачи'. Сумма счетчиков вкладках 'Новые' + 'В работе' + 'Завершенные' должна быть равна счетчику 'Все задачи'")
+    public FormTasksPage checkTaskCounterSumOnOnTasksPage() {
+        assert isSumThreeEqualsFourth(newTasksTab,inWorkTasksTab,completedTasksTab,allTasksTab)
+                : "Сумма трёх элементов не равна четвертому";
+        return this;
+    }
+
+    public static boolean isSumThreeEqualsFourth(SelenideElement first,
+                                                 SelenideElement second,
+                                                 SelenideElement third,
+                                                 SelenideElement four) {
+        int newTask = extractInt(first);
+        int inWorkTask = extractInt(second);
+        int completeTask = extractInt(third);
+        int allTasks = extractInt(four);
+        int sum = newTask + inWorkTask + completeTask;
+        System.out.println("Сумма элементов " + sum);
+        System.out.println("Все задачи " + allTasks);
+
+        return (newTask + inWorkTask + completeTask) == allTasks;
+    }
+
+    // Вытаскиваем число из текста элемента
+    private static int extractInt(SelenideElement el) {
+        String text = el.shouldBe(visible).getText();
+        // удаляем все нецифровые символы
+        String digits = text.replaceAll("[^0-9]", "");
+        if (digits.isEmpty()) {
+            throw new IllegalArgumentException("Нет числового значения в тексте элемента: " + text);
+        }
+        return Integer.parseInt(digits);
     }
 
     @Step("Проверка наличия задачи с названием 'Регистрация пользователя' на странице 'Задачи'")
