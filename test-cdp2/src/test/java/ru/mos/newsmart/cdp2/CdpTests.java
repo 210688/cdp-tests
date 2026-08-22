@@ -2214,6 +2214,11 @@ public class CdpTests extends Cdp2TestBase {
         $("input[placeholder='Введите ответственного']").setValue("Правительство");
         $(byText("Применить")).click();
         $(byText("Правительство Москвы")).shouldHave(text("Правительство Москвы"));
-
+        $(byText("Сбросить")).click();
+        $(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
+        $$(".material-icons-outlined.ng-star-inserted").get(4).click();
+        $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
+        $$(".new-large.user-color.custom-btn").get(1).click();
+        $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
     }
 }
