@@ -2220,5 +2220,16 @@ public class CdpTests extends Cdp2TestBase {
         $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
         $$(".new-large.user-color.custom-btn").get(1).click();
         $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
+        formRegistersPage
+                .clickOnTheSelectAllCheckbox()
+                .clickOnTheSelectNumberCheckbox()
+                .clickTheDoneButton()
+                .checkTheNameColumnNumber()
+                .clickOnTheColumnVisibilityButton()
+                .clickOnTheSelectAllCheckbox()
+                .clickTheDoneButton()
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry();
+        $("input[placeholder='Поиск по реестру']").setValue("Правительство");
+        $(byText("Правительство Москвы")).shouldHave(text("Правительство Москвы"));
     }
 }
