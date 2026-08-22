@@ -2199,11 +2199,15 @@ public class CdpTests extends Cdp2TestBase {
         sidebarPage
                 .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
         formRegistersPage
-                .openFormRegistersPage();
-        $(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
-        $(byText("Реестр государственных функций")).click();
-        $(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
-        $$(".ag-header-viewport").get(0).shouldBe(visible);
+                .openFormRegistersPage()
+                .checkThatTheRegisterOfStateFunctionsRegistryHasOpened()
+                .clickOnTheRegisterRegisterOfStateFunctions()
+                .checkTheOpeningOfTheRegisterRegisterOfStateFunctions()
+                .checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible();
+        //$(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
+        //$(byText("Реестр государственных функций")).click();
+        //$(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
+        //$$(".ag-header-viewport").get(0).shouldBe(visible);
         $$(".material-icons-outlined.ng-star-inserted").get(2).click();
         $(byText("Фильтр")).shouldHave(text("Фильтр"));
         $("input[placeholder='Введите наименование']").setValue("Госфункция");

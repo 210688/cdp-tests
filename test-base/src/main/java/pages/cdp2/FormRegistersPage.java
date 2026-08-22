@@ -35,6 +35,9 @@ public class FormRegistersPage {
             clickOnTheSelectNumberCheckbox = $("div[title='№']"),
             clickTheDoneButton = $(byText("Готово")),
             enterTheNameCommitteeInTheSearchTheRegistryField = $("input[placeholder='Поиск по реестру']"),
+            checkThatTheRegisterOfStateFunctionsRegistryHasOpened = $(byText("Реестр государственных функций")),
+            clickOnTheRegisterRegisterOfStateFunctions = $(byText("Реестр государственных функций")),
+            checkTheOpeningOfTheRegisterRegisterOfStateFunctions = $(byText("Реестр государственных функций")),
             checkTheNameColumnNumber = $("span[title='№']"),
             fav = $("div.checked");
 
@@ -42,6 +45,7 @@ public class FormRegistersPage {
 
             checkTheDisplayOfTheFollowingInformationCodeNameResponsible = $$(".ag-header-row.ag-header-row-column"),
             closeTheFilterPopup = $$(".material-icons-outlined.ng-star-inserted"),
+            checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible = $$(".ag-header-viewport"),
             checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry = $$(".ag-header-row.ag-header-row-column"),
             clickOnTheColumnVisibilityButton = $$(".new-large.user-color.custom-btn"),
             clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister = $$(".material-icons-outlined.ng-star-inserted");
@@ -197,6 +201,30 @@ public class FormRegistersPage {
     @Step("Ввести в поле 'Поиск по реестру' наименование 'Комитет'")
     public FormRegistersPage enterTheNameCommitteeInTheSearchTheRegistryField() {
         enterTheNameCommitteeInTheSearchTheRegistryField.setValue("Комитет");
+        return this;
+    }
+
+    @Step("Проверить, что открылся реестр 'Реестр государственных функций'")
+    public FormRegistersPage checkThatTheRegisterOfStateFunctionsRegistryHasOpened() {
+        checkThatTheRegisterOfStateFunctionsRegistryHasOpened.shouldHave(text("Реестр государственных функций"));
+        return this;
+    }
+
+    @Step("Нажать на реестр 'Реестр государственных функций'")
+    public FormRegistersPage clickOnTheRegisterRegisterOfStateFunctions() {
+        clickOnTheRegisterRegisterOfStateFunctions.click();
+        return this;
+    }
+
+    @Step("Проверить открытие реестра 'Реестр государственных функций'")
+    public FormRegistersPage checkTheOpeningOfTheRegisterRegisterOfStateFunctions() {
+        checkTheOpeningOfTheRegisterRegisterOfStateFunctions.shouldHave(text("Реестр государственных функций"));
+        return this;
+    }
+
+    @Step("Проверить отображение в реестре колонок: 'Код', 'Наименование', 'Ответственный'")
+    public FormRegistersPage checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible() {
+        checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible.get(0).shouldBe(visible);
         return this;
     }
 }
