@@ -124,7 +124,7 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
     public FormTasksPage checkingSelectedActiveTabIsNewTasks() {
         newTasksTab
                 .shouldBe(visible)
-                .shouldHave(cssClass("swiper-slide-active"));
+                .shouldHave(cssClass("trv-tabset__link_active"));
         return this;
     }
 
