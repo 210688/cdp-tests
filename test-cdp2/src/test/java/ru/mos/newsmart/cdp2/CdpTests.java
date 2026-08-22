@@ -905,9 +905,9 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить наличие элементов в разделе 'Задачи'")
-    @Description("Проверка наличия функциональных элементов интерфейса на странице 'Задачи'")
-    void checkForElementsOnTasksSection() {
+    @DisplayName("Проверить наличие элементов на вкладке 'Новые задачи'")
+    @Description("Проверка наличия функциональных элементов интерфейса на вкладке 'Новые задачи' страницы 'Задачи'")
+    void checkForElementsOnNewTasksTab() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -915,7 +915,29 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageForTestUser();
         formTasksPage
                 .openFormTasksPage()
-                .checkExistElements();
+                .checkExistElementsOnNewTasksTab();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Задачи")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие элементов на вкладке 'Задачи в работе'")
+    @Description("Проверка наличия функциональных элементов интерфейса на вкладке 'Новые задачи' страницы 'Задачи'")
+    void checkForElementsOnTasksInProgressTab() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistElementsOnTasksInProgressTab();
     }
 
     @Test
