@@ -1766,13 +1766,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить'")
     public NavigatorPage clickOnTheAddEditButton() {
-        clickOnTheAddEditButton.shouldBe(visible, defaultTimeout()).click();
+        clickOnTheAddEditButton.shouldBe(visible, uiTimeout()).click();
         return this;
     }
 
     @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
     public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
-        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, defaultTimeout());
+        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, uiTimeout());
         return this;
     }
 
