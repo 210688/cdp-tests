@@ -2176,6 +2176,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2841")
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
