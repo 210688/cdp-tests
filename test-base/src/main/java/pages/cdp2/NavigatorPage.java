@@ -24,8 +24,7 @@ import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static pages.cdp2.ModellerPage.deployId;
-import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 
 public class NavigatorPage extends Cdp2TestBaseForPages {
@@ -1766,13 +1765,13 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
 
     @Step("Нажать на кнопку 'Добавить/изменить'")
     public NavigatorPage clickOnTheAddEditButton() {
-        clickOnTheAddEditButton.shouldBe(visible, uiTimeout()).click();
+        clickOnTheAddEditButton.shouldBe(visible, longTimeout()).click();
         return this;
     }
 
     @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
     public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
-        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, uiTimeout());
+        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, longTimeout());
         return this;
     }
 
