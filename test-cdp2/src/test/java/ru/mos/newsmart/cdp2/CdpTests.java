@@ -11,9 +11,7 @@ import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
 
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2203,28 +2201,22 @@ public class CdpTests extends Cdp2TestBase {
                 .checkThatTheRegisterOfStateFunctionsRegistryHasOpened()
                 .clickOnTheRegisterRegisterOfStateFunctions()
                 .checkTheOpeningOfTheRegisterRegisterOfStateFunctions()
-                .checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible();
-        //$(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
-        //$(byText("Реестр государственных функций")).click();
-        //$(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
-        //$$(".ag-header-viewport").get(0).shouldBe(visible);
-        $$(".material-icons-outlined.ng-star-inserted").get(2).click();
-        $(byText("Фильтр")).shouldHave(text("Фильтр"));
-        $("input[placeholder='Введите наименование']").setValue("Госфункция");
-        $(byText("Применить")).click();
-        $(byText("Автогосфункция")).shouldHave(text("Автогосфункция"));
-        $(byText("Сбросить")).click();
-        $(".ag-layout-normal.ag-row-animation").shouldHave(text("Госфункция 08/09/25"));
-        $("input[placeholder='Введите ответственного']").setValue("Правительство");
-        $(byText("Применить")).click();
-        $(byText("Правительство Москвы")).shouldHave(text("Правительство Москвы"));
-        $(byText("Сбросить")).click();
-        $(byText("Реестр государственных функций")).shouldHave(text("Реестр государственных функций"));
-        $$(".material-icons-outlined.ng-star-inserted").get(4).click();
-        $(byText("Фильтр")).shouldNotHave(text("Фильтр"));
-        $$(".new-large.user-color.custom-btn").get(1).click();
-        $(byText("Видимость столбцов")).shouldHave(text("Видимость столбцов"));
-        formRegistersPage
+                .checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible()
+                .clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister()
+                .checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry()
+                .enterTheNameStateFunctionInTheEnterTheNameField()
+                .clickTheApplyButton()
+                .checkTheDisplayOfTheNameGovernmentOfMoscow()
+                .clickTheResetButton()
+                .allRegistriesInTheStateFunctionRegistryAreDisplayed()
+                .enterTheNameGovernmentInTheEnterResponsiblePersonField()
+                .checkTheDisplayOfTheNameGovernmentOfMoscow()
+                .clickTheResetButton()
+                .checkTheDisplayOfTheNameGovernmentOfMoscow()
+                .closeTheFilterPopup()
+                .checkThatTheFilterPopupIsClosed()
+                .clickOnTheColumnVisibilityButton()
+                .makeSureTheColumnVisibilityPopupOpens()
                 .clickOnTheSelectAllCheckbox()
                 .clickOnTheSelectNumberCheckbox()
                 .clickTheDoneButton()
@@ -2232,8 +2224,8 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheColumnVisibilityButton()
                 .clickOnTheSelectAllCheckbox()
                 .clickTheDoneButton()
-                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry();
-        $("input[placeholder='Поиск по реестру']").setValue("Правительство");
-        $(byText("Правительство Москвы")).shouldHave(text("Правительство Москвы"));
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry()
+                .enterTheNameGovernmentInTheSearchRegistryField()
+                .checkTheDisplayOfTheNameGovernmentOfMoscow();
     }
 }

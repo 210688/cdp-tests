@@ -23,12 +23,15 @@ public class FormRegistersPage {
             checkThatTheRegisterOfPublicServicesRegistryHasOpened = $(byText("Реестр государственных услуг")),
             clickOnTheRegistryRegisterOfPublicServices = $(byText("Реестр государственных услуг")),
             enterTheNamePreparationInTheEnterTheNameField = $("input[placeholder='Введите наименование']"),
+            checkTheDisplayOfTheNameGovernmentOfMoscow = $(byText("Правительство Москвы")),
+            allRegistriesInTheStateFunctionRegistryAreDisplayed = $(".ag-layout-normal.ag-row-animation"),
             clickTheApplyButton = $(byText("Применить")),
             clickTheResetButton = $(byText("Сбросить")),
             enterTheNameCommitteeInTheEnterResponsiblePersonField = $("input[placeholder='Введите ответственного']"),
             allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed = $(".ag-layout-normal.ag-row-animation"),
             committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы")),
             checkThatThePopUpWithFilterHasOpened = $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted"),
+            checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry = $(byText("Фильтр")),
             checkThatTheFilterPopupIsClosed = $(byText("Фильтр")),
             makeSureTheColumnVisibilityPopupOpens = $(byText("Видимость столбцов")),
             clickOnTheSelectAllCheckbox = $(".check_container.ng-valid"),
@@ -225,6 +228,42 @@ public class FormRegistersPage {
     @Step("Проверить отображение в реестре колонок: 'Код', 'Наименование', 'Ответственный'")
     public FormRegistersPage checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible() {
         checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible.get(0).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверить, что открылся попап с 'Фильтром' в реестре 'Госфункций'")
+    public FormRegistersPage checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry() {
+        checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry.shouldHave(text("Фильтр"));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите наименование' наименование 'Госфункция'")
+    public FormRegistersPage enterTheNameStateFunctionInTheEnterTheNameField() {
+        enterTheNamePreparationInTheEnterTheNameField.setValue("Госфункция");
+        return this;
+    }
+
+    @Step("Проверить отображение наименования 'Правительство Москвы'")
+    public FormRegistersPage checkTheDisplayOfTheNameGovernmentOfMoscow() {
+        checkTheDisplayOfTheNameGovernmentOfMoscow.shouldHave(text("Правительство Москвы"));
+        return this;
+    }
+
+    @Step("Отображаются все реестры в реестре 'ГосФункция'")
+    public FormRegistersPage allRegistriesInTheStateFunctionRegistryAreDisplayed() {
+        allRegistriesInTheStateFunctionRegistryAreDisplayed.shouldHave(text("Госфункция 08/09/25"));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите ответственного' наименование 'Правительство'")
+    public FormRegistersPage enterTheNameGovernmentInTheEnterResponsiblePersonField() {
+        enterTheNameCommitteeInTheEnterResponsiblePersonField.setValue("Правительство");
+        return this;
+    }
+
+    @Step("Ввести в поле 'Поиск по реестру' наименование 'Правительство'")
+    public FormRegistersPage enterTheNameGovernmentInTheSearchRegistryField() {
+        enterTheNameCommitteeInTheSearchTheRegistryField.setValue("Правительство");
         return this;
     }
 }
