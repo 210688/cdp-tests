@@ -471,7 +471,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверка актуального количества возможностей в избранном")
     public MainPage removeFavouriteActionFromBlock() {
-        String counterText = mainPageBlocks.get(5).getText();
+        String counterText = mainPageBlocks.get(4).getText();
         Pattern pattern = Pattern.compile("(\\d+)$");
         Matcher matcher = pattern.matcher(counterText);
         int expectedFavRegistersCount = 0;
