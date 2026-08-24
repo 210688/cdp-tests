@@ -8,6 +8,7 @@ import io.restassured.response.Response;
 import utils.download.FileDownloadManager;
 import utils.testBase.Cdp2TestBaseForPages;
 import utils.validators.PdfValidator;
+
 import java.nio.file.Path;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -15,6 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 import static com.codeborne.selenide.CollectionCondition.texts;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -26,7 +28,7 @@ import static java.nio.file.Paths.get;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
 import static steps.ConstructorFormSteps.*;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 @UseTestFiles
 public class MainPage extends Cdp2TestBaseForPages {
@@ -95,7 +97,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Проверить приветственное сообщение после успешной авторизации для тестового пользователя")
     public MainPage checkVisibleMessageForTestUser() {
-        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), uiTimeout());
+        welcomeMessage.shouldHave(text("Добро пожаловать, Сороквосемь"), longestTimeout());
         return this;
     }
 
@@ -364,7 +366,7 @@ public class MainPage extends Cdp2TestBaseForPages {
         if (isElementExist) {
             openNewsAndNotificationRegistry();
             markAllButton.shouldBe(visible).click();
-            firstNotification.shouldBe(visible,ofSeconds(5));
+            firstNotification.shouldBe(visible, ofSeconds(5));
             closeNotificationWindow();
             backToMainPage();
             refresh();
@@ -386,14 +388,14 @@ public class MainPage extends Cdp2TestBaseForPages {
     public MainPage openNewsAndNotificationRegistry() {
         notificationButton.shouldBe(visible).click();
         newsAndNotificationHeader.shouldHave(text(NEWS_AND_NOTIFICATIONS.toString()));
-        firstNotification.should(exist,ofSeconds(300)).shouldBe(visible, ofSeconds(300));
+        firstNotification.should(exist, ofSeconds(300)).shouldBe(visible, ofSeconds(300));
         return this;
     }
 
     @Step("Проверка появления уведомления об успешной регистрации")
     public MainPage checkAppearsNotificationOfSuccessfulRegistration() {
         openNewsAndNotificationRegistry();
-        firstNotification.shouldHave(text(SUCCESSFULLY.toString()),uiTimeout()).shouldHave(text(REGISTERED.toString()));
+        firstNotification.shouldHave(text(SUCCESSFULLY.toString()), uiTimeout()).shouldHave(text(REGISTERED.toString()));
         return this;
     }
 
@@ -416,7 +418,7 @@ public class MainPage extends Cdp2TestBaseForPages {
 
     @Step("Ожидание появления всплывающего уведомления об успешной регистрации")
     public MainPage waitingAppearPopUpNotificationOfSuccessfulRegistration() {
-        notification.shouldHave(text(SUCCESSFULLY.toString()),ofSeconds(60)).shouldHave(text(REGISTERED.toString()));
+        notification.shouldHave(text(SUCCESSFULLY.toString()), ofSeconds(60)).shouldHave(text(REGISTERED.toString()));
         notificationDescription.shouldHave(text(THE_NOTIFICATION_INCLUDES.toString())).shouldHave(text(TRAINING_MATERIALS.toString()));
         return this;
     }

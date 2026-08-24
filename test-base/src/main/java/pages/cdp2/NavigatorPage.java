@@ -24,7 +24,7 @@ import static java.time.Duration.ofSeconds;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static pages.cdp2.ModellerPage.deployId;
-import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.*;
 
 
 public class NavigatorPage extends Cdp2TestBaseForPages {
@@ -242,17 +242,62 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
             loadingIndicatorInLinesTab = $("div.dictElementsContainer div.loading-indicator"),
             loadingIndicatorInRootFolder = $("div.navigator__main__content div.loading-indicator"),
             cancelButton = $x("//button[contains(text(), 'Отмена')]"),
-            welcomeMessage = $("h1.home__title");
+            welcomeMessage = $("h1.home__title"),
+            enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
+            checkingTheDisplayOfTheFormAddingRegisterDirectory = $("span.navigator__search_results__item__name"),
+            clickOnTheAddModifyRegistryDirectory = $(byText("Добавление/изменение реестра")),
+            makeSureThatTheAddModifyRegistryDirectoryIsOpen = $(".bs-text-ex__h3.ng-star-inserted"),
+            enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField = $("input[placeholder='Введите наименование реестра']"),
+            enterTheIdentifierNameInTheEnterIdentifierField = $("input[placeholder='Введите идентификатор']"),
+            clickOnTheDropDownListSelectTheOwnerOfTheInformation = $(byText("Выберите обладателя информации")),
+            selectFromTheDropDownListGlavarchivOfMoscow = $(byText("Главархив Москвы")),
+            clickOnTheDropDownListSelectResponsiblePerson = $(byText("Выберите ответственного")),
+            selectAdminFromTheDropDownList = $(byText("admin admin")),
+            clickOnTheDropDownListSelectStatus = $(byText("Выберите статус")),
+            selectActiveFromTheDropDownList = $(byText("Активен")),
+            clickOnTheSelectIconDropDownList = $(byText("Выберите иконку")),
+            selectDronePeachBackgroundFromTheDropDownList = $(byText("Дрон, персиковый фон")),
+            clickTheCheckboxTheRegistryIsSystem = $(".no-height.ng-valid"),
+            clickOnTheAddEditButton = $(".btn.btn-type-main"),
+            enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField = $("input[placeholder='Найти объекты']"),
+            openTheDictRegistersDirectory = $(byText("DICT_REGISTERS")),
+            checkThatTheRegistersDirectoryIsOpen = $("div.editable label[title='Реестры']"),
+            enterTheRegistryNameAutotestRegistryInTheFindField = $(".autofilter_search.ng-pristine"),
+            clickOnTheApplyFoundButton = $(byText("Применить найденные")),
+            clickOnTheRegistryRegistryForAutotests = $("div[title='Реестр для автотестов']"),
+            clickOnTheDeleteItemButton = $("button.ui-iconbutton[title='Удалить элемент']"),
+            makeSureTheDeleteElementsPopUpOpens = $(byText("Удаление элементов")),
+            clickOnTheYesDeleteButton = $(byText("Да, удалить")),
+            clickOnTheYesSaveButton = $("button[title='Сохранить']"),
+            clickOnTheNavigatorButton = $(".tab-link.sidebar__button.sidebar__navigate"),
+            enterTheNameRegistryForAutotestsInTheFindField = $(".selector-parameters__search.ng-valid"),
+            inTheSearchClickOnTheRegistryRegistryForAutotests = $(byText("Реестр для автотестов")),
+            checkThatTheRegistryForAutotestsDirectoryIsOpen = $(byText("Реестр для автотестов")),
+            clearTheEnterIdField = $("input[placeholder='Введите идентификатор']"),
+            checkTheRegistryDisplayWithId888 = $(byText("888")),
+            checkTheRegistryDisplayWithId777 = $(byText("777")),
+            verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted = $(byText("Реестр для автотестов")),
+            selectTheNameMoscowResidentialDevelopmentRenovationFund = $(byText("Московский фонд реновации жилой застройки")),
+            checkTheNotificationDataSaved =
+
+                    $(byText("Данные сохранены"));
+
     private static final ElementsCollection
             stackOfCreatedProcess = $$("div[title='Процесс для автотестов']"),
+            clickTheUpdateButtonAgain = $$(".ui-iconbutton__icon.trvi-refresh"),
+            clickOnTheNotSelectedButton = $$("a.selector-parameters-item__value"),
             addedGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_3']"),
             usersWhoEndedTaskInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_6']"),
             tasksGUIDInstanceOfActionInColumn = $$("div.ag-cell-not-inline-editing[unselectable='on'][col-id='column_9']"),
             descriptionsOfCreatedTasksInDict = $$x("//div[contains(text(), 'FromAutotest')]"),
+            clickOnTheUpdateButton = $$(".ui-iconbutton__icon.trvi-refresh"),
             nameOfCreatedProcessInDict = $$x("//div[contains(text(), 'Процесс для автотестов')]"),
             typeOfDataAttribute = $$("a[title='Строка']"),
             stackOfAddedElements = $$("div[title='Новый элемент']"),
-            closeTabButton = $$("button.tabs__item__cross");
+            closeTabButton = $$("button.tabs__item__cross"),
+            checkTheDisplayOfTheAddRemoveAccessButton = $$(".btn.btn-type-main.medium.no-width.no-height"),
+            clickSecondTimeOnTheDropDownListInformationOwner = $$(".selector-parameters-item__value.selector-parameters-combo__value.ng-star-inserted"),
+            clickTheMenuInTheNameField = $$(".ag-header-icon.ag-header-cell-menu-button[ref='eMenu']");
 
 
     static String valueOfDescriptionOfProcess;
@@ -303,7 +348,7 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         searchInUsersListField.setValue(login);
         sleep(3000);
         boolean isNewUserPresent = tableOfUsers.has(text(login));
-        if(isNewUserPresent){
+        if (isNewUserPresent) {
             tableOfUsers.shouldHave(text(login));
             $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
             modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
@@ -624,18 +669,16 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         stackOfAddedElements.first().shouldBe(visible).click();
         sleep(1000);
         boolean isDisabled;
-        try{
+        try {
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(2));
             isDisabled = true;
-        }
-        catch (AssertionError e) {
+        } catch (AssertionError e) {
             isDisabled = false;
         }
-        if(isDisabled){
+        if (isDisabled) {
             buttonDeleteElement.click();
             buttonConfirmDeleteElement.click();
-        }
-        else {
+        } else {
             stackOfAddedElements.first().shouldBe(visible).click();
             buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(2)).click();
             buttonConfirmDeleteElement.click();
@@ -798,14 +841,14 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         titleAllRoles.shouldBe(visible);
         searchInUsersListField.setValue(login);
         boolean isNewUserPresent = tableOfUsers.has(text(login));
-        if(isNewUserPresent){
-            tableOfUsers.shouldHave(text(login),uiTimeout());
+        if (isNewUserPresent) {
+            tableOfUsers.shouldHave(text(login), uiTimeout());
             $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
             modalWindowOfSelectedUser.shouldHave(text(String.valueOf(NavigatorPageCdp2.HEADER_OF_SELECTED_USER_MODAL_WINDOW)));
             deleteButtonInSelectedUserModalWindow.click();
             buttonConfirmDeleteElement.click();
             modalWindowOfSelectedUser.shouldNotBe(visible);
-        }else {
+        } else {
             refreshOfRolesAndUsersSectionButton.click();
             tableOfUsers.shouldHave(text(login));
             $("div[title='" + login.toLowerCase() + "']").shouldBe(visible).doubleClick();
@@ -1458,12 +1501,12 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         emptySpaceOnLines.click();
         $("div[ref='eContainer'] div[title='" + login.toLowerCase() + "']").should(exist, ofSeconds(5));
         loginCellOfDictNewUsers.shouldHave(text(login));
-        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()),ofSeconds(60));
+        surnameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getSurnameOfNewUser()), ofSeconds(60));
         nameCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getNameOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser()));
         patronymicCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getPatronymicOfNewUser())).click();
-        patronymicCellOfDictNewUsers.sendKeys(Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT,Keys.ARROW_RIGHT);
-        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()),ofSeconds(90));
+        patronymicCellOfDictNewUsers.sendKeys(Keys.ARROW_RIGHT, Keys.ARROW_RIGHT, Keys.ARROW_RIGHT, Keys.ARROW_RIGHT, Keys.ARROW_RIGHT);
+        organizationCellOfDictNewUsers.shouldHave(text(valuesOfTasksFields.getOrganizationFullName()), ofSeconds(90));
         roleCellOfDictNewUsers.shouldHave(text(String.valueOf(NavigatorPageCdp2.BUSINESS_PROCESS_MANAGER_USER_ROLE)));
         buttonDeleteElement.shouldNotHave(attribute("disabled"), ofSeconds(10)).click();
         buttonConfirmDeleteElement.click();
@@ -1630,5 +1673,264 @@ public class NavigatorPage extends Cdp2TestBaseForPages {
         return isDisplayed && Boolean.TRUE.equals(result);
     }
 
+    @Step("Ввести в поле 'Найти объекты' название справочника 'FORM_ADDIDNG_REGISTER'")
+    public NavigatorPage enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField() {
+        enterTheDirectoryNameFormAddingRegisterInTheFindObjectsField.setValue("FORM_ADDIDNG_REGISTER");
+        return this;
+    }
 
+    @Step("Проверка отображения справочника 'FORM_ADDIDNG_REGISTER'")
+    public NavigatorPage checkingTheDisplayOfTheFormAddingRegisterDirectory() {
+        checkingTheDisplayOfTheFormAddingRegisterDirectory.shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
+        return this;
+    }
+
+    @Step("Нажать на справочник 'Добавление/изменение реестра'")
+    public NavigatorPage clickOnTheAddModifyRegistryDirectory() {
+        clickOnTheAddModifyRegistryDirectory.doubleClick();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник 'Добавление/изменение реестра'")
+    public NavigatorPage makeSureThatTheAddModifyRegistryDirectoryIsOpen() {
+        makeSureThatTheAddModifyRegistryDirectoryIsOpen.shouldHave(text(String.valueOf(ADDING_MODIFYING_REGISTRY)));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите наименование реестра' наименование реестра 'Реестр для автотестов'")
+    public NavigatorPage enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField() {
+        enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField.setValue(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS));
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите идентификатор' наименование идентификатор '777'")
+    public NavigatorPage enterTheIdentifierNameInTheEnterIdentifierField() {
+        enterTheIdentifierNameInTheEnterIdentifierField.setValue("777");
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите обладателя информации'")
+    public NavigatorPage clickOnTheDropDownListSelectTheOwnerOfTheInformation() {
+        clickOnTheDropDownListSelectTheOwnerOfTheInformation.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Главархив Москвы'")
+    public NavigatorPage selectFromTheDropDownListGlavarchivOfMoscow() {
+        selectFromTheDropDownListGlavarchivOfMoscow.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите ответственного'")
+    public NavigatorPage clickOnTheDropDownListSelectResponsiblePerson() {
+        clickOnTheDropDownListSelectResponsiblePerson.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'админ'")
+    public NavigatorPage selectAdminFromTheDropDownList() {
+        selectAdminFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите статус'")
+    public NavigatorPage clickOnTheDropDownListSelectStatus() {
+        clickOnTheDropDownListSelectStatus.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Активен'")
+    public NavigatorPage selectActiveFromTheDropDownList() {
+        selectActiveFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на выпадающий список 'Выберите иконку'")
+    public NavigatorPage clickOnTheSelectIconDropDownList() {
+        clickOnTheSelectIconDropDownList.click();
+        return this;
+    }
+
+    @Step("Выбрать из выпадающего списка 'Дрон, персиковый фон'")
+    public NavigatorPage selectDronePeachBackgroundFromTheDropDownList() {
+        selectDronePeachBackgroundFromTheDropDownList.click();
+        return this;
+    }
+
+    @Step("Нажать на чек-бокс 'Реестр является системным'")
+    public NavigatorPage clickTheCheckboxTheRegistryIsSystem() {
+        clickTheCheckboxTheRegistryIsSystem.shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Добавить/изменить'")
+    public NavigatorPage clickOnTheAddEditButton() {
+        clickOnTheAddEditButton.shouldBe(visible, longTimeout()).click();
+        return this;
+    }
+
+    @Step("Проверить отображение кнопки 'Добавить/убрать доступ'")
+    public NavigatorPage checkTheDisplayOfTheAddRemoveAccessButton() {
+        checkTheDisplayOfTheAddRemoveAccessButton.get(1).shouldBe(visible, longTimeout());
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти объекты' название справочника 'DICT_REGISTERS'")
+    public NavigatorPage enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField() {
+        enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField.setValue("DICT_REGISTERS");
+        return this;
+    }
+
+    @Step("Открыть справочник 'DICT_REGISTERS'")
+    public NavigatorPage openTheDictRegistersDirectory() {
+        openTheDictRegistersDirectory.doubleClick();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник 'Реестры'")
+    public NavigatorPage checkThatTheRegistersDirectoryIsOpen() {
+        checkThatTheRegistersDirectoryIsOpen.shouldHave(text(String.valueOf(REGISTRIES)));
+        return this;
+    }
+
+    @Step("Нажать меню в поле 'Наименование'")
+    public NavigatorPage clickTheMenuInTheNameField() {
+        clickTheMenuInTheNameField.get(2).click();
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти' название реестра 'Реестр для автотестов'")
+    public NavigatorPage enterTheRegistryNameAutotestRegistryInTheFindField() {
+        enterTheRegistryNameAutotestRegistryInTheFindField.setValue(String.valueOf(REGISTRY_FOR_AUTOMATED_TESTS));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Применить найденные'")
+    public NavigatorPage clickOnTheApplyFoundButton() {
+        clickOnTheApplyFoundButton.shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Нажать на реестр 'Реестр для автотестов'")
+    public NavigatorPage clickOnTheRegistryRegistryForAutotests() {
+        sleep(3000);
+        clickOnTheRegistryRegistryForAutotests.click();
+        return this;
+    }
+
+
+    @Step("Нажать на кнопку 'Удалить элемент'")
+    public NavigatorPage clickOnTheDeleteItemButton() {
+        clickOnTheDeleteItemButton.shouldBe(visible, uiTimeout()).click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся попап 'Удаление элементов'")
+    public NavigatorPage makeSureTheDeleteElementsPopUpOpens() {
+        makeSureTheDeleteElementsPopUpOpens.shouldHave(text(String.valueOf(REMOVING_ELEMENTS)), defaultTimeout());
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Да, удалить'")
+    public NavigatorPage clickOnTheYesDeleteButton() {
+        clickOnTheYesDeleteButton.shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Сохранить'")
+    public NavigatorPage clickOnTheYesSaveButton() {
+        clickOnTheYesSaveButton.shouldBe(visible, defaultTimeout()).click();
+        return this;
+    }
+
+    @Step("Проверить уведомление 'Данные сохранены'")
+    public NavigatorPage checkTheNotificationDataSaved() {
+        checkTheNotificationDataSaved.shouldHave(text(String.valueOf(DATA_SAVED)));
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Навигатор'")
+    public NavigatorPage clickOnTheNavigatorButton() {
+        clickOnTheNavigatorButton.click();
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Обновить'")
+    public NavigatorPage clickOnTheUpdateButton() {
+        clickOnTheUpdateButton.get(3).click();
+        ;
+        return this;
+    }
+
+    @Step("Нажать на кнопку 'Не выбран'")
+    public NavigatorPage clickOnTheNotSelectedButton() {
+        clickOnTheNotSelectedButton.get(0).click();
+        return this;
+    }
+
+    @Step("Ввести в поле 'Найти' название 'Реестр для автотестов'")
+    public NavigatorPage enterTheNameRegistryForAutotestsInTheFindField() {
+        enterTheNameRegistryForAutotestsInTheFindField.setValue("Реестр для автотестов");
+        return this;
+    }
+
+    @Step("В поиске нажать на реестр 'Реестр для автотестов'")
+    public NavigatorPage inTheSearchClickOnTheRegistryRegistryForAutotests() {
+        inTheSearchClickOnTheRegistryRegistryForAutotests.click();
+        return this;
+    }
+
+    @Step("Проверить, что открылся справочник реестры 'Реестры для автотестов'")
+    public NavigatorPage checkThatTheRegistryForAutotestsDirectoryIsOpen() {
+        checkThatTheRegistryForAutotestsDirectoryIsOpen.shouldHave(text("Реестр для автотестов"));
+        return this;
+    }
+
+    @Step("Очистить поле 'Введите идентификатор'")
+    public NavigatorPage clearTheEnterIdField() {
+        clearTheEnterIdField.clear();
+        return this;
+    }
+
+    @Step("Ввести в поле 'Введите идентификатор' наименование идентификатор '888'")
+    public NavigatorPage enterTheIdentifierNameInTheEnterIdentifierField888() {
+        enterTheIdentifierNameInTheEnterIdentifierField.setValue("888");
+        return this;
+    }
+
+    @Step("Нажать второй раз на выпадающий список 'Обладатель информации'")
+    public NavigatorPage clickSecondTimeOnTheDropDownListInformationOwner() {
+        clickSecondTimeOnTheDropDownListInformationOwner.get(1).click();
+        return this;
+    }
+
+    @Step("Выбрать наименование 'Московский фонд реновации жилой застройки'")
+    public NavigatorPage selectTheNameMoscowResidentialDevelopmentRenovationFund() {
+        selectTheNameMoscowResidentialDevelopmentRenovationFund.click();
+        return this;
+    }
+
+    @Step("Проверить отображение рееестра с индетификатором '888'")
+    public NavigatorPage checkTheRegistryDisplayWithId888() {
+        checkTheRegistryDisplayWithId888.shouldHave(text("888"), defaultTimeout());
+        return this;
+    }
+
+    @Step("Проверить отображение рееестра с индетификатором '777'")
+    public NavigatorPage checkTheRegistryDisplayWithId777() {
+        checkTheRegistryDisplayWithId777.shouldHave(text("777"));
+        return this;
+    }
+
+    @Step("Нажать повторно кнопку 'Обновить'")
+    public NavigatorPage clickTheUpdateButtonAgain() {
+        clickTheUpdateButtonAgain.get(4).click();
+        return this;
+    }
+
+    @Step("Проверить, что реестр 'Реестр для автотестов удалился полностью'")
+    public NavigatorPage verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted() {
+        verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted.shouldNotHave(text("Реестр для автотестов"));
+        return this;
+    }
 }

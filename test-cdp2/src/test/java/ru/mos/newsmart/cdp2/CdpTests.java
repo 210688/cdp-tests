@@ -3,9 +3,9 @@ package ru.mos.newsmart.cdp2;
 import com.codeborne.selenide.SelenideElement;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
-import org.junit.jupiter.api.*;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
+import org.junit.jupiter.api.*;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -1238,7 +1238,7 @@ public class CdpTests extends Cdp2TestBase {
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
     @DisplayName("Проверить предпросмотр обучающих материалов в формате pdf-презентации")
     @Description("Проверить функцию предпросмотра обучающих материалов в формате pdf-презентации для нового пользователя")
-    void checkPreviewOfTrainingMaterialsInPDFPresentationFormat (){
+    void checkPreviewOfTrainingMaterialsInPDFPresentationFormat() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -1258,7 +1258,7 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
-                //.openPreviewOfTrainingFile(); //дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
+        //.openPreviewOfTrainingFile(); //дженкинс не может увидеть библиотеку ru.yandex.qatools.ashot
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2087,5 +2087,251 @@ public class CdpTests extends Cdp2TestBase {
                 pdfArea,
                 "news_expected"
         );
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35084")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить видимость столбцов реестра КСГ")
+    @Description("Проверить, что отображаются столбцы реестра КСГ")
+    void checkingTheVisibilityOfTheKsgRegistryColumns() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheFilterButton()
+                .enterTheRegistryNameRegisterOfCalendar()
+                .clickTheApplyButton()
+                .checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsDisplayed()
+                .clickOnTheRegistryRegisterOfCalendarAndNetworkSchedules()
+                .checkThatTheRegistryRegisterOfCalendarAndNetworkSchedulesIsOpen()
+                .clickOnTheColumnVisibilityButton()
+                .checkThatTheColumnVisibilityPopUpHasOpened()
+                .clickOnTheSelectAllButton()
+                .clickOnTheCheckboxNumber()
+                .clickOnTheCheckboxName()
+                .clickOnTheCheckboxKsgSerialNumber()
+                .clickOnTheCheckboxReady()
+                .checkTheVisibilityOfTheRegisterOfCalendarAndNetworkSchedulesColumns()
+                .clickOnTheColumnVisibilityButton()
+                .checkThatTheColumnVisibilityPopUpHasOpened()
+                .clickOnTheSelectAllButton()
+                .clickOnTheCheckboxReady()
+                .checkTheVisibilityOfAllColumnsInTheRegistryRegistryOfCalendarAndNetworkSchedules();
+    }
+
+    @Test
+    @Comment(description = "Запускается только на пп, происходит создание реестра")
+    @OnPreprodAndStageAndLcsOnly
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35090")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
+    @DisplayName("Создать новый рееестр в разделе \"Реестры\"")
+    @Description("Проверить, что реестр создаётся и удаляется")
+    void checkingTheFunctionalityOfTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(ADDING_MODIFYING_REGISTRY))
+                .checkingTheDisplayOfTheFormAddingRegisterDirectory()
+                .clickOnTheAddModifyRegistryDirectory()
+                .makeSureThatTheAddModifyRegistryDirectoryIsOpen()
+                .enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField()
+                .enterTheIdentifierNameInTheEnterIdentifierField()
+                .clickOnTheDropDownListSelectTheOwnerOfTheInformation()
+                .selectFromTheDropDownListGlavarchivOfMoscow()
+                .clickOnTheDropDownListSelectResponsiblePerson()
+                .selectAdminFromTheDropDownList()
+                .clickOnTheDropDownListSelectStatus()
+                .selectActiveFromTheDropDownList()
+                .clickOnTheSelectIconDropDownList()
+                .selectDronePeachBackgroundFromTheDropDownList()
+                .clickTheCheckboxTheRegistryIsSystem()
+                .clickOnTheAddEditButton()
+                .checkTheDisplayOfTheAddRemoveAccessButton()
+                .clickOnTheNavigatorButton()
+                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
+                .openTheDictRegistersDirectory()
+                .checkThatTheRegistersDirectoryIsOpen()
+                .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton()
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35155")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("prodCdpV2")})
+    @DisplayName("Проверить работу фильтра раздела \"Реестры\"")
+    @Description("Проверить, что фильтр работает в разделе \"Реестры\"")
+    void checkTheOperationOfTheFilterInTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheFilterButton()
+                .enterTheRegistryNameRegistryForAutotestsInTheRegisterOfPublicServices()
+                .clickTheApplyButton()
+                .verifyThatTheRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheAllRegistriesButton()
+                .clickOnTheStarButtonFavorites()
+                .clickOnTheFavoritesButton()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickTheSecondTimeOnTheStarButtonFavorites()
+                .verifyThatTheNotRegistryIsDisplayedInTheRegisterOfPublicServicesBlock()
+                .clickOnTheResetButton()
+                .clickOnTheAllRegistriesButton()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfStateServicesRegistryHasOpened()
+                .clickOnTheRegistryButtonInTheBreadcrumbsMenu()
+                .checkIfTheRegistryPageIsDisplayed()
+                .clickOnTheFilterButton()
+                .enterTheNameOfTheRegisterApplicationsInTheRegisterNameField()
+                .clickTheApplyButton()
+                .verifyThatTheApplicationsRegistryIsDisplayed()
+                .enterTheRegistryNameAbgdInTheRegistryNameField()
+                .clickTheApplyButton()
+                .checkThatTheRegistryNamedAbgdIsNotDisplayed()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheOwnerOfTheInformation()
+                .inTheSelectTheInformationOwnerFieldSelectTheNameCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
+                .clickOnTheCheckboxSelectFound()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedByTheNameCommitteeForArchitectureAndUrbanPlanningOfTheCityOfMoscow()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed()
+                .clickOnTheFieldSelectTheResponsibleDit()
+                .selectTheNameAdminInTheSelectTheResponsibleDitField()
+                .clickOnTheAdminCheckbox()
+                .clickTheApplyButton()
+                .checkWhatIsDisplayedUnderTheNameAdmin()
+                .clickOnTheResetButton()
+                .checkThatAllRegistriesAreDisplayed();
+    }
+
+    @Test
+    @Comment(description = "Запускается только на пп, происходит создание, редактирование и удаление реестра")
+    @OnPreprodAndStageAndLcsOnly
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35156")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization"), @Tag("onPreprodAndStageAndLcsOnly")})
+    @DisplayName("Проверить редактирование раздела \"Реестры\"")
+    @Description("Проверить, что реестр создаётся, редактируется и удаляется")
+    void checkEditingOfTheRegistrySection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(ADDING_MODIFYING_REGISTRY))
+                .checkingTheDisplayOfTheFormAddingRegisterDirectory()
+                .clickOnTheAddModifyRegistryDirectory()
+                .makeSureThatTheAddModifyRegistryDirectoryIsOpen()
+                .enterTheRegistryNameRegistryForAutotestsInTheEnterRegistryNameField()
+                .enterTheIdentifierNameInTheEnterIdentifierField()
+                .clickOnTheDropDownListSelectTheOwnerOfTheInformation()
+                .selectFromTheDropDownListGlavarchivOfMoscow()
+                .clickOnTheDropDownListSelectResponsiblePerson()
+                .selectAdminFromTheDropDownList()
+                .clickOnTheDropDownListSelectStatus()
+                .selectActiveFromTheDropDownList()
+                .clickOnTheSelectIconDropDownList()
+                .selectDronePeachBackgroundFromTheDropDownList()
+                .clickTheCheckboxTheRegistryIsSystem()
+                .clickOnTheAddEditButton()
+                .checkTheDisplayOfTheAddRemoveAccessButton()
+                .clickOnTheUpdateButton()
+                .clickOnTheNotSelectedButton()
+                .enterTheNameRegistryForAutotestsInTheFindField()
+                .inTheSearchClickOnTheRegistryRegistryForAutotests()
+                .checkThatTheRegistryForAutotestsDirectoryIsOpen()
+                .clearTheEnterIdField()
+                .enterTheIdentifierNameInTheEnterIdentifierField888()
+                .clickSecondTimeOnTheDropDownListInformationOwner()
+                .selectTheNameMoscowResidentialDevelopmentRenovationFund()
+                .clickOnTheAddEditButton()
+                .checkTheDisplayOfTheAddRemoveAccessButton()
+                .clickOnTheNavigatorButton()
+                .enterTheNameOfTheDirectoryDictRegistersInTheFindObjectsField()
+                .openTheDictRegistersDirectory()
+                .checkThatTheRegistersDirectoryIsOpen()
+                .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton()
+                .checkTheRegistryDisplayWithId888()
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved()
+                .checkTheRegistryDisplayWithId777()
+                .clickTheUpdateButtonAgain()
+                .clickTheMenuInTheNameField()
+                .enterTheRegistryNameAutotestRegistryInTheFindField()
+                .clickOnTheApplyFoundButton()
+                .clickOnTheRegistryRegistryForAutotests()
+                .clickOnTheDeleteItemButton()
+                .makeSureTheDeleteElementsPopUpOpens()
+                .clickOnTheYesDeleteButton()
+                .clickOnTheYesSaveButton()
+                .checkTheNotificationDataSaved()
+                .verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted();
     }
 }
