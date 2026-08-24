@@ -11,6 +11,7 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.REGISTERS;
 import static java.time.Duration.ofSeconds;
+import static utils.TimeoutProviderForDifferentEnvironments.defaultTimeout;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FormRegistersPage {
@@ -56,7 +57,7 @@ public class FormRegistersPage {
 
     @Step("Открыть страницу \"Реестры\"")
     public FormRegistersPage openFormRegistersPage() {
-        sidebarButtonInformationAndAnalytics.click();
+        sidebarButtonInformationAndAnalytics.shouldBe(visible, defaultTimeout()).click();
         sidebarButtonToRegister.click();
         titleOfRegisterPage.shouldHave(text(REGISTERS.toString()), ofSeconds(15));
         return this;
@@ -83,7 +84,7 @@ public class FormRegistersPage {
 
     @Step("Нажать на реестр 'Реестр государственных услуг'")
     public FormRegistersPage clickOnTheRegistryRegisterOfPublicServices() {
-        clickOnTheRegistryRegisterOfPublicServices.click();
+        clickOnTheRegistryRegisterOfPublicServices.shouldBe(visible, defaultTimeout()).click();
         return this;
     }
 
