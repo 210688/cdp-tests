@@ -2542,7 +2542,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheColumnVisibilityButton()
                 .clickOnTheSelectAllCheckbox()
                 .clickTheDoneButton()
-                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry()
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateFunctions()
                 .enterTheNameGovernmentInTheSearchRegistryField()
                 .checkTheDisplayOfTheNameGovernmentOfMoscow();
     }

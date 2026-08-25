@@ -32,7 +32,7 @@ public class FormRegistersPage {
             clickTheResetButton = $(byText("Сбросить")),
             enterTheNameCommitteeInTheEnterResponsiblePersonField = $("input[placeholder='Введите ответственного']"),
             allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed = $(".ag-layout-normal.ag-row-animation"),
-            checkThatThePopUpWithFilterHasOpened = $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted"),
+            checkThatThePopUpWithFilterHasOpened = $(".bs-text-ex__h3.ng-star-inserted"),
             checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry = $(byText("Фильтр")),
             checkThatTheFilterPopupIsClosed = $(byText("Фильтр")),
             makeSureTheColumnVisibilityPopupOpens = $(byText("Видимость столбцов")),
@@ -263,8 +263,14 @@ public class FormRegistersPage {
         return this;
     }
 
-    @Step("Проверить отображение всех занчений в реестре 'Реестр государственных услуг'")
+    @Step("Проверить отображение всех значений в реестре 'Реестр государственных услуг'")
     public FormRegistersPage checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry() {
+        checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry.get(1).shouldHave(visible);
+        return this;
+    }
+
+    @Step("Проверить отображение всех значений в реестре 'ГосФункций'")
+    public FormRegistersPage checkTheDisplayOfAllValuesInTheRegisterOfStateFunctions() {
         checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry.get(1).shouldHave(visible);
         return this;
     }
