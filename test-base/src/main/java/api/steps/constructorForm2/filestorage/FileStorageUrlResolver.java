@@ -1,5 +1,7 @@
 package api.steps.constructorForm2.filestorage;
 
+import api.model.request.file.FileStorageRequest;
+
 import static data.endpoints.ConstructorFormEndpoint.*;
 
 public class FileStorageUrlResolver {
@@ -53,22 +55,6 @@ public class FileStorageUrlResolver {
         return UPDATE_FILE.getUrlWithParams(
                 request.fileId()
         );
-    }
-
-    public static String resolveGetFileAsBase64(String fileId) {
-        if (fileId == null || fileId.isBlank()) {
-            throw new IllegalArgumentException("fileId обязателен для получения файла в base64.");
-        }
-
-        return GET_FILE_AS_BASE64.getUrlWithParams(fileId);
-    }
-
-    public static String resolveGetFile(String fileId) {
-        if (fileId == null || fileId.isBlank()) {
-            throw new IllegalArgumentException("fileId обязателен для получения файла.");
-        }
-
-        return GET_FILE.getUrlWithParams(fileId);
     }
 
     private static void validate(FileStorageRequest request) {

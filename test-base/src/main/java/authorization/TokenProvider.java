@@ -66,6 +66,7 @@ public class TokenProvider {
         try {
             URI authorizationUri = new URI(getAuthorizationURL() + TOKEN_ENDPOINT);
 
+
             String accessToken = given()
                     .contentType(URLENC)
                     .body(data)

@@ -5,10 +5,11 @@ import io.qameta.allure.Allure;
 import org.assertj.core.api.SoftAssertions;
 
 import java.util.List;
+import java.util.Map;
 
-public final class FilestorageErrorAssertions {
+public final class FileStorageErrorAssertions {
 
-    private FilestorageErrorAssertions() {
+    private FileStorageErrorAssertions() {
     }
 
     public static void assertInvalidStorageType(ErrorResponse response) {
@@ -24,14 +25,7 @@ public final class FilestorageErrorAssertions {
             String field
     ) {
         SoftAssertions softly = new SoftAssertions();
-
-        List<String> fieldErrors = response.getErrors().get(field);
-
-        Allure.step(
-                "Проверить наличие ошибки для поля '" + field + "'",
-                () -> softly.assertThat(response.getErrors())
-                        .containsKey(field)
-        );
+        List<String> fieldErrors = getFieldErrors(response, field, softly);
 
         Allure.step(
                 "Проверить, что поле '" + field + "' содержит сообщение об ошибке",
@@ -49,14 +43,7 @@ public final class FilestorageErrorAssertions {
             String expectedMessage
     ) {
         SoftAssertions softly = new SoftAssertions();
-
-        List<String> fieldErrors = response.getErrors().get(field);
-
-        Allure.step(
-                "Проверить наличие ошибки для поля '" + field + "'",
-                () -> softly.assertThat(response.getErrors())
-                        .containsKey(field)
-        );
+        List<String> fieldErrors = getFieldErrors(response, field, softly);
 
         Allure.step(
                 "Проверить, что сообщение ошибки поля '" + field +
@@ -67,5 +54,26 @@ public final class FilestorageErrorAssertions {
         );
 
         softly.assertAll();
+    }
+
+    private static List<String> getFieldErrors(
+            ErrorResponse response,
+            String field,
+            SoftAssertions softly
+    ) {
+        softly.assertThat(response)
+                .as("Ответ с ошибкой")
+                .isNotNull();
+
+        Map<String, List<String>> errors = response == null ? null : response.getErrors();
+        Allure.step(
+                "Проверить наличие ошибки для поля '" + field + "'",
+                () -> softly.assertThat(errors)
+                        .as("Объект errors")
+                        .isNotNull()
+                        .containsKey(field)
+        );
+
+        return errors == null ? null : errors.get(field);
     }
 }
