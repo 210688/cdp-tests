@@ -878,6 +878,98 @@ public class CdpTests extends Cdp2TestBase {
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Задачи")
+    @AllureId("35258")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Открыть раздел 'Задачи'")
+    @Description("Проверка перехода в раздел задач после нажатия на кнопку бокового сайдбара 'Задачи'")
+    void checkTheTasksSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage();
+
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Задачи")
+    @AllureId("35261")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие элементов на вкладке 'Новые задачи'")
+    @Description("Проверка наличия функциональных элементов интерфейса на вкладке 'Новые задачи' страницы 'Задачи'")
+    void checkForElementsOnNewTasksTab() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistElementsOnNewTasksTab();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Задачи")
+    @AllureId("35260")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие элементов на вкладке 'Задачи в работе'")
+    @Description("Проверка наличия функциональных элементов интерфейса на вкладке 'Новые задачи' страницы 'Задачи'")
+    void checkForElementsOnTasksInProgressTab() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkExistElementsOnTasksInProgressTab();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Задачи")
+    @AllureId("35259")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить счетчик задач в разделе 'Задачи'")
+    @Description("Проверка функционала счетчиков задач на странице 'Задачи'")
+    void checkForTaskCounterOnTasksSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formTasksPage
+                .openFormTasksPage()
+                .checkTaskCounterSumOnOnTasksPage();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
     @Component("Проверка общей работоспособности платформы (Системный навигатор)")
     @Modules("UI")
     @AllureId("28983")

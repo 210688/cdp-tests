@@ -1,10 +1,11 @@
 package api.steps.constructorForm2.filestorage;
 
 import io.qameta.allure.Step;
+import io.restassured.response.Response;
 
-import static api.steps.constructorForm2.filestorage.FileStorageUrlResolver.resolveGetFile;
-import static api.steps.constructorForm2.filestorage.FileStorageUrlResolver.resolveGetFileAsBase64;
 import static authorization.constructorForm2.spec.AuthorizationSpec.givenAs;
+import static data.endpoints.ConstructorFormEndpoint.GET_FILE;
+import static data.endpoints.ConstructorFormEndpoint.GET_FILE_AS_BASE64;
 
 public class FileGetDsl {
 
@@ -30,10 +31,12 @@ public class FileGetDsl {
     }
 
     @Step("Получить файл")
-    public void execute() {
-        givenAs()
+    public Response execute() {
+        validateFileId();
+
+        return givenAs()
                 .when()
-                .get(resolveGetFileUrl())
+                .get(GET_FILE.getUrlWithParams(fileId))
                 .then()
                 .statusCode(expectedStatus)
                 .extract()
@@ -42,20 +45,20 @@ public class FileGetDsl {
 
     @Step("Получить файл в формате base64")
     public String executeBase64() {
+        validateFileId();
+
         return givenAs()
                 .when()
-                .get(resolveBase64Url())
+                .get(GET_FILE_AS_BASE64.getUrlWithParams(fileId))
                 .then()
                 .statusCode(expectedStatus)
                 .extract()
                 .asString();
     }
 
-    private String resolveGetFileUrl() {
-        return resolveGetFile(fileId);
-    }
-
-    private String resolveBase64Url() {
-        return resolveGetFileAsBase64(fileId);
+    private void validateFileId() {
+        if (fileId == null || fileId.isBlank()) {
+            throw new IllegalArgumentException("fileId обязателен для получения файла");
+        }
     }
 }

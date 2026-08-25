@@ -1,5 +1,6 @@
 package api.steps.constructorForm2.filestorage;
 
+import api.model.request.file.FileStorageRequest;
 import api.model.response.file.ErrorResponse;
 import helpers.constructorForm.UploadHttpClient;
 import io.qameta.allure.Step;
@@ -63,8 +64,8 @@ public class FileUploadDsl {
     }
 
     @Step("Обновить файл")
-    public Response executeUpdate() {
-        return upload(resolveUpdateUrl(), file, expectedStatus);
+    public void executeUpdate() {
+        upload(resolveUpdateUrl(), file, expectedStatus);
     }
 
     private String resolveUrl() {
@@ -81,7 +82,6 @@ public class FileUploadDsl {
         return new FileStorageRequest(
                 storageType,
                 fileId,
-                file,
                 fileName
         );
     }
