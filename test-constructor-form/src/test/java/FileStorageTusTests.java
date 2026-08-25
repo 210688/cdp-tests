@@ -158,7 +158,7 @@ public class FileStorageTusTests {
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
     @DisplayName("Не финализировать неполную TUS-загрузку")
-    @Description("Проверить ответ сервиса при финализации файла, переданного через TUS не полностью")
+    @Description("Проверить ответ сервиса при загрузке файла, переданного через TUS не полностью")
     void shouldNotFinalizeIncompleteTusUpload(@TestDir Path dir) throws IOException {
         Path file = txt(
                 dir,
