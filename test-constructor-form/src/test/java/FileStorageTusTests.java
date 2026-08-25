@@ -199,8 +199,8 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать TUS-загрузку без имени файла в metadata")
-    @Description("Проверить, что сервис возвращает ошибку и не создаёт TUS-загрузку, если в metadata отсутствует fileName")
+    @DisplayName("Создать TUS-загрузку без имени файла в metadata")
+    @Description("Проверить, что при отсутствии fileName в metadata сервис возвращает ошибку и не создаёт загрузку файла")
     void shouldNotCreateTusUploadWithoutFileNameMetadata(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "tus_without_filename", "Файл для проверки metadata fileName");
 
@@ -218,8 +218,8 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать TUS-загрузку без идентификатора файла в metadata")
-    @Description("Проверить, что сервис возвращает ошибку и не создаёт TUS-загрузку, если в metadata отсутствует fileGuid")
+    @DisplayName("Создать TUS-загрузку без идентификатора файла в metadata")
+    @Description("Проверить, что при отсутствии fileGuid в metadata сервис возвращает ошибку и не создаёт загрузку файла")
     void shouldNotCreateTusUploadWithoutFileGuidMetadata(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "tus_without_fileguid", "Файл для проверки metadata fileGuid");
 
@@ -240,7 +240,7 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не создавать второй файл по одной TUS-загрузке")
+    @DisplayName("Создать второй файл с тем же tusFileGuid")
     @Description("Проверить, что повторный запрос с тем же tusFileGuid возвращает ошибку и не создаёт дубликат файла")
     void shouldFailToCreateDuplicateFileForSameTusUpload(@TestDir Path dir) throws IOException {
         Path file = txt(
@@ -275,8 +275,8 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не загружать TUS-часть без заголовка Upload-Offset")
-    @Description("Проверить, что PATCH-запрос без обязательного заголовка Upload-Offset возвращает ошибку")
+    @DisplayName("Загрузить часть файла без заголовка Upload-Offset")
+    @Description("Проверить, что PATCH-запрос без обязательного заголовка Upload-Offset возвращает ошибку и часть файла не загружается")
     void shouldFailToUploadTusChunkWithoutUploadOffset(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "missing_upload_offset", "Файл для проверки отсутствующей позиции TUS-части");
 
@@ -295,8 +295,9 @@ public class FileStorageTusTests {
     @Owner("Soldatov")
     @Component("Загрузка файлов")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("lcs"), @Tag("cdpmain")})
-    @DisplayName("Не загружать TUS-часть с неподдерживаемым типом содержимого")
-    @Description("Проверить, что PATCH-запрос с Content-Type application/json возвращает статус 415 Unsupported Media Type")
+    @DisplayName("Загрузить часть файла с неподдерживаемым типом содержимого")
+    @Description("Проверить, что PATCH-запрос с Content-Type application/json возвращает статус 415 Unsupported Media Type " +
+            "и часть файла не загружается")
     void shouldFailToUploadTusChunkWithUnsupportedContentType(@TestDir Path dir) throws IOException {
         Path file = txt(dir, "invalid_content_type", "Файл для проверки типа содержимого TUS-части");
 
