@@ -2472,6 +2472,7 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheResetButton()
                 .allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed()
                 .enterTheNameCommitteeInTheEnterResponsiblePersonField()
+                .clickTheApplyButton()
                 .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
                 .clickTheResetButton()
                 .allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed()
