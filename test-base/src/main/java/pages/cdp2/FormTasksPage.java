@@ -1,32 +1,35 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
-import utils.ValuesOfCreatedProcessFields;
-import utils.ValuesOfTasksFields;
 import utils.testBase.Cdp2TestBaseForPages;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-
-import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
-import static data.enums.MainPageCdp2.*;
+import static data.enums.MainPageCdp2.TASKS;
 import static java.time.Duration.ofSeconds;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static pages.cdp2.NavigatorPage.*;
 
 public class FormTasksPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
             sidebarButtonGovermentServiceAndFunctions = $(byText("Госуслуги и функции")),
             sidebarButtonToTasks = $x("//span[text()='Задачи']"),
-            filterFieldInputByName = $("input[placeholder='Введите наименование']"),
+            filterFieldInputByProcess = $x("//a[text()='Выберите процесс']"),
+            filterFieldInputByValue = $x("//a[text()='Выберите значение']"),
             filterFieldInputByDescription = $("input[placeholder='Введите описание']"),
+            filterFieldInputByStartDate = $("input[placeholder='Введите дату']",0),
+            filterFieldInputByEndDate = $("input[placeholder='Введите дату']",1),
+            newTasksTab = $("button[data-index='0']"),
+            newTasksTabCounter = $("button[data-index='1']"),
+            tasksInProgressTab = $("button[data-index='2']"),
+            tasksInProgressTabCounter = $("button[data-index='3']"),
+            expiredTasksTab = $("button[data-index='4']"),
+            completedTasksTab = $("button[data-index='6']"),
+            completedTasksTabCounter = $("button[data-index='7']"),
+            allTasksTab = $x("button[data-index='8']"),
+            allTasksTabCounter = $("button[data-index='9']"),
             anyTaskInRegister = $("div.hyperlinkCell"),
             paginationButtons = $("bsc-ui-pager.grid-pager"),
             newUserRegistrationTask = $("div[title='Регистрация пользователя']"),
@@ -59,10 +62,10 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
             confirmRejectButton = $x("//span[text()='Подтвердить отказ']/.."),
             confirmButton = $x("//span[text()='Подтвердить']/.."),
             currentActiveTasksTab = $("button.trv-tabset__link_active"),
-            completedTasksTab = $(byText("Завершенные задачи")),
-            filterButton = $("button.btn-type-text"),
+            filterButton = $("button.btn-type-custom"),
             titleOfCurrentTask = $("h4.bs-text-ex__h4"),
             titleOfTasksSection = $("h1.bs-text-ex__h1");
+
 
     static String valueOfRandomComment;
     static String valueOfNewUserJob;
@@ -89,15 +92,115 @@ public class FormTasksPage extends Cdp2TestBaseForPages {
         return this;
     }
 
-    @Step("Проверка наличия элементов на странице 'Задачи'")
-    public FormTasksPage checkExistElements() {
-        shouldVisibleTitleOfTasksSection();
+    @Step("Проверка наличия элементов на вкладке 'Новые задачи'")
+    public FormTasksPage checkExistElementsOnNewTasksTab() {
+        checkingSelectedActiveTabIsNewTasks();
+        checkExistFilterElementsOnTasksPage();
+        checkingCompletenessOfTheTaskRegisterOnTasksPage();
+        checkExistPaginationElementsOnOnTasksPage();
+        return this;
+    }
+
+    @Step("Проверка наличия элементов на вкладке 'Задачи в работе'")
+    public FormTasksPage checkExistElementsOnTasksInProgressTab() {
+        switchToTaskInProgressTab();
+        checkExistFilterElementsOnTasksPage();
+        checkingCompletenessOfTheTaskRegisterOnTasksPage();
+        checkExistPaginationElementsOnOnTasksPage();
+        return this;
+    }
+
+    @Step("Проверка выбранной активной вкладки 'Новые задачи'")
+    public FormTasksPage checkingSelectedActiveTabIsNewTasks() {
+        newTasksTab
+                .shouldBe(visible)
+                .shouldHave(cssClass("trv-tabset__link_active"));
+        return this;
+    }
+
+    @Step("Переключиться на вкладку 'Задачи в работе'")
+    public FormTasksPage switchToTaskInProgressTab() {
+        tasksInProgressTab.shouldBe(visible).click();
+        tasksInProgressTab.shouldHave(cssClass("trv-tabset__link_active"));
+        return this;
+    }
+
+    @Step("Переключиться на вкладку 'Просроченные задачи'")
+    public FormTasksPage switchToExpiredTasksTab() {
+        expiredTasksTab.shouldBe(visible).click();
+        expiredTasksTab.shouldHave(cssClass("trv-tabset__link_active"));
+        return this;
+    }
+
+    @Step("Переключиться на вкладку 'Завершенные задачи'")
+    public FormTasksPage switchToCompletedTasksTab() {
+        completedTasksTab.shouldBe(visible).click();
+        completedTasksTab.shouldHave(cssClass("swiper-slide-active"));
+        return this;
+    }
+
+    @Step("Переключиться на вкладку 'Все задачи'")
+    public FormTasksPage switchToAllTasksTab() {
+        allTasksTab.shouldBe(visible).click();
+        allTasksTab.shouldHave(cssClass("swiper-slide-active"));
+        return this;
+    }
+
+
+    @Step("Проверка наличия элементов фильтрации на странице 'Задачи'")
+    public FormTasksPage checkExistFilterElementsOnTasksPage() {
         filterButton.shouldBe(visible).click();
-        filterFieldInputByName.shouldBe(visible);
+        filterFieldInputByProcess.shouldBe(visible);
+        filterFieldInputByValue.shouldBe(visible);
         filterFieldInputByDescription.shouldBe(visible);
+        filterFieldInputByStartDate.shouldBe(visible);
+        filterFieldInputByEndDate.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наполнения реестра задач на странице 'Задачи'")
+    public FormTasksPage checkingCompletenessOfTheTaskRegisterOnTasksPage() {
         anyTaskInRegister.shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка наличия элементов пагинации на странице 'Задачи'")
+    public FormTasksPage checkExistPaginationElementsOnOnTasksPage() {
         paginationButtons.shouldBe(visible);
         return this;
+    }
+
+    @Step("Проверка суммы счетчиков задач на странице 'Задачи'. Сумма счетчиков вкладках 'Новые' + 'В работе' + 'Завершенные' должна быть равна счетчику 'Все задачи'")
+    public FormTasksPage checkTaskCounterSumOnOnTasksPage() {
+        assert isSumThreeEqualsFourth(newTasksTabCounter,tasksInProgressTabCounter,completedTasksTabCounter,allTasksTabCounter)
+                : "Сумма трёх элементов не равна четвертому";
+        return this;
+    }
+
+    public static boolean isSumThreeEqualsFourth(SelenideElement first,
+                                                 SelenideElement second,
+                                                 SelenideElement third,
+                                                 SelenideElement four) {
+        int newTask = extractInt(first);
+        int inWorkTask = extractInt(second);
+        int completeTask = extractInt(third);
+        int allTasks = extractInt(four);
+        int sum = newTask + inWorkTask + completeTask;
+        System.out.println("Сумма элементов " + sum);
+        System.out.println("Все задачи " + allTasks);
+
+        return (newTask + inWorkTask + completeTask) == allTasks;
+    }
+
+    // Вытаскиваем число из текста элемента
+    private static int extractInt(SelenideElement el) {
+        String text = el.shouldBe(visible).getText();
+        // удаляем все нецифровые символы
+        String digits = text.replaceAll("[^0-9]", "");
+        if (digits.isEmpty()) {
+            throw new IllegalArgumentException("Нет числового значения в тексте элемента: " + text);
+        }
+        return Integer.parseInt(digits);
     }
 
     @Step("Проверка наличия задачи с названием 'Регистрация пользователя' на странице 'Задачи'")

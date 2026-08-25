@@ -1,14 +1,13 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.CollectionCondition;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverRunner.clearBrowserCache;
 import static config.ConfigHelper.getModellerUrlCdpV2;
 import static data.enums.ModellerPageCdp2.*;
 import static java.time.Duration.ofSeconds;
@@ -25,13 +24,15 @@ public class ModellerPage {
             modalWindowForEnteringDeployName = $("label[for='deploymentName']"),
             fieldForEnteringDeployName = $("input#deploymentName"),
             deployButton = $("button.btn-primary"),
+            closeDeployWindowButton = $("button.btn-close"),
             confirmDeleteButton = $("button.btn-danger"),
             closeModalWindowOfDiagramManagerButton = $("button.icon-close"),
             openDiagramManagerButton = $("button[title = 'Открыть менеджер диаграмм']"),
             modalWindowOfDiagramManager = $("div.modal-content"),
             modalWindowOfDeployDelete = $("h3.modal-title"),
             searchFieldInDiagramManagerWindow = $("input[placeholder='Наименование диаграммы']"),
-            groupOfUploadedDiagrams = $(byText("Тестовый БП")),
+            groupOfUploadedDiagrams = $(byText("Тестовый БП для автотеста")),
+            anyGroupOfUploadedDiagrams = $("span.process-name"),
             wrapperArrowOfUploadedDiagrams = $("chevronrighticon.p-icon-wrapper"),
             notificationWindowOfSuccessfulDeploy = $("h3.modal-title"),
             processVersionID = $("div.modal-body p"),
@@ -52,6 +53,7 @@ public class ModellerPage {
 
     @Step("Загрузка диаграммы в моделлер ")
     public ModellerPage uploadDiagramInModeller() {
+        openDiagramManagerButton.should(exist).shouldBe(visible);
         uploadFileToModeller.uploadFromClasspath("filesForTests/cdp2/bsModeller/preprodCdpV2/diagramm.bpmn");
         return this;
     }
@@ -117,6 +119,13 @@ public class ModellerPage {
         return this;
     }
 
+    @Step("Закрыть окно уведомления об успешном завешении деплоя")
+    public ModellerPage closeNotificationWindowAboutSuccessDeploy() {
+        closeDeployWindowButton.shouldBe(visible).click();
+        refresh();
+        return this;
+    }
+
     public String extractProcessPartFromFullMessage(String message) {
         int index = message.indexOf("process");
         if (index == -1) {
@@ -127,33 +136,37 @@ public class ModellerPage {
 
     @Step("Проверка на наличие загруженного деплоя и его удаление")
     public ModellerPage checkAndDeleteOfUploadedDeploy() {
-        openDiagramManagerButton.shouldBe(visible).click();
+        sleep(2000);
+        openDiagramManagerButton.should(exist).shouldBe(visible).click();
         modalWindowOfDiagramManager.shouldHave(text(String.valueOf(DIAGRAM_MANAGER)));
-        searchFieldInDiagramManagerWindow.shouldBe(visible).setValue(String.valueOf(NAME_OF_DEPLOY));
-        groupOfUploadedDiagrams.shouldBe(visible);
-        wrapperArrowOfUploadedDiagrams.click();
+        anyGroupOfUploadedDiagrams.shouldBe(visible);
+        sleep(1000);
+        searchFieldInDiagramManagerWindow.shouldBe(visible).setValue(String.valueOf(NAME_OF_DEPLOY)).pressEnter();
         boolean isPresent;
         try {
-            nameOfCreatedDeployInDiagramManagerWindow.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            //nameOfCreatedDeployInDiagramManagerWindow.shouldHave(CollectionCondition.sizeGreaterThan(0), ofSeconds(5));
+            groupOfUploadedDiagrams.shouldBe(visible);
             isPresent = true;
         } catch (AssertionError e) {
             isPresent = false;
         }
         if (isPresent) {
+            wrapperArrowOfUploadedDiagrams.click();
             deleteDeploy();
-
         }
         return this;
     }
 
     @Step("Удаление деплоя")
     public ModellerPage deleteDeploy() {
-        stackOfDeleteInListOfDiagramManagerButton.get(1).click();
+        stackOfDeleteInListOfDiagramManagerButton.get(0).click();
         modalWindowOfDeployDelete.shouldBe(visible).shouldHave(text(String.valueOf(DELETE_DEPLOY)));
         confirmDeleteButton.shouldBe(visible).click();
         modalWindowOfDeployDelete.shouldNot(visible);
         closeModalWindowOfDiagramManagerButton.click();
         modalWindowOfDiagramManager.shouldNot(visible);
+        clearBrowserCache();
+        refresh();
         checkAndDeleteOfUploadedDeploy();
         return this;
     }

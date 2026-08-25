@@ -348,11 +348,11 @@ public class FileStorageUploadTests {
 
         Response downloadResponse = getFile()
                 .withFileId(fileId)
-                .expectStatus(200)
+                .expectStatus(404)
                 .execute();
 
         assertThat(downloadResponse)
-                .fileNotFound()
+                .fileNotFound(fileId)
                 .assertAll();
     }
 

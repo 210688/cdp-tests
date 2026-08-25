@@ -1,8 +1,6 @@
 package data.enums;
 
 public enum NavigatorPageCdp2 {
-
-
     DICTIONARY_OF_GOVERNMENT_SERVICE("DICT_GU"),
     DICTIONARY_OF_GOVERNMENT_FUNCTION("DICT_GF"),
     EXT_DICTIONARY_DEFINITIONS("EXTDICT_Definitions"),
@@ -19,22 +17,27 @@ public enum NavigatorPageCdp2 {
     NEW_CREATED_GF("Госфункция для автотестов"),
     EXISTED_GU("Автогосуслуга"),
     EXISTED_GF("Автогосфункция"),
+    TEST_GROUP_OF_PROCESS("Тестовые"),
     DICT_GF("Реестр ГФ"),
     EXTDICT_DEFINITIONS("Definitions"),
     DICT_OPPORTUNITY_AUTORUN_TRIGGER("Справочник-триггер"),
     DICT_ProcessInstances("Статусы экземпляров возможностей"),
     DICT_BP_TASKS("Статусы задач"),
-    DICT_BP("Реестр возможностей"),
+    DICT_BP("01. Реестр возможностей"),
     DICT_USERS_HELLOMESSAGE("Факт показа модального окна после авторизации"),
     DICT_NEW_USERS("Справочник пользователей"),
     NAME_OF_FOLDER("Папка для автотестов"),
     DICTIONARY_CONSTRUCTOR("Конструктор справочника"),
     REPORT_CONSTRUCTOR("Строки"),
     NAME_OF_DICT("Справочник для авто теста"),
+
     NEW_USER_NAME("Сорокпять"),
     HEADER_OF_SELECTED_USER_MODAL_WINDOW("Редактирование пользователя"),
+
     NEW_USER_ROLE("NEW_USER"),
+
     ADMINISTRATOR_USER_ROLE("Administrator"),
+
     OPERATING_ORGANIZATION_USER_ROLE("Эксплуатирующая организация (ЭО)"),
     BUSINESS_PROCESS_MANAGER_USER_ROLE("Ответственный за БП"),
     OIV_EMPLOYEE_USER_ROLE("Сотрудник ОИВ"),
@@ -53,6 +56,11 @@ public enum NavigatorPageCdp2 {
     THIRD_ELEMENT_ID("3"),
     NAME_OF_PARAMETER("Идентификатор"),
     TYPE_OF_PARAMETER("Строка"),
+    ADDING_MODIFYING_REGISTRY("Добавление/изменение реестра"),
+    REGISTRY_FOR_AUTOMATED_TESTS("Реестр для автотестов"),
+    REGISTRIES("Реестры"),
+    REMOVING_ELEMENTS("Удаление элементов"),
+    DATA_SAVED("Данные сохранены"),
     NAME_OF_REPORT("Отчет для авто теста");
 
     private final String value;

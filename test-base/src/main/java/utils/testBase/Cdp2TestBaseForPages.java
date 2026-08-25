@@ -5,7 +5,9 @@ import api.steps.cdp2.NavigatorCdp2Steps;
 import helpers.junit.extension.CustomListener;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
-import pages.cdp2.*;
+import pages.cdp2.FormActionsPage;
+import pages.cdp2.FormRegistersPage;
+import pages.cdp2.SidebarPage;
 import utils.ValuesOfCreatedGfFields;
 import utils.ValuesOfCreatedGuFields;
 import utils.ValuesOfCreatedProcessFields;
@@ -25,6 +27,8 @@ public class Cdp2TestBaseForPages {
     public ValuesOfCreatedGfFields valuesOfGf = new ValuesOfCreatedGfFields();
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     public ValuesOfTasksFields valuesOfTasksFields = new ValuesOfTasksFields();
+
+
 
 
 }

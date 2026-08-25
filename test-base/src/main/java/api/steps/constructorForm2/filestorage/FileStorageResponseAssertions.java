@@ -2,6 +2,7 @@ package api.steps.constructorForm2.filestorage;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import models.constructorForm.ErrorResponseDto;
 import org.assertj.core.api.SoftAssertions;
 
 public class FileStorageResponseAssertions {
@@ -31,15 +32,22 @@ public class FileStorageResponseAssertions {
         return this;
     }
 
-    @Step("Проверить, что файл не найден")
-    public FileStorageResponseAssertions fileNotFound() {
+    @Step("Проверить, что файл {fileId} не найден")
+    public FileStorageResponseAssertions fileNotFound(String fileId) {
 
         softly.assertThat(response.statusCode())
                 .as("Код ответа")
                 .isEqualTo(404);
 
-        softly.assertThat(response.getBody().asString())
-                .as("Сообщение")
+        ErrorResponseDto error = response.as(ErrorResponseDto.class);
+
+        softly.assertThat(error.getClassName())
+                .as("Класс исключения")
+                .isEqualTo("Trivium.Common.Exceptions.NotFoundException");
+
+        softly.assertThat(error.getMessage())
+                .as("Сообщение об ошибке")
+                .contains(fileId)
                 .contains("не найден");
 
         return this;

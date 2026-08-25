@@ -303,7 +303,6 @@ public class AddressesSteps {
             Response response = givenServiceUser()
                     .get(ADDRESSES_DOCUMENT_TYPES.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -6249,7 +6248,6 @@ public class AddressesSteps {
                     .body(requestMessage)
                     .post(ADDRESSES_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
@@ -6313,7 +6311,6 @@ public class AddressesSteps {
                     .body(requestMessage)
                     .post(ADDRESSES_CRUD_FIND_IDS.getUrl() + anyDocumentTypeCode)
                     .then()
-                    .log().all()
                     .extract()
                     .response();
             checkStatusCode(response.statusCode(), expectedHttpStatusCode);
