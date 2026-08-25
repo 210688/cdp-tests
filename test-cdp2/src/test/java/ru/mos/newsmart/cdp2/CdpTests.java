@@ -2591,4 +2591,28 @@ public class CdpTests extends Cdp2TestBase {
                 .checkTheNotificationDataSaved()
                 .verifyThatTheRegistryAutotestRegistryHasBeenCompletelyDeleted();
     }
+
+    @Test
+    @OnPreprodAndStageAndLcsOnly
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35270")
+    @Owner("Soldatov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("onPreprodAndStageAndLcsOnly"), @Tag("autorization"),})
+    @DisplayName("Создать отложенную новость")
+    @Description("Проверить, что создаётся отложенная новость")
+    void createDelayedNewsItem() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkTheRedirectOfActionHyperlink();
+    }
 }
