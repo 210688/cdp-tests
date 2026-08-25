@@ -466,7 +466,275 @@ public class CdpTests extends Cdp2TestBase {
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
+    @AllureId("35186")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Открыть реестр возможностей")
+    @Description("Проверка открытия реестра возможностей после нажатия на кнопку бокового сайдбара 'Возможности'")
+    void openRegistryOfActions() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35185")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие элементов на странице возможностей")
+    @Description("Проверка наличия функциональных элементов интерфейса на странице 'Возможности'")
+    void checkForElementsOnActionsPage() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkExistElements();
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35187")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить фильтрацию в разделе Возможности")
+    @Description("Проверка функционала фильтрации в реестре на странице 'Возможности'")
+    void checkFiltrationOfActionSection() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkFiltrationByActionNameField();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35184")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Открыть карточку возможности")
+    @Description("Проверка перехода в карточку возможности при нажатии на наименование возможности из реестра на странице 'Возможности'")
+    void openActionCard() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .openFormActionsPage()
+                .checkTheRedirectOfActionHyperlink();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35183")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить добавление возможности в избранное")
+    @Description("Проверка добавления возможности из реестра в раздел 'Избранное 'на странице 'Возможности'")
+    void checkAddingActionInFavorites() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .checkAddingActionInFavourites();
+        mainPage
+                .backToMainPage()
+                .compareActualCounterOfFavouriteActionsBlock()
+                .backToMainPage()
+                .removeFavouriteActionFromBlock();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35189")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить загрузку диаграммы возможности в моделлер")
+    @Description("Проверка загрузки диаграммы возможности в моделлере диаграмм")
+    void checkLoadingOfActionDiagramIntoTheModeller() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35188")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить деплой диаграммы возможности в моделлер")
+    @Description("Проверка загрузки и деплоя диаграммы возможности в моделлере")
+    void checkDeploymentOfActionDiagramIntoTheModeller() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId()
+                .closeNotificationWindowAboutSuccessDeploy()
+                .checkAndDeleteOfUploadedDeploy();
+    }
+
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
+    @AllureId("35190")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить наличие id диаграммы возможности в справочнике 'EXTDICT_DEFINITIONS'")
+    @Description("Проверка появления id диаграммы возможности после успешного деплоя в справочнике 'EXTDICT_DEFINITIONS'")
+    void checkForPresenceOfActionDiagramIdInExtDictDefinitionsDirectory() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        modellerPage
+                .openModellerPage()
+                .uploadDiagramInModeller()
+                .checkUploadingDiagrammInModeller()
+                .fillingRequiredFieldElementDescriptionForProcess()
+                .changeRequiredFieldNameForProcess()
+                .clickDeployDiagramButton()
+                .enterDeployName()
+                .clickDeployButton()
+                .getDeployId();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
+                .checkExistCreatedDeployById();
+        modellerPage
+                .openModellerPage()
+                .checkAndDeleteOfUploadedDeploy();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @AllureId("28747")
+    @Owner("Kozlov")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить создание возможности")
+    @Description("Проверка создания бизнес процесса возможности через форму добавления процесса")
+    void checkTheCreationOfAction() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser();
+        navigatorPage
+                .openNavigatorPageCdp2()
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .openDictBP()
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
+                .closeCurrentDictTabInNavigator()
+                .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
+                .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
+                .shouldVisibleFormAddingOpp()
+                .createTestProcess()
+                .checkOfCreateAction()
+                .createFirstTask()
+                .checkOfCreateFirstTask()
+                .createSecondTask()
+                .checkOfCreateSecondTask()
+                .checkExistButtonOfCompleteThePublicationProcess()
+                .clickOpenAppButton();
+        mainPage
+                .checkVisibleMessageForTestUser();
+        formActionsPage
+                .findCreatedActionInActionsPage()
+                .clickEditAppButton();
+        navigatorPage
+                .checkVisibleMessageOnNavigatorHomePage()
+                .openNavigatorSearch()
+                .searchInNavigatorTree(String.valueOf(DICTIONARY_OF_BUSINESS_PROCESS))
+                .openDictInSearchResult(String.valueOf(DICT_BP))
+                .openDictBP()
+                .checkAndDeleteAddedProcessInTableOfDictBusinessProcess();
+    }
+
+
+    //@Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Возможности")
     @Disabled
     @Defect({"https://itpm.mos.ru/browse/CDP-2015"})
     @Comment(description = "Есть платформенные проблемы с удалением тестовых данных. Будет решаться через СТП разработчика платформы")
@@ -481,17 +749,6 @@ public class CdpTests extends Cdp2TestBase {
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser();
-        formActionsPage
-                .openFormActionsPage()
-                .checkExistElements()
-                .checkTheRedirectOfActionHyperlink()
-                .checkFiltrationByActionNameField()
-                .checkAddingActionInFavourites();
-        mainPage
-                .backToMainPage()
-                .compareActualCounterOfFavouriteActionsBlock()
-                .backToMainPage()
-                .removeFavouriteActionFromBlock();
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
@@ -512,7 +769,7 @@ public class CdpTests extends Cdp2TestBase {
                 .openDictInSearchResult(String.valueOf(DICT_BP))
                 .checkAndDeleteAddedProcessInTableOfDictBusinessProcess()
                 .closeCurrentDictTabInNavigator();
-        modellerPage
+        /*modellerPage
                 .openModellerPage()
                 .uploadDiagramInModeller()
                 .checkUploadingDiagrammInModeller()
@@ -521,8 +778,8 @@ public class CdpTests extends Cdp2TestBase {
                 .clickDeployDiagramButton()
                 .enterDeployName()
                 .clickDeployButton()
-                .getDeployId();
-        navigatorPage
+                .getDeployId();*/
+        /*navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
@@ -542,15 +799,15 @@ public class CdpTests extends Cdp2TestBase {
                 .shouldExistCreatedGf(String.valueOf(NEW_CREATED_GF))
                 .openCreatedGf(String.valueOf(NEW_CREATED_GF))
                 .shouldVisibleTitleOfCreatedGf()
-                .checkOfCreatedGfFields();
+                .checkOfCreatedGfFields();*/
         navigatorPage
                 .openNavigatorPageCdp2()
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
+                /*.searchInNavigatorTree(String.valueOf(EXT_DICTIONARY_DEFINITIONS))
                 .openDictInSearchResult(String.valueOf(EXTDICT_DEFINITIONS))
                 .checkExistCreatedDeployById()
-                .backOnNavigatorSearchPage()
+                .backOnNavigatorSearchPage()*/
                 .searchInNavigatorTree(String.valueOf(FORM_ADDING_OPP))
                 .openDictInSearchResult(String.valueOf(FORM_ADDING_OPP_NAME))
                 .shouldVisibleFormAddingOpp()
@@ -565,15 +822,15 @@ public class CdpTests extends Cdp2TestBase {
         mainPage
                 .checkVisibleMessageForTestUser();
         formActionsPage
-                .openCreatedActionInActionsPage()
+                .findCreatedActionInActionsPage()
                 .shouldVisibleTitleOfCreatedAction()
-                .checkOfCreatedActionFields()
-                .clickLaunchButton()
+                .checkOfCreatedActionFields();
+                /*.clickLaunchButton()
                 .openCreatedActionInActionsPage()
                 .clickLaunchHistoryButton()
                 .clickRegistryOfRunningActionsButton()
                 .checkTableHasRecordOfRunningAction()
-                .clickEditAppButton();
+                .clickEditAppButton();*/
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
@@ -777,14 +1034,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32707")
-    @Disabled //ожидаются тестовые уз
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -800,13 +1056,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser460.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser460.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser460.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -829,7 +1085,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser460.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     //@Test
@@ -839,7 +1095,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32708")
-    @Disabled //в настройке
+    @Disabled
+    @Comment(description = "Реестр уведомлений не загружается удаленно")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -855,13 +1112,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser333.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser333.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser333.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -878,14 +1135,14 @@ public class CdpTests extends Cdp2TestBase {
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser333.getLogin(), newUser333.getPassword());
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
         mainPage
                 .checkVisibleMessageForTestUser()
                 .clickEditAppButton();
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser333.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     //@Test
@@ -895,7 +1152,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32709")
-    @Disabled //в настройке
+    @Disabled
+    @Comment(description = "Реестр уведомлений не загружается удаленно")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -911,13 +1169,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser347.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser347.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser347.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser347.getLogin(), newUser347.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -941,7 +1199,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser347.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     //@Test
@@ -951,7 +1209,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32710")
-    @Disabled //в настройке
+    @Disabled
+    @Comment(description = "Реестр уведомлений не загружается удаленно")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -967,13 +1226,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser350.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser350.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser350.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser350.getLogin(), newUser350.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -997,7 +1256,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser350.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     //@Test
@@ -1007,7 +1266,8 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32711")
-    @Disabled //в настройке
+    @Disabled
+    @Comment(description = "Реестр уведомлений не загружается удаленно")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1023,13 +1283,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser359.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser359.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser359.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser359.getLogin(), newUser359.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile()
@@ -1053,16 +1313,17 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser359.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32712")
+    @Defect("https://itpm.mos.ru/browse/CDP-2829")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1107,11 +1368,11 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes(newUser460.getLogin())
-                .deleteNewUserAccount(newUser460.getLogin());
+                .checkAndDeleteDictNewUsersForExistedNewUserAndHavingAttributes(newUser.getLogin())
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -1132,15 +1393,13 @@ public class CdpTests extends Cdp2TestBase {
                 .checkThatHelloMessageNotExistedForAlreadyRegisteredUser();
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("32714")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1156,13 +1415,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser460.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser460.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser460.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser460.getLogin(), newUser460.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser();
         loginPage
@@ -1175,18 +1434,16 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser460.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33900")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1202,13 +1459,13 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearchOnSidebar()
-                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser461.getLogin())
-                .checkAndDeleteDictNewUsersForExistedNewUser(newUser461.getLogin())
-                .checkAndDeleteTestUserFromRolesAndUsersList(newUser461.getLogin());
+                .checkAndDeleteDictUsersHelloMessageForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteDictNewUsersForExistedNewUser(newUser.getLogin())
+                .checkAndDeleteTestUserFromRolesAndUsersList(newUser.getLogin());
         loginPage
                 .closeBrowser()
                 .openAutorizationPageWithGosSudirCdp2()
-                .authorizationInGovernmentEmployee(newUser461.getLogin(), newUser461.getPassword());
+                .authorizationInGovernmentEmployee(newUser.getLogin(), newUser.getPassword());
         mainPage
                 .checkVisibleMessageForNewTestUser()
                 .checkForPresenceTrainingFile();
@@ -1222,7 +1479,7 @@ public class CdpTests extends Cdp2TestBase {
         navigatorPage
                 .checkVisibleMessageOnNavigatorHomePage()
                 .openNavigatorSearch()
-                .deleteNewUserAccount(newUser461.getLogin());
+                .deleteNewUserAccount(newUser.getLogin());
     }
 
     //@Test
@@ -1232,8 +1489,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33898")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
+    @Comment(description = "требуется доработка метода сравнения скриншотов, тк дженкинс не работает с некоторыми библиотеками для сравнения скринов")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1280,8 +1536,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33897")
-    //@Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1299,8 +1553,6 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33663")
-    //@Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1341,15 +1593,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33664")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1391,15 +1641,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33667")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1441,15 +1689,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33669")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1492,15 +1738,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33668")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1543,15 +1787,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33670")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1595,15 +1837,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33671")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1648,15 +1888,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33672")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1704,15 +1942,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33899")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1757,15 +1993,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33673")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1813,15 +2047,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33674")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1869,15 +2101,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33675")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1926,15 +2156,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33676")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -1984,15 +2212,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33677")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
@@ -2040,15 +2266,13 @@ public class CdpTests extends Cdp2TestBase {
                 .deleteNewUserAccount(newUser.getLogin());
     }
 
-    //@Test
+    @Test
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
     @Component("Проверка проектной разработки на платформе")
     @Modules("БП первичной регистрации")
     @AllureId("33678")
-    @Disabled //в настройке
-    @Comment(description = "отключен временно, происходит отладка теста под новые уз")
     @Owner("Kozlov")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
