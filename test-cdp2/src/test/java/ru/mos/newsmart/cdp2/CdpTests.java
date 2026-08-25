@@ -1,11 +1,13 @@
 package ru.mos.newsmart.cdp2;
 
 import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.WebDriverRunner;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
+import org.openqa.selenium.interactions.Actions;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -2619,14 +2621,18 @@ public class CdpTests extends Cdp2TestBase {
         $("textarea[placeholder='Введите текст новости']").setValue("автотесты");
         SelenideElement dropArea = $("span.ico"); // Ваш элемент для загрузки
 
-        // Сначала клик на области загрузки (если это необходимо)
-        dropArea.click();
-
-        // Указываем путь к файлу для загрузки
+        // Путь к файлу
         String filePath = "C:/Users/gordi/IdeaProjects/cdp-tests/tests-ecp-e2e/src/test/resources/filesForTest/filestore/documents/test.docx";
 
-        // Загрузка файла путем установленного в input[type=file]
-        // Если элемент загрузки - input[type=file] скрыт, мы все равно можем указать его, чтобы загрузить файл
-        $("input[type='file']").setValue(filePath); // Замените
+        // Используем Actions для выполнения перетаскивания
+        Actions actions = new Actions(WebDriverRunner.getWebDriver());
+        actions
+                .moveToElement(dropArea) // Перемещение на элемент
+                .clickAndHold() // Нажимаете и удерживаете кнопку мыши
+                .moveByOffset(5, 5) // Двигаем небольшое количество пикселей
+                .release() // Отпускаем кнопку мыши
+                .perform(); // Выполняем действия
+        $("span.ico").setValue(filePath);
+
     }
 }
