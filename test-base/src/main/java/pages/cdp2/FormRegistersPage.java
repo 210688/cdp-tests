@@ -32,7 +32,6 @@ public class FormRegistersPage {
             clickTheResetButton = $(byText("Сбросить")),
             enterTheNameCommitteeInTheEnterResponsiblePersonField = $("input[placeholder='Введите ответственного']"),
             allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed = $(".ag-layout-normal.ag-row-animation"),
-            committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow = $(byText("Комитет по архитектуре и градостроительству города Москвы")),
             checkThatThePopUpWithFilterHasOpened = $(".bs-text-ex__h3.bs-text-ex__h3.ng-star-inserted"),
             checkThatTheFilterPopUpHasOpenedInTheGovernmentFunctionsRegistry = $(byText("Фильтр")),
             checkThatTheFilterPopupIsClosed = $(byText("Фильтр")),
@@ -96,6 +95,8 @@ public class FormRegistersPage {
             checkWhatIsDisplayedUnderTheNameAdmin = $(byText("Захарова Полина Андреевна"));
 
     private final ElementsCollection
+
+            committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow = $$(".cellDiv.cell-text-ellipsis.hyperlinkCell"),
 
             clickOnTheColumnVisibilityButton = $$(".btn-type-custom.new-large.user-color.custom-btn"),
             clickOnTheCheckboxNumber = $$("label.ng-star-inserted .text"),
@@ -182,9 +183,17 @@ public class FormRegistersPage {
     }
 
 
-    @Step("Проверить отображение наименования 'Комитет по архитектуре и градостроительству города Москвы'")
+    @Step("Проверить отображение наименования 'Подгтовка и выдача градостроительных планов'")
     public FormRegistersPage committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow() {
-        committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow.shouldHave(text("Комитет по архитектуре и градостроительству города Москвы"));
+        committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow.get(1).shouldHave(text("Подготовка и выдача" +
+                " градостроительных планов земельных участков, предназначенных для проектирования, строительства" +
+                " и (или) реконструкции объектов капитального строительства федерального или регионального значения," +
+                " в том числе в рамках реализации адресной инвестиционной программы города Москвы и программы реновации" +
+                " жилищного фонда в городе Москве, градостроительных планов земельных участков, права на которые" +
+                " планируется реализовать на торгах, а также градостроительных планов земельных участков, оформляемых" +
+                " по заявлениям органов государственной власти или органов управления государственными внебюджетными" +
+                " фондами или по заявлениям операторов комплексного развития территории и (или) лиц, с которым заключен" +
+                " договор о комплексном развитии территории (ГУ ГПЗУ ОИВ)"));
         return this;
     }
 
