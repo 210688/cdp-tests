@@ -2448,8 +2448,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить работу кнопки 'Видимость столбцов' в 'Реестре ГосУслуг")
-    @Description("Проверить, что кнопка 'Видимость столбцов' работает в 'Реестре ГосУслуг")
+    @DisplayName("Проверить работу кнопки 'Видимость столбцов' в 'Реестре ГосУслуг'")
+    @Description("Проверить, что кнопка 'Видимость столбцов' работает в 'Реестре ГосУслуг'")
     void checkTheOperationOfTheColumnVisibilityButtonInTheStateServicesRegistry() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2486,8 +2486,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить работу кнопки 'Фильтр' в 'Реестре ГосУслуг")
-    @Description("Проверить, что кнопка 'Фильтр' работает в 'Реестре ГосУслуг")
+    @DisplayName("Проверить работу кнопки 'Фильтр' в 'Реестре ГосУслуг'")
+    @Description("Проверить, что кнопка 'Фильтр' работает в 'Реестре ГосУслуг'")
     void checkTheOperationOfTheFilterButtonInTheRegisterOfStateServices() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
@@ -2524,8 +2524,8 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить работу поля 'Поиск по реестру' в 'Реестре ГосУслуг")
-    @Description("Проверить, что поле 'Поиск по реестру' работает в 'Реестре ГосУслуг")
+    @DisplayName("Проверить работу поля 'Поиск по реестру' в 'Реестре ГосУслуг'")
+    @Description("Проверить, что поле 'Поиск по реестру' работает в 'Реестре ГосУслуг'")
     void checkTheOperationOfTheSearchByRegistryFieldInTheStateServicesRegistry() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
