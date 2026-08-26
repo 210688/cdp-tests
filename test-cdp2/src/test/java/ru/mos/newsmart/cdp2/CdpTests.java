@@ -2464,20 +2464,6 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheRegistryRegisterOfPublicServices()
                 .checkThatTheRegisterOfPublicServicesRegistryHasOpened()
                 .checkTheDisplayOfTheFollowingInformationCodeNameResponsible()
-//                .clickOnTheFilterButtonInTheRegisterOfPublicServicesRegister()
-//                .checkThatThePopUpWithFilterHasOpened()
-//                .enterTheNamePreparationInTheEnterTheNameField()
-//                .clickTheApplyButton()
-//                .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
-//                .clickTheResetButton()
-//                .allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed()
-//                .enterTheNameCommitteeInTheEnterResponsiblePersonField()
-//                .clickTheApplyButton()
-//                .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow()
-//                .clickTheResetButton()
-//                .allRegistriesInTheRegistryCommitteeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscowAreDisplayed()
-//                .closeTheFilterPopup()
-//                .checkThatTheFilterPopupIsClosed()
                 .clickOnTheColumnVisibilityButton()
                 .makeSureTheColumnVisibilityPopupOpens()
                 .clickOnTheSelectAllCheckbox()
@@ -2487,7 +2473,73 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheColumnVisibilityButton()
                 .clickOnTheSelectAllCheckbox()
                 .clickTheDoneButton()
-                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry()
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35147")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить работу кнопки 'Фильтр' в 'Реестре ГосУслуг")
+    @Description("Проверить, что кнопка 'Фильтр' работает в 'Реестре ГосУслуг")
+    void checkTheOperationOfTheFilterButtonInTheRegisterOfStateServices() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfPublicServicesRegistryHasOpened()
+                .checkTheDisplayOfTheFollowingInformationCodeNameResponsible()
+                .clickOnTheColumnVisibilityButton()
+                .makeSureTheColumnVisibilityPopupOpens()
+                .clickOnTheSelectAllCheckbox()
+                .clickOnTheSelectNumberCheckbox()
+                .clickTheDoneButton()
+                .checkTheNameColumnNumber()
+                .clickOnTheColumnVisibilityButton()
+                .clickOnTheSelectAllCheckbox()
+                .clickTheDoneButton()
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateServicesRegistry();
+    }
+
+    @Test
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35147")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить работу поля 'Поиск по реестру' в 'Реестре ГосУслуг")
+    @Description("Проверить, что поле 'Поиск по реестру' работает в 'Реестре ГосУслуг")
+    void checkTheOperationOfTheSearchByRegistryFieldInTheStateServicesRegistry() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .clickOnTheRegistryRegisterOfPublicServices()
+                .checkThatTheRegisterOfPublicServicesRegistryHasOpened()
+                .checkTheDisplayOfTheFollowingInformationCodeNameResponsible()
                 .enterTheNameCommitteeInTheSearchTheRegistryField()
                 .committeeForArchitectureAndUrbanDevelopmentOfTheCityOfMoscow();
     }
@@ -2545,21 +2597,5 @@ public class CdpTests extends Cdp2TestBase {
                 .checkTheDisplayOfAllValuesInTheRegisterOfStateFunctions()
                 .enterTheNameGovernmentInTheSearchRegistryField()
                 .checkTheDisplayOfTheNameGovernmentOfMoscow();
-    }
-
-    @Test
-    @Epic("ОАСИ")
-    @Feature("CDP2")
-    @Story("Платформа")
-    @Component("Проверка проектной разработки на платформе")
-    @Modules("Реестры")
-    @AllureId("35147")
-    @Owner("Gordienko")
-    @Layer("UI")
-    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить работу кнопки 'Фильтр' в 'Реестре ГосУслуг")
-    @Description("Проверить, что кнопка 'Фильтр' работает в 'Реестре ГосУслуг")
-    void checkTheOperationOfTheFilterButtonInTheRegisterOfStateServices() {
-
     }
 }
