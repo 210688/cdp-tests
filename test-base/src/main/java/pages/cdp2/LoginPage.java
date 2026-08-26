@@ -91,7 +91,7 @@ public class LoginPage {
 
     @Step("Нажать кнопку 'Войти' ")
     public static void clickButton() {
-        submitButton.click();
+        submitButton.shouldBe(visible, longestTimeout()).click();
     }
 
     public void authorizationInGovernmentEmployee(String login, String password) {
