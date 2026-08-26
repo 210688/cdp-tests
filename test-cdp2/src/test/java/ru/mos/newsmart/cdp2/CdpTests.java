@@ -2555,9 +2555,40 @@ public class CdpTests extends Cdp2TestBase {
     @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
-    @DisplayName("Проверить Реестр ГосФункций")
-    @Description("Проверить, что Реестр ГосФункций открывается и работает фильтр, поиск")
-    void checkTheRegisterOfStateFunctions() {
+    @DisplayName("Проверить работу поля 'Поиск по реестру' в 'Реестре ГосФункций'")
+    @Description("Проверить, что поле 'Поиск по реестру' работает в 'Реестре ГосФункций'")
+    void checkTheOperationOfTheRegistrySearchFieldInTheStateFunctionsRegistry() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .checkThatTheRegisterOfStateFunctionsRegistryHasOpened()
+                .clickOnTheRegisterRegisterOfStateFunctions()
+                .checkTheOpeningOfTheRegisterRegisterOfStateFunctions()
+                .checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible()
+                .enterTheNameGovernmentInTheSearchRegistryField()
+                .checkTheDisplayOfTheNameGovernmentOfMoscow();
+    }
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2841")
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35247")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить работу кнопки 'Фильтр' в 'Реестре ГосФункций'")
+    @Description("Проверить, что кнопка 'Фильтр'  работает в 'Реестре ГосФункций'")
+    void checkTheOperationOfTheFilterButtonInTheStateFunctionsRegistry() {
         loginPage
                 .openAutorizationPageWithGosSudirCdp2()
                 .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
@@ -2584,7 +2615,37 @@ public class CdpTests extends Cdp2TestBase {
                 .clickTheResetButton()
                 .checkTheDisplayOfTheNameGovernmentOfMoscow()
                 .closeTheFilterPopup()
-                .checkThatTheFilterPopupIsClosed()
+                .checkThatTheFilterPopupIsClosed();
+    }
+
+    @Test
+    @Defect("https://itpm.mos.ru/browse/CDP-2841")
+    @Epic("ОАСИ")
+    @Feature("CDP2")
+    @Story("Платформа")
+    @Component("Проверка проектной разработки на платформе")
+    @Modules("Реестры")
+    @AllureId("35247")
+    @Owner("Gordienko")
+    @Layer("UI")
+    @Tags({@Tag("preprodCdpV2"), @Tag("prodCdpV2"), @Tag("cdp_2"), @Tag("autorization")})
+    @DisplayName("Проверить работу кнопки 'Видимость столбцов' в 'Реестре ГосФункций'")
+    @Description("Проверить, что кнопка 'Видимость столбцов'  работает в 'Реестре ГосФункций'")
+    void checkTheFunctionalityOfTheColumnVisibilityButtonInTheStateFunctionsRegistry() {
+        loginPage
+                .openAutorizationPageWithGosSudirCdp2()
+                .authorizationInGovernmentEmployee(user.getLogin(), user.getPassword());
+        mainPage
+                .checkVisibleMessageForTestUser()
+                .checkVisibleSidebar();
+        sidebarPage
+                .shouldSeeMenuItem(SERVICES_AND_FUNCTION);
+        formRegistersPage
+                .openFormRegistersPage()
+                .checkThatTheRegisterOfStateFunctionsRegistryHasOpened()
+                .clickOnTheRegisterRegisterOfStateFunctions()
+                .checkTheOpeningOfTheRegisterRegisterOfStateFunctions()
+                .checkTheDisplayOfTheColumnsInTheRegistryCodeNameResponsible()
                 .clickOnTheColumnVisibilityButton()
                 .makeSureTheColumnVisibilityPopupOpens()
                 .clickOnTheSelectAllCheckbox()
@@ -2594,8 +2655,6 @@ public class CdpTests extends Cdp2TestBase {
                 .clickOnTheColumnVisibilityButton()
                 .clickOnTheSelectAllCheckbox()
                 .clickTheDoneButton()
-                .checkTheDisplayOfAllValuesInTheRegisterOfStateFunctions()
-                .enterTheNameGovernmentInTheSearchRegistryField()
-                .checkTheDisplayOfTheNameGovernmentOfMoscow();
+                .checkTheDisplayOfAllValuesInTheRegisterOfStateFunctions();
     }
 }
