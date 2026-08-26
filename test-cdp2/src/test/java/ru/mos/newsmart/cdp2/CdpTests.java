@@ -2594,7 +2594,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
-    //@OnPreprodAndStageAndLcsOnly
+    @OnPreprodAndStageAndLcsOnly
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -2625,8 +2625,12 @@ public class CdpTests extends Cdp2TestBase {
         $$("input[placeholder='Введите значение']").get(0).clear();
         $$("input[placeholder='Введите значение']").get(0).setValue("30.11.2026 10:10");
         $$("input[placeholder='Введите значение']").get(1).clear();
-        $$("input[placeholder='Введите значение']").get(1).setValue("30.12.2026 10:10");
-
+        $$("input[placeholder='Введите значение']").get(1).setValue("30.12.2026 10:10").scrollTo();
+        sleep(3000);
+        $(".btn.btn-type-main").scrollTo().click();
+        sleep(3000);
+        formActionsPage
+                .openFormActionsPage();
 
 
 
