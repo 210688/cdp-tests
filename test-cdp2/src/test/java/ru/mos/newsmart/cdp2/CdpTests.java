@@ -1,13 +1,11 @@
 package ru.mos.newsmart.cdp2;
 
 import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.WebDriverRunner;
 import helpers.junit.annotations.*;
 import helpers.junit.annotations.cdp_2.ServiceUser;
 import io.qameta.allure.*;
 import models.user.LoadTestUser;
 import org.junit.jupiter.api.*;
-import org.openqa.selenium.interactions.Actions;
 import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
@@ -2595,7 +2593,7 @@ public class CdpTests extends Cdp2TestBase {
     }
 
     @Test
-    @OnPreprodAndStageAndLcsOnly
+    //@OnPreprodAndStageAndLcsOnly
     @Epic("ОАСИ")
     @Feature("CDP2")
     @Story("Платформа")
@@ -2619,20 +2617,10 @@ public class CdpTests extends Cdp2TestBase {
         $("input[placeholder='Введите заголовок новости']").setValue("Новость для автотестов");
         $("textarea[placeholder='Введите краткое описание новости']").setValue("автотесты");
         $("textarea[placeholder='Введите текст новости']").setValue("автотесты");
-        SelenideElement dropArea = $("span.ico"); // Ваш элемент для загрузки
+        $("input[type='file']").uploadFromClasspath("filesForTests/cdp2/bsModeller/preprodCdpV2/diagramm.bpmn");
 
-        // Путь к файлу
-        String filePath = "C:/Users/gordi/IdeaProjects/cdp-tests/tests-ecp-e2e/src/test/resources/filesForTest/filestore/documents/test.docx";
 
-        // Используем Actions для выполнения перетаскивания
-        Actions actions = new Actions(WebDriverRunner.getWebDriver());
-        actions
-                .moveToElement(dropArea) // Перемещение на элемент
-                .clickAndHold() // Нажимаете и удерживаете кнопку мыши
-                .moveByOffset(5, 5) // Двигаем небольшое количество пикселей
-                .release() // Отпускаем кнопку мыши
-                .perform(); // Выполняем действия
-        $("span.ico").setValue(filePath);
+
 
     }
 }
