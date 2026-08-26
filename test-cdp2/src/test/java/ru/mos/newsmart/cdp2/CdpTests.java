@@ -12,6 +12,7 @@ import utils.testBase.Cdp2TestBase;
 import java.io.IOException;
 
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2618,6 +2619,13 @@ public class CdpTests extends Cdp2TestBase {
         $("textarea[placeholder='Введите краткое описание новости']").setValue("автотесты");
         $("textarea[placeholder='Введите текст новости']").setValue("автотесты");
         $("input[type='file']").uploadFromClasspath("filesForTests/cdp2/bsModeller/preprodCdpV2/diagramm.bpmn");
+        $(byText("Подписать")).shouldBe(visible);
+        $(".selector-parameters-item__value.selector-parameters-combo__value").shouldHave(visible).click();
+        $("path[fill='#BA1A1A']").click();
+        $$("input[placeholder='Введите значение']").get(0).clear();
+        $$("input[placeholder='Введите значение']").get(0).setValue("30.11.2026 10:10");
+        $$("input[placeholder='Введите значение']").get(1).clear();
+        $$("input[placeholder='Введите значение']").get(1).setValue("30.12.2026 10:10");
 
 
 
