@@ -12,7 +12,7 @@ import utils.testBase.Cdp2TestBase;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -20,6 +20,7 @@ import static data.enums.NavigatorPageCdp2.*;
 import static data.enums.Sidebar.OPPORTUNITIES;
 import static data.enums.Sidebar.SERVICES_AND_FUNCTION;
 import static org.apache.http.HttpStatus.SC_OK;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 @ServiceUser
 public class CdpTests extends Cdp2TestBase {
@@ -2601,7 +2602,7 @@ public class CdpTests extends Cdp2TestBase {
     @Component("Проверка проектной разработки на платформе")
     @Modules("Возможности")
     @AllureId("35270")
-    @Owner("Soldatov")
+    @Owner("Gordienko")
     @Layer("UI")
     @Tags({@Tag("preprodCdpV2"), @Tag("cdp_2"), @Tag("onPreprodAndStageAndLcsOnly"), @Tag("autorization"),})
     @DisplayName("Создать отложенную новость")
@@ -2628,6 +2629,11 @@ public class CdpTests extends Cdp2TestBase {
                 )
                 .submitPublishNewsForm()
                 .waitUntilNewsFormClosed();
+        SelenideElement notifications = $(".icon__notifications");
+        int before = Integer.parseInt(notifications.shouldBe(visible, uiTimeout())
+                .getText().replaceAll("\\D+", ""));
+// создание новости
+        notifications.shouldHave(exactText(String.valueOf(before + 1)), uiTimeout());
         mainPage
                 .checkCreatedNewsOnMainPage(formActionsPage.getCreatedNewsTitle());
     }

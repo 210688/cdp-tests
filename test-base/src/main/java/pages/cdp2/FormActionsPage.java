@@ -20,6 +20,7 @@ import static pages.cdp2.NavigatorPage.valueOfDescriptionOfResult;
 import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FormActionsPage {
+    private String createdNewsTitle;
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
     private static final SelenideElement
             registersBlock = $(".ag-center-cols-clipper"),
@@ -58,7 +59,6 @@ public class FormActionsPage {
             newsColorSelector = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
             delayedNewsColor = $("path[fill='#BA1A1A']"),
             publishNewsSubmitButton = $("div.card-page-view__card button.btn-type-main");
-    private String createdNewsTitle;
     private static final ElementsCollection
             favouriteRegistersBlockOfActionsPage = $$(".ag-center-cols-clipper"),
             stackOfFav = $$("div.checked"),
