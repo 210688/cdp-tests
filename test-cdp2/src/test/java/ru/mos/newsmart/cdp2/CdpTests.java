@@ -10,9 +10,9 @@ import utils.PdfComparison;
 import utils.testBase.Cdp2TestBase;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2614,25 +2614,21 @@ public class CdpTests extends Cdp2TestBase {
                 .checkVisibleMessageForTestUser();
         formActionsPage
                 .openFormActionsPage()
-                .checkTheRedirectOfActionHyperlink();
-        $("input[placeholder='Введите заголовок новости']").setValue("Новость для автотестов");
-        $("textarea[placeholder='Введите краткое описание новости']").setValue("автотесты");
-        $("textarea[placeholder='Введите текст новости']").setValue("автотесты");
-        $("input[type='file']").uploadFromClasspath("filesForTests/cdp2/bsModeller/preprodCdpV2/diagramm.bpmn");
-        $(byText("Подписать")).shouldBe(visible);
-        $(".selector-parameters-item__value.selector-parameters-combo__value").shouldHave(visible).click();
-        $("path[fill='#BA1A1A']").click();
-        $$("input[placeholder='Введите значение']").get(0).clear();
-        $$("input[placeholder='Введите значение']").get(0).setValue("30.11.2026 10:10");
-        $$("input[placeholder='Введите значение']").get(1).clear();
-        $$("input[placeholder='Введите значение']").get(1).setValue("30.12.2026 10:10").scrollTo();
-        sleep(3000);
-        $(".btn.btn-type-main").scrollTo().click();
-        sleep(3000);
-        formActionsPage
-                .openFormActionsPage();
-
-
-
+                .checkTheRedirectOfActionHyperlink()
+                .prepareDelayedNewsTitle()
+                .fillNewsTitle(formActionsPage.getCreatedNewsTitle())
+                .fillNewsShortDescription("автотесты")
+                .fillNewsText("автотесты")
+                .uploadNewsFile("filesForTests/cdp2/news/autotest-news.png")
+                .waitUntilFileIsSigned()
+                .selectDelayedNewsColor()
+                .fillNewsPublicationPeriod(
+                        LocalDateTime.now().minusMinutes(2),
+                        LocalDateTime.now().plusMonths(1)
+                )
+                .submitPublishNewsForm()
+                .waitUntilNewsFormClosed();
+        mainPage
+                .checkCreatedNewsOnMainPage(formActionsPage.getCreatedNewsTitle());
     }
 }

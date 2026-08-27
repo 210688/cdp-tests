@@ -5,15 +5,19 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import utils.ValuesOfCreatedProcessFields;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
-import static pages.cdp2.NavigatorPage.*;
+import static pages.cdp2.NavigatorPage.valueOfDescriptionOfProcess;
+import static pages.cdp2.NavigatorPage.valueOfDescriptionOfResult;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 public class FormActionsPage {
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();
@@ -45,10 +49,20 @@ public class FormActionsPage {
             launchHistoryButton = $(byText("История запуска")),
             registryOfRunningActionsButton = $(byText("Перейти к реестру запущенных возможностей")),
             runningActionRegisterTable = $("div.ag-center-cols-clipper"),
-            confirmFiltrationButton = $("button.btn-type-main");
+            confirmFiltrationButton = $("button.btn-type-main"),
+            newsTitleInput = $("input[placeholder='Введите заголовок новости']"),
+            newsShortDescriptionInput = $("textarea[placeholder='Введите краткое описание новости']"),
+            newsTextInput = $("textarea[placeholder='Введите текст новости']"),
+            newsFileInput = $("input[type='file']"),
+            signFileButton = $(byText("Подписать")),
+            newsColorSelector = $("a.selector-parameters-item__value.selector-parameters-combo__value"),
+            delayedNewsColor = $("path[fill='#BA1A1A']"),
+            publishNewsSubmitButton = $("div.card-page-view__card button.btn-type-main");
+    private String createdNewsTitle;
     private static final ElementsCollection
             favouriteRegistersBlockOfActionsPage = $$(".ag-center-cols-clipper"),
-            stackOfFav = $$("div.checked");
+            stackOfFav = $$("div.checked"),
+            newsDateTimeInputs = $$("input[placeholder='Введите значение']");
 
     @Step("Открыть страницу \"Возможности\"")
     public FormActionsPage openFormActionsPage() {
@@ -100,6 +114,12 @@ public class FormActionsPage {
         titleOfPublicateNewsActionCard.shouldHave(text(String.valueOf(PUBLICATE_NEWS)));
         return this;
     }
+
+    public String getCreatedNewsTitle() {
+        return createdNewsTitle;
+    }
+
+
 
     @Step("Проверка фильтрации по полю 'Наименование возможности'")
     public FormActionsPage checkFiltrationByActionNameField() {
@@ -160,6 +180,84 @@ public class FormActionsPage {
         filterFieldInput.shouldBe(visible).setValue(valuesOfProcess.getNameOfTask1());
         confirmFiltrationButton.click();
         createdAction.shouldBe(visible, ofSeconds(5));
+        return this;
+    }
+
+    @Step("Заполнить и отправить форму отложенной новости")
+    public FormActionsPage createDelayedNewsItem() {
+        prepareDelayedNewsTitle();
+        fillNewsTitle(createdNewsTitle);
+        fillNewsShortDescription("автотесты");
+        fillNewsText("автотесты");
+        uploadNewsFile("filesForTests/cdp2/news/autotest-news.png");
+        waitUntilFileIsSigned();
+        selectDelayedNewsColor();
+        fillNewsPublicationPeriod(
+                LocalDateTime.now().minusMinutes(2),
+                LocalDateTime.now().plusMonths(1)
+        );
+        submitPublishNewsForm();
+        waitUntilNewsFormClosed();
+        return this;
+    }
+    @Step("Подготовить заголовок отложенной новости")
+    public FormActionsPage prepareDelayedNewsTitle() {
+        createdNewsTitle = "Новость для автотестов " + System.currentTimeMillis();
+        return this;
+    }
+    @Step("Заполнить заголовок новости: {title}")
+    public FormActionsPage fillNewsTitle(String title) {
+        newsTitleInput.shouldBe(visible, uiTimeout()).setValue(title);
+        return this;
+    }
+    @Step("Заполнить краткое описание новости: {shortDescription}")
+    public FormActionsPage fillNewsShortDescription(String shortDescription) {
+        newsShortDescriptionInput.setValue(shortDescription);
+        return this;
+    }
+    @Step("Заполнить текст новости: {text}")
+    public FormActionsPage fillNewsText(String text) {
+        newsTextInput.setValue(text);
+        return this;
+    }
+    @Step("Загрузить файл новости: {classpathResource}")
+    public FormActionsPage uploadNewsFile(String classpathResource) {
+        newsFileInput.uploadFromClasspath(classpathResource);
+        return this;
+    }
+    @Step("Дождаться кнопки подписания файла")
+    public FormActionsPage waitUntilFileIsSigned() {
+        signFileButton.shouldBe(visible, uiTimeout());
+        return this;
+    }
+    @Step("Выбрать цвет отложенной новости")
+    public FormActionsPage selectDelayedNewsColor() {
+        newsColorSelector.shouldBe(visible).click();
+        delayedNewsColor.shouldBe(visible, ofSeconds(5)).click();
+        return this;
+    }
+    @Step("Заполнить период публикации новости")
+    public FormActionsPage fillNewsPublicationPeriod(LocalDateTime start, LocalDateTime end) {
+        DateTimeFormatter dateTimeFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        newsDateTimeInputs.shouldHave(sizeGreaterThan(1));
+        fillDateTime(newsDateTimeInputs.get(0), start.format(dateTimeFormat));
+        fillDateTime(newsDateTimeInputs.get(1), end.format(dateTimeFormat));
+        return this;
+    }
+    @Step("Заполнить дату и время: {dateTime}")
+    public FormActionsPage fillDateTime(SelenideElement dateTimeInput, String dateTime) {
+        dateTimeInput.shouldBe(visible, uiTimeout()).click();
+        dateTimeInput.setValue(dateTime);
+        return this;
+    }
+    @Step("Отправить форму публикации новости")
+    public FormActionsPage submitPublishNewsForm() {
+        publishNewsSubmitButton.shouldBe(visible, enabled).scrollIntoView(true).click();
+        return this;
+    }
+    @Step("Дождаться закрытия формы новости")
+    public FormActionsPage waitUntilNewsFormClosed() {
+        newsTitleInput.should(disappear, uiTimeout());
         return this;
     }
 

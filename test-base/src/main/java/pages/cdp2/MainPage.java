@@ -430,6 +430,20 @@ public class MainPage extends Cdp2TestBaseForPages {
         return this;
     }
 
+    @Step("Проверить, что созданная новость отображается в блоке 'Новости' на главной")
+    public MainPage checkCreatedNewsOnMainPage(String newsTitle) {
+        backToMainPageButton.click();
+        welcomeMessage.shouldHave(text("Добро пожаловать"), uiTimeout());
+        refresh();
+        checkNewsBlockExist();
+        if (!$(byText(newsTitle)).exists()) {
+            moreNewsButton.shouldBe(visible).click();
+            checkRedirectToNewsForm();
+        }
+        $(byText(newsTitle)).shouldBe(visible, uiTimeout());
+        return this;
+    }
+
     @Step("Проверка функциональности кнопки 'Больше новостей' в блоке 'Новости'")
     public MainPage checkMoreNewsButton() {
         mainPageCard.shouldHave(text(MORE_NEWS.toString()));
