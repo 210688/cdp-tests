@@ -12,7 +12,8 @@ import utils.testBase.Cdp2TestBase;
 import java.io.IOException;
 import java.time.LocalDateTime;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Condition.exactText;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 import static data.enums.MainPageCdp2.TRAINING_FILE_NAME;
 import static data.enums.MainPageCdp2.TRAINING_PDF_FILE_ID;
@@ -2625,16 +2626,14 @@ public class CdpTests extends Cdp2TestBase {
                 .selectDelayedNewsColor()
                 .fillNewsPublicationPeriod(
                         LocalDateTime.now().minusMinutes(2),
-                        LocalDateTime.now().plusMonths(1)
-                )
+                        LocalDateTime.now().plusMonths(1))
                 .submitPublishNewsForm()
                 .waitUntilNewsFormClosed();
-        SelenideElement notifications = $(".icon__notifications");
-        int before = Integer.parseInt(notifications.shouldBe(visible, uiTimeout())
-                .getText().replaceAll("\\D+", ""));
-// создание новости
-        notifications.shouldHave(exactText(String.valueOf(before + 1)), uiTimeout());
         mainPage
                 .checkCreatedNewsOnMainPage(formActionsPage.getCreatedNewsTitle());
+        SelenideElement counter = $("button.notifications-button .icon__notifications");
+        int before = Integer.parseInt(counter.shouldBe(visible).getText().replaceAll("\\D+", ""));
+// форма и публикация новости
+        counter.shouldHave(exactText(String.valueOf(before + 1)), uiTimeout());
     }
 }
