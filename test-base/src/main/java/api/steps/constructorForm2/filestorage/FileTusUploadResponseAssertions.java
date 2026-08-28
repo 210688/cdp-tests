@@ -21,7 +21,7 @@ public class FileTusUploadResponseAssertions {
     public FileTusUploadResponseAssertions incompleteUploadError() {
         softly.assertThat(response.statusCode())
                 .as("Статус неполной TUS-загрузки")
-                .isEqualTo(500);
+                .isEqualTo(409);
 
         softly.assertThat(response.asString())
                 .as("Сообщение об ошибке неполной TUS-загрузки")

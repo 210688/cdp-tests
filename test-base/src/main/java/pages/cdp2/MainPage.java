@@ -27,8 +27,9 @@ import static java.lang.System.getProperty;
 import static java.nio.file.Paths.get;
 import static java.time.Duration.ofSeconds;
 import static org.assertj.core.api.Assertions.assertThat;
-import static steps.ConstructorFormSteps.*;
-import static utils.TimeoutProviderForDifferentEnvironments.*;
+import static steps.ConstructorFormSteps.getDownloadFileByIdForServiceUser;
+import static utils.TimeoutProviderForDifferentEnvironments.longestTimeout;
+import static utils.TimeoutProviderForDifferentEnvironments.uiTimeout;
 
 @UseTestFiles
 public class MainPage extends Cdp2TestBaseForPages {

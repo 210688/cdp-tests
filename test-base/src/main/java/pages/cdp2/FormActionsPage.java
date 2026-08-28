@@ -13,7 +13,8 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static data.enums.MainPageCdp2.*;
 import static java.time.Duration.ofSeconds;
-import static pages.cdp2.NavigatorPage.*;
+import static pages.cdp2.NavigatorPage.valueOfDescriptionOfProcess;
+import static pages.cdp2.NavigatorPage.valueOfDescriptionOfResult;
 
 public class FormActionsPage {
     public ValuesOfCreatedProcessFields valuesOfProcess = new ValuesOfCreatedProcessFields();

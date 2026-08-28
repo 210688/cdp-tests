@@ -1,26 +1,16 @@
 package pages.cdp2;
 
-import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
-import utils.ValuesOfCreatedProcessFields;
-import utils.ValuesOfTasksFields;
 import utils.testBase.Cdp2TestBaseForPages;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-
-import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
-import static data.enums.MainPageCdp2.*;
-import static java.time.Duration.of;
+import static data.enums.MainPageCdp2.TASKS;
 import static java.time.Duration.ofSeconds;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static pages.cdp2.NavigatorPage.*;
 
 public class FormTasksPage extends Cdp2TestBaseForPages {
     private static final SelenideElement
