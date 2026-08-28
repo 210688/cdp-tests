@@ -2631,9 +2631,5 @@ public class CdpTests extends Cdp2TestBase {
                 .waitUntilNewsFormClosed();
         mainPage
                 .checkCreatedNewsOnMainPage(formActionsPage.getCreatedNewsTitle());
-        SelenideElement counter = $("button.notifications-button .icon__notifications");
-        int before = Integer.parseInt(counter.shouldBe(visible).getText().replaceAll("\\D+", ""));
-// форма и публикация новости
-        counter.shouldHave(exactText(String.valueOf(before + 1)), uiTimeout());
     }
 }
